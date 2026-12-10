@@ -99,14 +99,23 @@ function domainFor(header: string | undefined): DomainRoute {
   return DOMAIN_ROUTES.find((route) => route.id === id) ?? DOMAIN_ROUTES[0]!;
 }
 
-async function online(route: DomainRoute): Promise<{ online: boolean; backend?: string; nodes?: number }> {
+async function online(route: DomainRoute): Promise<{ online: boolean; backend?: string; nodes?: number; classes?: number }> {
   try {
     const response = await fetch(`http://127.0.0.1:${route.port}/api/health`, {
       signal: AbortSignal.timeout(900),
     });
     if (!response.ok) return { online: false };
-    const payload = (await response.json()) as { backend: string; stats: { nodes: number } };
-    return { online: true, backend: payload.backend, nodes: payload.stats.nodes };
+    const payload = (await response.json()) as {
+      backend: string;
+      stats: { nodes: number };
+      ontology: { classes: number };
+    };
+    return {
+      online: true,
+      backend: payload.backend,
+      nodes: payload.stats.nodes,
+      classes: payload.ontology.classes,
+    };
   } catch {
     return { online: false };
   }

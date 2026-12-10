@@ -6,6 +6,8 @@ Most RAG demos retrieve text. This one retrieves *structure*: a formal OWL ontol
 
 Three complete domains ship side by side, behind one URL with a switcher. They share the engine and nothing else — separate processes, separate graphs, separate ontologies.
 
+**Every domain declares at least five classes** — 50 (supply), 24 (baking) and 16 (orbit) — and every graph layer exposes at least five. Both constraints are asserted in the test suite, so a new domain cannot ship thin.
+
 | | **BakeGraph** | **SupplyGraph** | **OrbitGraph** |
 |---|---|---|---|
 | Domain | home baking | supply chain | solar system |

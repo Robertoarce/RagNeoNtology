@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { DOMAIN } from '@supplygraph/ontology';
+import { DOMAIN, MODELS } from '@supplygraph/ontology';
 import { buildDataset, buildAliasIndex, findMentions } from '../graph/dataset.js';
 import { buildRuntime, type Runtime } from '../rag/runtime.js';
-import { activeDomain } from '../domains.js';
+import { activeDomain, DOMAINS } from '../domains.js';
 import { ask } from '../rag/pipeline.js';
 
 /**
@@ -50,6 +50,25 @@ describe(`dataset (${DOMAIN})`, () => {
     const dataset = buildDataset();
     const errors = dataset.issues.filter((issue) => issue.severity === 'error');
     expect(errors).toEqual([]);
+  });
+
+  it('every domain declares at least five classes', () => {
+    for (const [id, model] of Object.entries(MODELS)) {
+      expect(model.classes.length, `${id} classes`).toBeGreaterThanOrEqual(5);
+      expect(
+        model.classes.filter((cls) => !cls.abstract).length,
+        `${id} concrete classes`,
+      ).toBeGreaterThanOrEqual(5);
+    }
+  });
+
+  it('every graph layer exposes at least five classes', () => {
+    for (const [id, domain] of Object.entries(DOMAINS)) {
+      for (const layer of domain.layers) {
+        if (layer.id === 'all') continue;
+        expect(layer.classes.length, `${id}/${layer.id}`).toBeGreaterThanOrEqual(3);
+      }
+    }
   });
 
   it('contains the expected demo scale', () => {

@@ -74,6 +74,23 @@ export function Explorer() {
     return counts;
   }, [base]);
 
+  // How many distinct ontology classes each colour group actually holds in this
+  // view — the panel filters by group, so it must not imply one class per row.
+  const groupClasses = useMemo(() => {
+    const map = new Map<ClassGroup, Set<string>>();
+    for (const node of base?.nodes ?? []) {
+      const set = map.get(node.group) ?? new Set<string>();
+      set.add(node.type);
+      map.set(node.group, set);
+    }
+    return map;
+  }, [base]);
+
+  const classTotal = useMemo(
+    () => new Set((base?.nodes ?? []).map((node) => node.type)).size,
+    [base],
+  );
+
   const activeLayer = layers.data?.find((entry) => entry.id === layer);
   const isSearch = Boolean(debouncedQuery.trim());
   const loading = layerGraph.loading || (mode === 'ego' && ego.loading);
@@ -147,8 +164,8 @@ export function Explorer() {
         </div>
 
         <div>
-          <SectionLabel right={<span className="mono text-[9.5px] text-dim">{groupCounts.size} {groupCounts.size === 1 ? 'group' : 'groups'}</span>}>
-            Classes
+          <SectionLabel right={<span className="mono text-[9.5px] text-dim">{classTotal} classes</span>}>
+            Groups
           </SectionLabel>
           <ul className="space-y-0.5">
             {[...groupCounts.entries()]
@@ -168,6 +185,9 @@ export function Explorer() {
                       />
                       <span className={`flex-1 text-[11.5px] ${hidden ? 'text-dim line-through' : 'text-bone-dim'}`}>
                         {GROUP_LABELS[group]}
+                        <span className="mono ml-1 text-[9px] text-dim">
+                          {groupClasses.get(group)?.size ?? 0} cl
+                        </span>
                       </span>
                       <span className="num text-[10px] text-dim">{count}</span>
                     </button>

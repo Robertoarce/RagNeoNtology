@@ -215,7 +215,7 @@ const ORBIT: DomainDefinition = {
       id: 'system',
       label: 'Solar system',
       description: 'The Sun, the planets, the dwarf planets and their moons.',
-      classes: ['og:Star', 'og:Planet', 'og:DwarfPlanet', 'og:Moon'],
+      classes: ['og:CelestialBody', 'og:Star', 'og:Planet', 'og:DwarfPlanet', 'og:Moon'],
     },
     {
       id: 'missions',

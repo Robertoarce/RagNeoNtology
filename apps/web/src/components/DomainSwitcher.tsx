@@ -80,6 +80,7 @@ export function DomainSwitcher() {
                       style={{ background: entry.online ? '#45e0c8' : '#ff7d8a' }}
                     />
                     {entry.online ? entry.backend : 'offline'}
+                    {entry.online && entry.classes ? ` · ${entry.classes} classes` : ''}
                     {entry.online && entry.nodes ? ` · ${entry.nodes} nodes` : ''}
                   </span>
                 </span>

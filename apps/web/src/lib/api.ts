@@ -304,6 +304,7 @@ export interface GatewayDomain {
   online: boolean;
   active?: boolean;
   nodes?: number;
+  classes?: number;
 }
 
 // ─── baking insights ────────────────────────────────────────────────────────
