@@ -11,17 +11,20 @@
   "scripts": {
     "dev": "pnpm --parallel --filter @supplygraph/api --filter @supplygraph/web dev",
     "build": "pnpm run ontology:build && pnpm -r --filter @supplygraph/web --filter @supplygraph/api build",
-    "start": "pnpm --filter @supplygraph/api start",
+    "start": "cross-env DOMAIN=baking pnpm --filter @supplygraph/api start",
+    "start:supply": "cross-env DOMAIN=supply PORT=8788 pnpm --filter @supplygraph/api start",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "neo4j:up": "docker compose up -d",
     "neo4j:down": "docker compose down",
     "neo4j:status": "docker compose ps",
-    "seed": "pnpm --filter @supplygraph/core seed",
-    "reset": "pnpm --filter @supplygraph/core seed",
+    "seed": "cross-env DOMAIN=baking pnpm --filter @supplygraph/core seed",
+    "seed:supply": "cross-env DOMAIN=supply pnpm --filter @supplygraph/core seed",
+    "reset": "cross-env DOMAIN=baking pnpm --filter @supplygraph/core seed",
     "ontology:build": "pnpm --filter @supplygraph/ontology build"
   },
   "devDependencies": {
+    "cross-env": "^7.0.3",
     "typescript": "^5.7.3"
   }
 }

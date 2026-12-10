@@ -2,6 +2,7 @@ import { NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { api } from './lib/api';
 import { useAsync } from './lib/hooks';
 import { HealthContext, useHealth } from './lib/health';
+import { DomainContext, useDomain, type DomainConfig } from './lib/domain';
 import { Overview } from './pages/Overview';
 import { Explorer } from './pages/Explorer';
 import { Console } from './pages/Console';
@@ -76,7 +77,7 @@ const NAV = [
   },
   {
     section: 'Analysis',
-    items: [{ to: '/analytics', label: 'Exposure', icon: Icons.activity }],
+    items: [{ to: '/analytics', label: 'Insights', icon: Icons.activity }],
   },
 ];
 
@@ -86,7 +87,7 @@ const PAGE_META: Record<string, { title: string; kicker: string }> = {
   '/ask': { title: 'RAG console', kicker: 'Ask, then inspect the evidence' },
   '/ontology': { title: 'Ontology', kicker: 'Classes, properties and constraints' },
   '/documents': { title: 'Documents', kicker: 'The retrieval corpus' },
-  '/analytics': { title: 'Exposure', kicker: 'Where supply risk lands' },
+  '/analytics': { title: 'Insights', kicker: 'Impact, safety and substitutions' },
 };
 
 function BrandMark() {
@@ -129,14 +130,15 @@ function StatusChips() {
 
 function Sidebar() {
   const health = useHealth();
+  const domain = useDomain();
   const stats = health.data?.stats;
   return (
     <aside className="hidden w-[232px] shrink-0 flex-col border-r border-white/[0.06] bg-ink-900 md:flex">
       <div className="flex h-[58px] items-center gap-2.5 border-b border-white/[0.06] px-4">
         <BrandMark />
         <div className="min-w-0">
-          <div className="display truncate text-[13.5px] leading-tight text-bone">SupplyGraph</div>
-          <div className="label !text-[9px] leading-tight">Ontology · RAG</div>
+          <div className="display truncate text-[13.5px] leading-tight text-bone">{domain.brand.name}</div>
+          <div className="label !text-[9px] leading-tight">{domain.brand.tagline}</div>
         </div>
       </div>
 
@@ -255,27 +257,30 @@ function NotFound() {
 
 export default function App() {
   const health = useAsync(() => api.health(), []);
+  const domain = useAsync<DomainConfig>(() => api.domain(), []);
   return (
-    <HealthContext.Provider value={health}>
-      <div className="flex h-full min-h-0">
-        <Sidebar />
-        <div className="flex min-w-0 flex-1 flex-col">
-          <MobileNav />
-          <Topbar />
-          <main className="min-h-0 flex-1 overflow-y-auto">
-            <Routes>
-              <Route path="/" element={<Overview />} />
-              <Route path="/graph" element={<Explorer />} />
-              <Route path="/ask" element={<Console />} />
-              <Route path="/ontology" element={<Ontology />} />
-              <Route path="/documents" element={<Documents />} />
-              <Route path="/analytics" element={<Analytics />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </main>
+    <DomainContext.Provider value={domain.data ?? null}>
+      <HealthContext.Provider value={health}>
+        <div className="flex h-full min-h-0">
+          <Sidebar />
+          <div className="flex min-w-0 flex-1 flex-col">
+            <MobileNav />
+            <Topbar />
+            <main className="min-h-0 flex-1 overflow-y-auto">
+              <Routes>
+                <Route path="/" element={<Overview />} />
+                <Route path="/graph" element={<Explorer />} />
+                <Route path="/ask" element={<Console />} />
+                <Route path="/ontology" element={<Ontology />} />
+                <Route path="/documents" element={<Documents />} />
+                <Route path="/analytics" element={<Analytics />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </main>
+          </div>
         </div>
-      </div>
-    </HealthContext.Provider>
+      </HealthContext.Provider>
+    </DomainContext.Provider>
   );
 }
 

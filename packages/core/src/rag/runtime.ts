@@ -1,5 +1,6 @@
 import type { GraphNode } from '@supplygraph/ontology';
 import { buildAliasIndex } from '../graph/dataset.js';
+import { activeDomain } from '../domains.js';
 import { createEmbedder, type Embedder } from './embeddings.js';
 import { prepareCorpus } from './indexing.js';
 import { MemoryStore } from '../store/memory.js';
@@ -72,7 +73,7 @@ export async function getAliasIndex(runtime: Runtime): Promise<Map<string, strin
   if (!promise) {
     promise = (async () => {
       const nodes = await runtime.store.listAllEntities();
-      return buildAliasIndex(nodes.map(toGraphNode));
+      return buildAliasIndex(nodes.map(toGraphNode), new Set(activeDomain().aliasTokenClasses));
     })();
     aliasCache.set(runtime, promise);
   }

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { api, type OntologyClass } from '../lib/api';
 import { useAsync } from '../lib/hooks';
 import { GROUP_COLORS, GROUP_LABELS } from '../lib/format';
@@ -7,10 +7,17 @@ import { Chip, ErrorState, KeyValue, Loading, SectionLabel, Stat } from '../comp
 
 export function Ontology() {
   const ontology = useAsync(() => api.ontology(), []);
-  const [selected, setSelected] = useState<string>('sg:Supplier');
+  const [selected, setSelected] = useState<string>('');
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set(['sg:EngineeringObject', 'sg:ProcurementObject']));
 
   const data = ontology.data;
+
+  // Default to the first concrete class of whichever ontology is loaded.
+  useEffect(() => {
+    if (selected || !data) return;
+    const first = data.classes.find((cls) => !cls.abstract) ?? data.classes[0];
+    if (first) setSelected(first.id);
+  }, [selected, data]);
 
   const graph = useMemo(() => {
     if (!data) return { nodes: [], edges: [] };
@@ -123,7 +130,7 @@ export function Ontology() {
         </div>
         <div className="border-t border-white/[0.06] px-3 py-2">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            {(Object.keys(GROUP_LABELS) as Array<keyof typeof GROUP_LABELS>)
+            {([...new Set(data.classes.map((cls) => cls.group))] as Array<keyof typeof GROUP_LABELS>)
               .filter((group) => group !== 'knowledge')
               .map((group) => (
                 <span key={group} className="inline-flex items-center gap-1.5 text-[10px] text-mute">

@@ -1,7 +1,7 @@
 # SupplyGraph Supply Chain Ontology v1.0.0
 # An OWL ontology for ontology-grounded retrieval over procurement, production and logistics data. It defines the parties, items, facilities, orders, risks and documents that make up a supply chain, together with the relationships that may be traversed when building a retrieval context.
 #
-# Generated from packages/ontology/src/{classes,properties}.ts — do not edit by hand.
+# Generated from packages/ontology/src — do not edit by hand.
 # Run: pnpm run ontology:build
 
 @prefix sg:      <https://w3id.org/supplygraph/ontology#> .
@@ -14,13 +14,13 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix sh:      <http://www.w3.org/ns/shacl#> .
 
-<https://w3id.org/supplygraph/ontology> a owl:Ontology ;
+<https://w3id.org/supplygraph/ontology#> a owl:Ontology ;
   rdfs:label "SupplyGraph Supply Chain Ontology"@en ;
   rdfs:comment "An OWL ontology for ontology-grounded retrieval over procurement, production and logistics data. It defines the parties, items, facilities, orders, risks and documents that make up a supply chain, together with the relationships that may be traversed when building a retrieval context."@en ;
   owl:versionInfo "1.0.0" ;
   dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-  dcterms:creator "SupplyGraph" ;
-  rdfs:seeAlso <https://w3id.org/supplygraph/ontology#supplier> .
+  dcterms:creator "SupplyGraph / BakeGraph" ;
+  rdfs:seeAlso <https://w3id.org/supplygraph/ontology#> .
 
 #################################################################
 #    Classes
@@ -30,82 +30,82 @@ sg:Entity a owl:Class ;
   rdfs:label "Entity"@en ;
   rdfs:comment "Root class of the SupplyGraph ontology. Every node in the graph is an sg:Entity."@en ;
   owl:deprecated false ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:Party a owl:Class ;
   rdfs:label "Party"@en ;
   rdfs:comment "An economic actor that can enter into supply, purchase or logistics agreements."@en ;
   rdfs:subClassOf sg:Entity ;
   owl:deprecated false ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:Organization a owl:Class ;
   rdfs:label "Organization"@en ;
   rdfs:comment "A legally registered organization participating in the supply network."@en ;
   rdfs:subClassOf sg:Party ;
   owl:deprecated false ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:Supplier a owl:Class ;
   rdfs:label "Supplier"@en ;
   rdfs:comment "An external organization that provides materials, components or services to a plant. Suppliers are the primary source of upstream supply risk."@en ;
   rdfs:subClassOf sg:Organization ;
   skos:altLabel "vendor"@en, "provider"@en, "source"@en, "supply base"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:StrategicSupplier a owl:Class ;
   rdfs:label "Strategic Supplier"@en ;
   rdfs:comment "A supplier on a multi-year agreement with a strategic classification (high spend, low substitutability or joint development)."@en ;
   rdfs:subClassOf sg:Supplier ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:Customer a owl:Class ;
   rdfs:label "Customer"@en ;
   rdfs:comment "An external organization that buys finished goods from the company."@en ;
   rdfs:subClassOf sg:Organization ;
   skos:altLabel "client"@en, "account"@en, "OEM"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:Carrier a owl:Class ;
   rdfs:label "Carrier"@en ;
   rdfs:comment "A logistics service provider moving shipments between facilities and customers."@en ;
   rdfs:subClassOf sg:Organization ;
   skos:altLabel "freight forwarder"@en, "3PL"@en, "logistics"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:Person a owl:Class ;
   rdfs:label "Person"@en ;
   rdfs:comment "An internal employee with a role in the source-to-pay or plan-to-produce process."@en ;
   rdfs:subClassOf sg:Party ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:Buyer a owl:Class ;
   rdfs:label "Buyer"@en ;
   rdfs:comment "A procurement specialist who issues purchase orders and manages supplier relationships."@en ;
   rdfs:subClassOf sg:Person ;
   skos:altLabel "purchaser"@en, "category manager"@en, "sourcing"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:Planner a owl:Class ;
   rdfs:label "Planner"@en ;
   rdfs:comment "A production or demand planner who sequences manufacturing orders and balances capacity."@en ;
   rdfs:subClassOf sg:Person ;
   skos:altLabel "mrp"@en, "scheduler"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:QualityEngineer a owl:Class ;
   rdfs:label "Quality Engineer"@en ;
   rdfs:comment "An engineer responsible for incoming inspection, non-conformance handling and supplier quality."@en ;
   rdfs:subClassOf sg:Person ;
   skos:altLabel "quality"@en, "SQE"@en, "inspector"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:Item a owl:Class ;
   rdfs:label "Item"@en ;
   rdfs:comment "Anything that can be bought, stocked, machined or sold. The abstraction shared by materials and products."@en ;
   rdfs:subClassOf sg:Entity ;
   owl:deprecated false ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:Material a owl:Class ;
   rdfs:label "Material"@en ;
@@ -113,27 +113,27 @@ sg:Material a owl:Class ;
   rdfs:subClassOf sg:Item ;
   skos:altLabel "part"@en, "input"@en, "commodity"@en ;
   owl:deprecated false ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:RawMaterial a owl:Class ;
   rdfs:label "Raw Material"@en ;
   rdfs:comment "A commodity or semi-finished stock that is transformed rather than assembled, e.g. alloy, magnet, wire."@en ;
   rdfs:subClassOf sg:Material ;
   skos:altLabel "commodity"@en, "stock"@en, "alloy"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:Component a owl:Class ;
   rdfs:label "Component"@en ;
   rdfs:comment "An engineered sub-assembly procured or built in-house and mounted into a product."@en ;
   rdfs:subClassOf sg:Material ;
   skos:altLabel "sub-assembly"@en, "assembly"@en, "module"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:PackagingMaterial a owl:Class ;
   rdfs:label "Packaging Material"@en ;
   rdfs:comment "Consumable packaging such as crates, foam inserts and labels."@en ;
   rdfs:subClassOf sg:Material ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:Product a owl:Class ;
   rdfs:label "Product"@en ;
@@ -141,21 +141,21 @@ sg:Product a owl:Class ;
   rdfs:subClassOf sg:Item ;
   skos:altLabel "sku"@en, "article"@en ;
   owl:deprecated false ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:FinishedGood a owl:Class ;
   rdfs:label "Finished Good"@en ;
   rdfs:comment "A saleable end product shipped to customers."@en ;
   rdfs:subClassOf sg:Product ;
   skos:altLabel "end product"@en, "FG"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:SemiFinished a owl:Class ;
   rdfs:label "Semi-Finished Good"@en ;
   rdfs:comment "An intermediate product held in stock and used inside other products or sold as a service part."@en ;
   rdfs:subClassOf sg:Product ;
   skos:altLabel "SFG"@en, "intermediate"@en, "service kit"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:Facility a owl:Class ;
   rdfs:label "Facility"@en ;
@@ -163,214 +163,214 @@ sg:Facility a owl:Class ;
   rdfs:subClassOf sg:Entity ;
   skos:altLabel "site"@en, "location"@en ;
   owl:deprecated false ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:Plant a owl:Class ;
   rdfs:label "Plant"@en ;
   rdfs:comment "A manufacturing site that hosts work centres and executes production orders."@en ;
   rdfs:subClassOf sg:Facility ;
   skos:altLabel "factory"@en, "manufacturing site"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:DistributionCenter a owl:Class ;
   rdfs:label "Distribution Center"@en ;
   rdfs:comment "A finished-goods buffer that serves customer regions."@en ;
   rdfs:subClassOf sg:Facility ;
   skos:altLabel "DC"@en, "hub"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:Warehouse a owl:Class ;
   rdfs:label "Warehouse"@en ;
   rdfs:comment "A storage site for components, spare parts or raw material."@en ;
   rdfs:subClassOf sg:Facility ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:WorkCenter a owl:Class ;
   rdfs:label "Work Center"@en ;
   rdfs:comment "A capacity unit inside a plant (line, cell, machine group) where operations are executed."@en ;
   rdfs:subClassOf sg:Entity ;
   skos:altLabel "line"@en, "cell"@en, "machine"@en, "resource"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:Equipment a owl:Class ;
   rdfs:label "Equipment"@en ;
   rdfs:comment "An individual machine inside a work centre."@en ;
   rdfs:subClassOf sg:Entity ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:EngineeringObject a owl:Class ;
   rdfs:label "Engineering Object"@en ;
   rdfs:comment "Engineering master data describing how a product is defined and built."@en ;
   rdfs:subClassOf sg:Entity ;
   owl:deprecated false ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:BillOfMaterials a owl:Class ;
   rdfs:label "Bill of Materials"@en ;
   rdfs:comment "A versioned list of the components and materials required to build one unit of a product."@en ;
   rdfs:subClassOf sg:EngineeringObject ;
   skos:altLabel "BOM"@en, "structure"@en, "recipe"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:BOMLine a owl:Class ;
   rdfs:label "BOM Line"@en ;
   rdfs:comment "One line of a bill of materials: an item, its quantity per parent unit and its scrap factor."@en ;
   rdfs:subClassOf sg:EngineeringObject ;
   skos:altLabel "structure line"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:Routing a owl:Class ;
   rdfs:label "Routing"@en ;
   rdfs:comment "The ordered sequence of operations used to manufacture an item."@en ;
   rdfs:subClassOf sg:EngineeringObject ;
   skos:altLabel "process plan"@en, "sequence"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:Operation a owl:Class ;
   rdfs:label "Operation"@en ;
   rdfs:comment "A single manufacturing step in a routing, executed at a work centre with a standard time."@en ;
   rdfs:subClassOf sg:EngineeringObject ;
   skos:altLabel "step"@en, "work instruction"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:EngineeringChange a owl:Class ;
   rdfs:label "Engineering Change"@en ;
   rdfs:comment "A formal change notice altering a BOM, routing or specification."@en ;
   rdfs:subClassOf sg:EngineeringObject ;
   skos:altLabel "ECN"@en, "ECO"@en, "change request"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:ProcurementObject a owl:Class ;
   rdfs:label "Procurement Object"@en ;
   rdfs:comment "A document or record in the source-to-pay process."@en ;
   rdfs:subClassOf sg:Entity ;
   owl:deprecated false ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:Requisition a owl:Class ;
   rdfs:label "Purchase Requisition"@en ;
   rdfs:comment "An internal request to buy material, approved before sourcing starts."@en ;
   rdfs:subClassOf sg:ProcurementObject ;
   skos:altLabel "PR"@en, "demand"@en, "requirement"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:Rfq a owl:Class ;
   rdfs:label "Request for Quotation"@en ;
   rdfs:comment "A formal request sent to candidate suppliers to price a scope of supply."@en ;
   rdfs:subClassOf sg:ProcurementObject ;
   skos:altLabel "RFQ"@en, "tender"@en, "bid"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:SupplierQuote a owl:Class ;
   rdfs:label "Supplier Quote"@en ;
   rdfs:comment "A supplier response to an RFQ with price, lead time and validity."@en ;
   rdfs:subClassOf sg:ProcurementObject ;
   skos:altLabel "offer"@en, "quotation"@en, "bid"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:SupplyAgreement a owl:Class ;
   rdfs:label "Supply Agreement"@en ;
   rdfs:comment "A negotiated contract governing price, lead time, capacity and quality obligations with a supplier."@en ;
   rdfs:subClassOf sg:ProcurementObject ;
   skos:altLabel "contract"@en, "frame agreement"@en, "LTA"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:PurchaseOrder a owl:Class ;
   rdfs:label "Purchase Order"@en ;
   rdfs:comment "A binding order to a supplier for one or more items, with delivery dates and destinations."@en ;
   rdfs:subClassOf sg:ProcurementObject ;
   skos:altLabel "PO"@en, "order"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:PurchaseOrderLine a owl:Class ;
   rdfs:label "Purchase Order Line"@en ;
   rdfs:comment "A single item, quantity and price on a purchase order."@en ;
   rdfs:subClassOf sg:ProcurementObject ;
   skos:altLabel "PO line"@en, "schedule line"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:ProductionObject a owl:Class ;
   rdfs:label "Production Object"@en ;
   rdfs:comment "A record produced by the plan-to-produce process."@en ;
   rdfs:subClassOf sg:Entity ;
   owl:deprecated false ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:ProductionPlan a owl:Class ;
   rdfs:label "Production Plan"@en ;
   rdfs:comment "A time-phased volume plan for a plant or product family."@en ;
   rdfs:subClassOf sg:ProductionObject ;
   skos:altLabel "MPS"@en, "schedule"@en, "plan"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:ProductionOrder a owl:Class ;
   rdfs:label "Production Order"@en ;
   rdfs:comment "An order to manufacture a quantity of an item at a plant, consuming components from stock."@en ;
   rdfs:subClassOf sg:ProductionObject ;
   skos:altLabel "MO"@en, "manufacturing order"@en, "work order"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:QualityInspection a owl:Class ;
   rdfs:label "Quality Inspection"@en ;
   rdfs:comment "An inspection lot that checks an item against its specification at goods receipt or in process."@en ;
   rdfs:subClassOf sg:ProductionObject ;
   skos:altLabel "IQC"@en, "inspection lot"@en, "test"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:NonConformance a owl:Class ;
   rdfs:label "Non-Conformance"@en ;
   rdfs:comment "A recorded deviation of a material or product from specification, with disposition."@en ;
   rdfs:subClassOf sg:ProductionObject ;
   skos:altLabel "NC"@en, "defect"@en, "deviation"@en, "NCR"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:LogisticsObject a owl:Class ;
   rdfs:label "Logistics Object"@en ;
   rdfs:comment "A record describing material movement or stock."@en ;
   rdfs:subClassOf sg:Entity ;
   owl:deprecated false ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:InventoryPosition a owl:Class ;
   rdfs:label "Inventory Position"@en ;
   rdfs:comment "The stock on hand for one item at one facility, with safety stock and coverage."@en ;
   rdfs:subClassOf sg:LogisticsObject ;
   skos:altLabel "stock"@en, "on hand"@en, "coverage"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:Shipment a owl:Class ;
   rdfs:label "Shipment"@en ;
   rdfs:comment "A consignment moving between two locations, carried by a carrier."@en ;
   rdfs:subClassOf sg:LogisticsObject ;
   skos:altLabel "delivery"@en, "consignment"@en, "transport"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:Lot a owl:Class ;
   rdfs:label "Lot"@en ;
   rdfs:comment "A traceable batch of an item with a supplier lot number and production origin."@en ;
   rdfs:subClassOf sg:LogisticsObject ;
   skos:altLabel "batch"@en, "traceability"@en, "lot number"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:RiskEvent a owl:Class ;
   rdfs:label "Risk Event"@en ;
   rdfs:comment "A supply, quality or logistics disruption that threatens delivery. Risk events attach to the supplier, material or facility they affect."@en ;
   rdfs:subClassOf sg:Entity ;
   skos:altLabel "disruption"@en, "issue"@en, "risk"@en, "alert"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:Document a owl:Class ;
   rdfs:label "Document"@en ;
   rdfs:comment "A source document in the retrieval corpus: contract, alert, SOP, report or minutes."@en ;
   rdfs:subClassOf sg:Entity ;
   skos:altLabel "source"@en, "file"@en, "record"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:DocumentChunk a owl:Class ;
   rdfs:label "Document Chunk"@en ;
   rdfs:comment "A retrieval unit: a contiguous passage of a document with an embedding and linked entities."@en ;
   rdfs:subClassOf sg:Entity ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 #################################################################
 #    Object properties
@@ -383,7 +383,7 @@ sg:supplies a owl:ObjectProperty ;
   rdfs:range sg:Item ;
   owl:inverseOf sg:suppliedBy ;
   skos:altLabel "provides"@en, "sources"@en, "makes"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:suppliedBy a owl:ObjectProperty ;
   rdfs:label "is supplied by"@en ;
@@ -391,14 +391,14 @@ sg:suppliedBy a owl:ObjectProperty ;
   rdfs:domain sg:Item ;
   rdfs:range sg:Supplier ;
   owl:inverseOf sg:supplies ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:approvedFor a owl:ObjectProperty ;
   rdfs:label "is approved for"@en ;
   rdfs:comment "The supplier appears on the approved vendor list for this item."@en ;
   rdfs:domain sg:Supplier ;
   rdfs:range sg:Item ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:substitutableWith a owl:ObjectProperty ;
   rdfs:label "is substitutable with"@en ;
@@ -406,21 +406,21 @@ sg:substitutableWith a owl:ObjectProperty ;
   rdfs:domain sg:Material ;
   rdfs:range sg:Material ;
   skos:altLabel "alternative"@en, "second source"@en, "replacement"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:soldTo a owl:ObjectProperty ;
   rdfs:label "is sold to"@en ;
   rdfs:comment "The product is delivered to this customer under an active sales contract."@en ;
   rdfs:domain sg:Product ;
   rdfs:range sg:Customer ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:hasBom a owl:ObjectProperty ;
   rdfs:label "has bill of materials"@en ;
   rdfs:comment "The current bill of materials that defines the item structure. Both finished goods and in-house built components carry a BOM."@en ;
   rdfs:domain sg:Item ;
   rdfs:range sg:BillOfMaterials ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:bomOf a owl:ObjectProperty ;
   rdfs:label "is BOM of"@en ;
@@ -428,14 +428,14 @@ sg:bomOf a owl:ObjectProperty ;
   rdfs:domain sg:BillOfMaterials ;
   rdfs:range sg:Item ;
   owl:inverseOf sg:hasBom ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:hasBomLine a owl:ObjectProperty ;
   rdfs:label "has BOM line"@en ;
   rdfs:comment "A structure line of the bill of materials."@en ;
   rdfs:domain sg:BillOfMaterials ;
   rdfs:range sg:BOMLine ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:requiresItem a owl:ObjectProperty ;
   rdfs:label "requires item"@en ;
@@ -443,7 +443,7 @@ sg:requiresItem a owl:ObjectProperty ;
   rdfs:domain sg:BOMLine ;
   rdfs:range sg:Item ;
   skos:altLabel "consumes"@en, "uses"@en, "component of"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:incorporates a owl:ObjectProperty ;
   rdfs:label "incorporates"@en ;
@@ -452,63 +452,63 @@ sg:incorporates a owl:ObjectProperty ;
   rdfs:range sg:Material ;
   skos:altLabel "where used"@en, "contains"@en, "uses material"@en ;
   rdfs:isDefinedBy <https://w3id.org/supplygraph/ontology#materialised-view> ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:routingFor a owl:ObjectProperty ;
   rdfs:label "is routing for"@en ;
   rdfs:comment "The item manufactured with this routing."@en ;
   rdfs:domain sg:Routing ;
   rdfs:range sg:Item ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:hasOperation a owl:ObjectProperty ;
   rdfs:label "has operation"@en ;
   rdfs:comment "An operation in the routing sequence."@en ;
   rdfs:domain sg:Routing ;
   rdfs:range sg:Operation ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:performedAt a owl:ObjectProperty ;
   rdfs:label "is performed at"@en ;
   rdfs:comment "The work centre where the operation is executed."@en ;
   rdfs:domain sg:Operation ;
   rdfs:range sg:WorkCenter ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:changesBom a owl:ObjectProperty ;
   rdfs:label "changes"@en ;
   rdfs:comment "The engineering change modifies this bill of materials."@en ;
   rdfs:domain sg:EngineeringChange ;
   rdfs:range sg:BillOfMaterials ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:governs a owl:ObjectProperty ;
   rdfs:label "governs supply from"@en ;
   rdfs:comment "The agreement that sets commercial terms with the supplier."@en ;
   rdfs:domain sg:SupplyAgreement ;
   rdfs:range sg:Supplier ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:coversItem a owl:ObjectProperty ;
   rdfs:label "covers item"@en ;
   rdfs:comment "The item priced and governed by the agreement."@en ;
   rdfs:domain sg:SupplyAgreement ;
   rdfs:range sg:Item ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:placedWith a owl:ObjectProperty ;
   rdfs:label "is placed with"@en ;
   rdfs:comment "The supplier that receives the purchase order."@en ;
   rdfs:domain sg:PurchaseOrder ;
   rdfs:range sg:Supplier ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:hasPoLine a owl:ObjectProperty ;
   rdfs:label "has line"@en ;
   rdfs:comment "A line item of the purchase order."@en ;
   rdfs:domain sg:PurchaseOrder ;
   rdfs:range sg:PurchaseOrderLine ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:lineOf a owl:ObjectProperty ;
   rdfs:label "is line of"@en ;
@@ -516,224 +516,224 @@ sg:lineOf a owl:ObjectProperty ;
   rdfs:domain sg:PurchaseOrderLine ;
   rdfs:range sg:PurchaseOrder ;
   owl:inverseOf sg:hasPoLine ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:ordersItem a owl:ObjectProperty ;
   rdfs:label "orders item"@en ;
   rdfs:comment "The item bought on this purchase order line."@en ;
   rdfs:domain sg:PurchaseOrderLine ;
   rdfs:range sg:Item ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:deliversTo a owl:ObjectProperty ;
   rdfs:label "delivers to"@en ;
   rdfs:comment "The facility where the ordered goods must be delivered."@en ;
   rdfs:domain sg:PurchaseOrder ;
   rdfs:range sg:Facility ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:issuedBy a owl:ObjectProperty ;
   rdfs:label "is issued by"@en ;
   rdfs:comment "The buyer who created and owns the purchase order."@en ;
   rdfs:domain sg:PurchaseOrder ;
   rdfs:range sg:Buyer ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:fulfills a owl:ObjectProperty ;
   rdfs:label "fulfils"@en ;
   rdfs:comment "The requisition that this purchase order fulfils."@en ;
   rdfs:domain sg:PurchaseOrder ;
   rdfs:range sg:Requisition ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:demands a owl:ObjectProperty ;
   rdfs:label "demands"@en ;
   rdfs:comment "The item requested by the requisition."@en ;
   rdfs:domain sg:Requisition ;
   rdfs:range sg:Item ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:respondsTo a owl:ObjectProperty ;
   rdfs:label "responds to"@en ;
   rdfs:comment "The RFQ that the quote answers."@en ;
   rdfs:domain sg:SupplierQuote ;
   rdfs:range sg:Rfq ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:quotedBy a owl:ObjectProperty ;
   rdfs:label "is quoted by"@en ;
   rdfs:comment "The supplier that submitted the quote."@en ;
   rdfs:domain sg:SupplierQuote ;
   rdfs:range sg:Supplier ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:targetsItem a owl:ObjectProperty ;
   rdfs:label "targets item"@en ;
   rdfs:comment "The item that an RFQ or quote prices."@en ;
   rdfs:domain sg:Rfq ;
   rdfs:range sg:Item ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:producesItem a owl:ObjectProperty ;
   rdfs:label "produces item"@en ;
   rdfs:comment "The item manufactured by the production order."@en ;
   rdfs:domain sg:ProductionOrder ;
   rdfs:range sg:Item ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:consumesItem a owl:ObjectProperty ;
   rdfs:label "consumes item"@en ;
   rdfs:comment "A component or material consumed by the production order."@en ;
   rdfs:domain sg:ProductionOrder ;
   rdfs:range sg:Item ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:executedAt a owl:ObjectProperty ;
   rdfs:label "is executed at"@en ;
   rdfs:comment "The plant where the production order runs."@en ;
   rdfs:domain sg:ProductionOrder ;
   rdfs:range sg:Plant ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:usesWorkCenter a owl:ObjectProperty ;
   rdfs:label "uses work centre"@en ;
   rdfs:comment "A work centre reserved by the production order."@en ;
   rdfs:domain sg:ProductionOrder ;
   rdfs:range sg:WorkCenter ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:plannedBy a owl:ObjectProperty ;
   rdfs:label "is planned by"@en ;
   rdfs:comment "The planner responsible for the production order."@en ;
   rdfs:domain sg:ProductionOrder ;
   rdfs:range sg:Planner ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:plansFor a owl:ObjectProperty ;
   rdfs:label "plans for"@en ;
   rdfs:comment "The product family covered by the production plan."@en ;
   rdfs:domain sg:ProductionPlan ;
   rdfs:range sg:Product ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:inspectsItem a owl:ObjectProperty ;
   rdfs:label "inspects item"@en ;
   rdfs:comment "The item checked by the quality inspection."@en ;
   rdfs:domain sg:QualityInspection ;
   rdfs:range sg:Item ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:inspectsLot a owl:ObjectProperty ;
   rdfs:label "inspects lot"@en ;
   rdfs:comment "The supplier lot sampled by the inspection."@en ;
   rdfs:domain sg:QualityInspection ;
   rdfs:range sg:Lot ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:raisedAgainst a owl:ObjectProperty ;
   rdfs:label "is raised against"@en ;
   rdfs:comment "The item that the non-conformance is recorded against."@en ;
   rdfs:domain sg:NonConformance ;
   rdfs:range sg:Item ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:tracedToLot a owl:ObjectProperty ;
   rdfs:label "is traced to lot"@en ;
   rdfs:comment "The lot in which the defect was found."@en ;
   rdfs:domain sg:NonConformance ;
   rdfs:range sg:Lot ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:affectsSupplier a owl:ObjectProperty ;
   rdfs:label "affects supplier"@en ;
   rdfs:comment "The supplier exposed to the risk event."@en ;
   rdfs:domain sg:RiskEvent ;
   rdfs:range sg:Supplier ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:affectsItem a owl:ObjectProperty ;
   rdfs:label "affects item"@en ;
   rdfs:comment "The item whose supply or quality is threatened."@en ;
   rdfs:domain sg:RiskEvent ;
   rdfs:range sg:Item ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:affectsFacility a owl:ObjectProperty ;
   rdfs:label "affects facility"@en ;
   rdfs:comment "The facility whose operations are disturbed."@en ;
   rdfs:domain sg:RiskEvent ;
   rdfs:range sg:Facility ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:mitigatedBy a owl:ObjectProperty ;
   rdfs:label "is mitigated by"@en ;
   rdfs:comment "The procurement or engineering action that reduces the exposure."@en ;
   rdfs:domain sg:RiskEvent ;
   rdfs:range sg:ProcurementObject ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:storedAt a owl:ObjectProperty ;
   rdfs:label "is stored at"@en ;
   rdfs:comment "The facility holding the inventory."@en ;
   rdfs:domain sg:InventoryPosition ;
   rdfs:range sg:Facility ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:inventoryOf a owl:ObjectProperty ;
   rdfs:label "is inventory of"@en ;
   rdfs:comment "The item being stocked."@en ;
   rdfs:domain sg:InventoryPosition ;
   rdfs:range sg:Item ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:carriedBy a owl:ObjectProperty ;
   rdfs:label "is carried by"@en ;
   rdfs:comment "The carrier transporting the shipment."@en ;
   rdfs:domain sg:Shipment ;
   rdfs:range sg:Carrier ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:containsLot a owl:ObjectProperty ;
   rdfs:label "contains lot"@en ;
   rdfs:comment "A traceable lot included in the shipment."@en ;
   rdfs:domain sg:Shipment ;
   rdfs:range sg:Lot ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:lotOf a owl:ObjectProperty ;
   rdfs:label "is lot of"@en ;
   rdfs:comment "The item that the lot belongs to."@en ;
   rdfs:domain sg:Lot ;
   rdfs:range sg:Item ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:producedLotAt a owl:ObjectProperty ;
   rdfs:label "was produced at"@en ;
   rdfs:comment "The plant that produced the lot."@en ;
   rdfs:domain sg:Lot ;
   rdfs:range sg:Plant ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:boundFor a owl:ObjectProperty ;
   rdfs:label "is bound for"@en ;
   rdfs:comment "The customer receiving the shipment."@en ;
   rdfs:domain sg:Shipment ;
   rdfs:range sg:Customer ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:loadedAt a owl:ObjectProperty ;
   rdfs:label "is loaded at"@en ;
   rdfs:comment "The facility where the shipment was loaded."@en ;
   rdfs:domain sg:Shipment ;
   rdfs:range sg:Facility ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:basedAt a owl:ObjectProperty ;
   rdfs:label "is based at"@en ;
   rdfs:comment "The facility where the person works."@en ;
   rdfs:domain sg:Person ;
   rdfs:range sg:Facility ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:documents a owl:ObjectProperty ;
   rdfs:label "documents"@en ;
@@ -741,14 +741,14 @@ sg:documents a owl:ObjectProperty ;
   rdfs:domain sg:Document ;
   rdfs:range sg:Entity ;
   skos:altLabel "evidence"@en, "about"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:hasChunk a owl:ObjectProperty ;
   rdfs:label "has chunk"@en ;
   rdfs:comment "A retrieval chunk carved from the document."@en ;
   rdfs:domain sg:Document ;
   rdfs:range sg:DocumentChunk ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 sg:mentions a owl:ObjectProperty ;
   rdfs:label "mentions"@en ;
@@ -756,7 +756,7 @@ sg:mentions a owl:ObjectProperty ;
   rdfs:domain sg:DocumentChunk ;
   rdfs:range sg:Entity ;
   skos:altLabel "references"@en, "cites"@en, "links"@en ;
-  dcterms:isPartOf <https://w3id.org/supplygraph/ontology> .
+  dcterms:isPartOf <https://w3id.org/supplygraph/ontology#> .
 
 #################################################################
 #    Datatype properties

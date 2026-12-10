@@ -1,4 +1,5 @@
 import type { GraphStore, NodeDTO, SubgraphDTO } from './store/types.js';
+import { documentClassIds } from './domains.js';
 
 export interface ProductExposure {
   product: NodeDTO;
@@ -25,7 +26,7 @@ export interface ImpactAnalysis {
   };
 }
 
-const EXCLUDED = ['sg:Document', 'sg:DocumentChunk'];
+const EXCLUDED = documentClassIds();
 
 /**
  * Classes that belong in an exposure picture. Structural join objects (BOM

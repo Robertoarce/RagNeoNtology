@@ -1,0 +1,104 @@
+# SHACL shapes for BakeGraph Home Baking Ontology.
+# Generated from packages/ontology/src — do not edit by hand.
+
+@prefix bk:      <https://w3id.org/bakegraph/ontology#> .
+@prefix bkd:     <https://w3id.org/bakegraph/data/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+
+<https://w3id.org/bakegraph/ontology#shapes> a owl:Ontology ;
+  rdfs:comment "SHACL shapes derived from the class definitions."@en .
+
+bk:IngredientShape a sh:NodeShape ;
+  sh:targetClass bk:Ingredient ;
+  rdfs:label "Ingredient shape"@en ;
+  sh:property [
+    sh:path bk:category ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "category" ;
+  ] ;
+  sh:property [
+    sh:path bk:unit ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "unit" ;
+  ] ;
+  .
+
+bk:TechniqueShape a sh:NodeShape ;
+  sh:targetClass bk:Technique ;
+  rdfs:label "Technique shape"@en ;
+  sh:property [
+    sh:path bk:durationMinutes ;
+    sh:minCount 1 ;
+    sh:datatype xsd:integer ;
+    sh:name "durationMinutes" ;
+  ] ;
+  .
+
+bk:EquipmentShape a sh:NodeShape ;
+  sh:targetClass bk:Equipment ;
+  rdfs:label "Equipment shape"@en ;
+  sh:property [
+    sh:path bk:category ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "category" ;
+  ] ;
+  .
+
+bk:OccasionShape a sh:NodeShape ;
+  sh:targetClass bk:Occasion ;
+  rdfs:label "Occasion shape"@en ;
+  sh:property [
+    sh:path bk:date ;
+    sh:minCount 1 ;
+    sh:datatype xsd:date ;
+    sh:name "date" ;
+  ] ;
+  .
+
+bk:PersonShape a sh:NodeShape ;
+  sh:targetClass bk:Person ;
+  rdfs:label "Person shape"@en ;
+  sh:property [
+    sh:path bk:name ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "name" ;
+  ] ;
+  .
+
+bk:ShopShape a sh:NodeShape ;
+  sh:targetClass bk:Shop ;
+  rdfs:label "Shop shape"@en ;
+  sh:property [
+    sh:path bk:name ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "name" ;
+  ] ;
+  .
+
+bk:DocumentShape a sh:NodeShape ;
+  sh:targetClass bk:Document ;
+  rdfs:label "Document shape"@en ;
+  sh:property [
+    sh:path bk:docType ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "docType" ;
+  ] ;
+  sh:property [
+    sh:path bk:date ;
+    sh:minCount 1 ;
+    sh:datatype xsd:date ;
+    sh:name "date" ;
+  ] ;
+  .

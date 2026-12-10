@@ -10,6 +10,12 @@ export const GROUP_COLORS: Record<ClassGroup, string> = {
   logistics: '#b69cff',
   knowledge: '#93a0b4',
   risk: '#ff7d8a',
+  recipe: '#ffb86b',
+  technique: '#69c8ff',
+  equipment: '#b69cff',
+  allergen: '#ff6b6b',
+  occasion: '#f9a8d4',
+  person: '#fcd34d',
 };
 
 export const GROUP_LABELS: Record<ClassGroup, string> = {
@@ -21,6 +27,12 @@ export const GROUP_LABELS: Record<ClassGroup, string> = {
   logistics: 'Logistics',
   knowledge: 'Knowledge',
   risk: 'Risk',
+  recipe: 'Recipes',
+  technique: 'Techniques',
+  equipment: 'Equipment',
+  allergen: 'Allergens',
+  occasion: 'Occasions',
+  person: 'People',
 };
 
 export function formatMoney(value: number, currency = 'EUR'): string {

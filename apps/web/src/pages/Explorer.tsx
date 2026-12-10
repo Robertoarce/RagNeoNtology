@@ -2,12 +2,14 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { api, type ClassGroup, type GraphPayload, type Subgraph } from '../lib/api';
 import { useAsync, useDebounced } from '../lib/hooks';
+import { useDomain } from '../lib/domain';
 import { GROUP_COLORS, GROUP_LABELS } from '../lib/format';
 import { GraphView, type GraphApi, type LayoutName } from '../components/GraphView';
 import { Chip, EmptyState, ErrorState, KeyValue, Legend, Loading, SectionLabel } from '../components/ui';
 
 export function Explorer() {
-  const [layer, setLayer] = useState('supply');
+  const domain = useDomain();
+  const [layer, setLayer] = useState('');
   const [query, setQuery] = useState('');
   const debouncedQuery = useDebounced(query, 320);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -29,6 +31,11 @@ export function Explorer() {
     setMode('ego');
     setSearchParams({}, { replace: true });
   }, [searchParams, setSearchParams]);
+
+  // Default to the domain's first layer once the config arrives.
+  useEffect(() => {
+    if (!layer && domain.layers.length) setLayer(domain.layers[0]!.id);
+  }, [layer, domain.layers]);
 
   const layers = useAsync(() => api.layers(), []);
   const layerGraph = useAsync<GraphPayload>(
@@ -111,7 +118,7 @@ export function Explorer() {
           <SectionLabel>Search</SectionLabel>
           <input
             className="field !h-[32px] !text-[12px]"
-            placeholder="Supplier, item, order…"
+            placeholder={domain.copy.searchPlaceholder}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
@@ -212,8 +219,8 @@ export function Explorer() {
 
         <div className="mt-auto hidden pt-2 lg:block">
           <p className="text-[10px] leading-relaxed text-dim">
-            Nodes are sized by degree. Dashed edges are BOM explosion shortcuts derived at load
-            time from the structure.
+            Nodes are sized by degree. Dashed edges are shortcuts materialised at load time
+            from the structure — a BOM explosion in the supply graph.
           </p>
         </div>
       </aside>

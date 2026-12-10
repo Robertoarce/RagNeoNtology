@@ -1,0 +1,324 @@
+{
+  "documents": [
+    {
+      "id": "doc-card-victoria",
+      "title": "Recipe card — Victoria sponge",
+      "docType": "recipe-card",
+      "date": "2026-11-02",
+      "author": "Marta",
+      "entities": ["rec-victoria-sponge", "ing-butter", "ing-caster-sugar", "ing-eggs", "ing-flour-plain", "ing-vanilla", "eq-oven"],
+      "sections": [
+        {
+          "heading": "1. Ingredients",
+          "text": "Two hundred grams of unsalted butter, two hundred grams of caster sugar, four free-range eggs, two hundred grams of plain flour and a teaspoon of vanilla extract. That is the whole list, and it is why this is the first cake I teach anyone. The equal-weights rule does most of the work: butter, sugar, eggs and flour all weigh the same, so once the butter is on the scales everything else follows. I take the butter out an hour early, cut it into cubes and leave it on the windowsill. Cold butter will not cream, and the microwave gives me melted edges before the middle is soft. The eggs come out at the same time, because cold eggs curdle the mixture. Two twenty-centimetre tins, greased and lined, and the oven on at 180 °C."
+        },
+        {
+          "heading": "2. Method",
+          "text": "Cream the butter and sugar for a full ten minutes, scraping the bowl down twice. Most people stop at four minutes because it looks pale; it needs to be properly white and fluffy, and the sugar should stop feeling gritty when I rub a little between my fingers. Whisk the eggs in a jug with the vanilla, then add them a spoonful at a time, beating well after each one. If the mixture turns grainy, a tablespoon of the weighed flour brings it back. Fold in the rest of the flour with a metal spoon, cutting down through the middle and turning the bowl, until there are no dry streaks left. Divide between the tins, smooth the tops and bake for twenty-five minutes at 180 °C without opening the door."
+        },
+        {
+          "heading": "3. How to tell it is done",
+          "text": "Twenty-five minutes, then the tests. The edges should have shrunk a couple of millimetres away from the sides of the tin, and the top should spring back when I press it gently with a fingertip. A skewer into the centre comes out clean, though I try to use the same hole twice rather than stabbing the sponge all over. A little crumb on the skewer is fine if the cake springs back; a wet smear means five more minutes. The tins sit on a rack for ten minutes before I turn the cakes out, because a warm sponge is fragile and will crack. That rest is part of the sixty minutes. Once cold, sandwich the two layers with buttercream made from butter, caster sugar and the last of the vanilla."
+        },
+        {
+          "heading": "4. What went wrong the first time",
+          "text": "The first one looked fine and ate like cardboard. I had creamed for four minutes, not ten, because it looked pale enough and I was impatient. I had put both tins on the one shelf, with the back tin half over the hot spot at the back of the oven, so the back cake was dark on one side and dry all through. And I baked for thirty-five minutes because I kept opening the door to look, which drops the temperature every time. What I do now: ten minutes of creaming by the clock, rotate the tins after twelve minutes, no peeking, and start testing at twenty-two. The corrected timings are on this card, and the crossed-out thirty-five is still visible if you hold it up to the light."
+        }
+      ]
+    },
+    {
+      "id": "doc-card-sourdough",
+      "title": "Recipe card — Sourdough loaf",
+      "docType": "recipe-card",
+      "date": "2026-10-18",
+      "author": "Marta",
+      "entities": ["rec-sourdough-loaf", "ing-flour-bread", "ing-starter", "ing-salt", "eq-cast-iron-pot", "eq-proving-basket", "tech-proofing"],
+      "sections": [
+        {
+          "heading": "1. Feeding the night before",
+          "text": "The night before a bake I feed the starter. A hundred grams out of the jar, into a clean one with a hundred grams of strong white bread flour and a hundred grams of warm water, stirred until no dry flour is left. It sits covered with a cloth on the counter, not in the fridge, and by morning it should be domed and bubbly and smell of yoghurt and apples. If it smells of nail varnish it is hungry, so I feed it again and wait four hours. The loaf takes 795 minutes end to end, and most of that is waiting rather than working: thirty minutes of prep, forty-five minutes in the oven, and the rest is fermentation and proof. A loaf for Saturday morning starts on Friday night, so the schedule bends around the starter, not the other way round."
+        },
+        {
+          "heading": "2. The dough",
+          "text": "Five hundred grams of strong white bread flour, a hundred grams of starter, ten grams of fine sea salt and three hundred and fifty grams of water. That is seventy per cent hydration, wet enough to be interesting and not so wet that it cannot be handled. I mix the flour and water first and leave it for half an hour, which hydrates the flour and makes everything less sticky. Then the starter and the salt go in and I squeeze it all together in the bowl with a wet hand until it is roughly uniform. It looks shaggy and unpromising at this stage, and that is normal. The salt goes in with the starter rather than at the start because it tightens the gluten, and I have never had a reason to test the alternative."
+        },
+        {
+          "heading": "3. Stretch and fold",
+          "text": "Four sets of stretch and fold, thirty minutes apart. Wet hand, lift one side of the dough up and over towards the middle, turn the bowl a quarter turn, repeat until I have been all the way round. That is one set and it takes about a minute. Between sets the bowl sits covered on the counter. By the fourth set the dough has gone from a slack puddle to something I can tension, and it holds a rough dome. Then it rests half an hour before shaping. I shape on a lightly floured bench, pulling the dough towards me with a scraper to build tension, and leave it seam-side up in a floured proving basket. The basket matters more than I expected: a loose shape collapses in the pot and comes out a flat disc with a good crust and no height."
+        },
+        {
+          "heading": "4. Overnight proof and the bake",
+          "text": "Into the fridge overnight, twelve hours or so, seam-side up in the basket. Cold slows the yeast and lets the flavour build; a loaf proofed warm for two hours tastes of bread, and one proofed cold overnight tastes of more than that. In the morning the dough should have risen by about half again and spring back slowly under a floured finger. If the dent stays, it is over-proofed; if it springs back at once and completely, it needs longer. I heat the oven to 240 °C with the cast-iron pot inside for half an hour, tip the dough in, score once down the middle and get the lid on fast. Thirty minutes with the lid on and fifteen without, and the pot is what gives me the steam. Cool it completely on a rack before cutting, which is the hardest instruction on the card."
+        }
+      ]
+    },
+    {
+      "id": "doc-sourdough-trouble",
+      "title": "Sourdough troubleshooting",
+      "docType": "troubleshooting",
+      "date": "2026-11-30",
+      "author": "Marta",
+      "entities": ["rec-sourdough-loaf", "ing-starter", "tech-proofing", "eq-oven", "eq-cast-iron-pot", "eq-proving-basket", "tech-folding"],
+      "sections": [
+        {
+          "heading": "1. Dense crumb",
+          "text": "A dense, close crumb usually means one of three things, and they are worth separating before changing anything. Under-proofing is the commonest: the dough went in before the yeast had finished, so the bubbles are small and the loaf is heavy at the bottom. A weak starter is the second: it looked bubbly but had not peaked, and a starter that has collapsed back has already spent its energy. Too little steam is the third, and the one I ignored for months, because steam keeps the crust soft long enough for the loaf to expand. My worst loaf had all three at once and I ate it anyway, with a lot of soup. The fix for each is different, which is why the diagnosis has to come before the flour."
+        },
+        {
+          "heading": "2. Large tunnels",
+          "text": "One or two big holes surrounded by tight crumb is a different fault and should not be treated as the same one. That pattern usually means the dough was under-proofed and the shaping was loose: a pocket of gas found a weak spot and expanded there instead of being spread through the crumb. It can also mean the folds were too gentle, so the layers never developed. The loaf looks impressive in a photograph and is annoying to butter. What helps is more tension at shaping and a little longer in the basket, checking with the poke test rather than the clock. Holes just under the crust mean the seam split; holes scattered through the middle mean fermentation. Same symptom, different cause, different correction."
+        },
+        {
+          "heading": "3. No oven spring",
+          "text": "No oven spring, a flat loaf and a pale crust point at the oven end rather than the dough. The pot has to be properly hot, not merely warm: half an hour at 240 °C with the pot inside, and the door stays shut until the dough is ready to go in. Every second the door is open costs heat. A cold pot, a cool oven, or a loaf left on the bench while I fumbled with the parchment all give me a disc. Scoring matters too: a shallow cut gives the loaf nowhere to open, so it expands sideways. One long cut at a shallow angle, lid on fast. The oven is hottest at the back, so the pot goes in the middle and I turn it when the lid comes off at thirty minutes."
+        },
+        {
+          "heading": "4. Reading the crumb",
+          "text": "Cut the loaf in half and look at the holes before deciding anything. Small even holes all the way through, with a tight band just above the base, mean under-fermentation. Large irregular holes and a glossy, translucent crumb mean the fermentation was good and the shaping was loose. A gummy line at the bottom means the loaf went in cold or came out early, because the base is the last part to cook. A pale thick crust with a tight crumb usually means not enough heat in the first ten minutes. I write down what the crumb looked like next to what I changed, because memory is unreliable and every loaf feels like the first one by the time I am cutting it."
+        },
+        {
+          "heading": "5. What to change next bake",
+          "text": "One change per bake. That is the rule I made after a month of changing three things and learning nothing. If the crumb was dense and the poke test sprang back at once, next time I add an hour to the bulk and keep everything else identical. If the starter was slow to peak, I feed it twice a day for two days before baking and change nothing else. If there is no spring but the crumb is open, the dough was fine and the pot was not hot enough, so I preheat for longer. The card stays the same and the note underneath it changes. Baking the same loaf again and again is the only way I have found to make the variables mean anything."
+        }
+      ]
+    },
+    {
+      "id": "doc-substitutions",
+      "title": "Substitution guide",
+      "docType": "substitution-guide",
+      "date": "2026-11-21",
+      "author": "Marta",
+      "entities": ["ing-buttermilk", "ing-milk", "ing-lemon", "ing-banana", "ing-eggs", "ing-olive-oil", "ing-butter"],
+      "sections": [
+        {
+          "heading": "1. Buttermilk from milk and lemon",
+          "text": "Fifteen millilitres of lemon juice into a measuring jug, then top up with whole milk to a hundred and fifty millilitres and leave it for ten minutes. It thickens and looks slightly curdled, which is exactly what I want, and it is enough for one batch of scones. The acid matters for the rise as well as the flavour: scones rely on baking powder, and the acid gives it a head start. If I have no lemon I use the same volume of milk with a teaspoon of juice from the little bottle in the door, which is not as good but works. The swap is one for one by volume, and I do not make it where the buttermilk is the main event, because there is a difference between soured milk and the real cultured thing."
+        },
+        {
+          "heading": "2. Banana instead of eggs",
+          "text": "Half a banana, well mashed, stands in for one egg in most cakes, and I have used it in banana bread out of necessity rather than principle. It binds and it moistens, but it does not lift, so anything that depends on eggs for rise will be denser and a little heavier. It also brings sugar and banana flavour, which is fine in banana bread and very wrong in a Victoria sponge. The colour is the giveaway: a banana-swapped bake browns faster, so I drop the oven ten degrees and check early. For brownies the swap is actually pleasant, giving a fudgier middle, though the top crust is less shiny. It is not an allergy solution either; it is a what-is-in-the-fruit-bowl solution."
+        },
+        {
+          "heading": "3. Olive oil for butter",
+          "text": "Eighty grams of melted butter becomes sixty millilitres of olive oil, which is roughly three quarters by volume, and this only works where the butter is melted anyway. In a cake where the butter is creamed with sugar, oil will not trap the air and the crumb comes out close and slightly damp. In pizza dough, where the twenty millilitres of olive oil is there for softness and flavour, the swap runs the other way: butter would make it richer but I would not bother. The flavour of the oil comes through, so a peppery oil is wrong for a delicate sponge and good in a brownie. And oil browns differently at the edges because it handles heat differently from butter."
+        },
+        {
+          "heading": "4. The three flours",
+          "text": "Plain flour is the default and the one I buy in the biggest bag. Strong white bread flour has more protein, drinks more water and gives a chewier crumb, which is why sourdough, croissants and cinnamon rolls ask for it; using it in a sponge makes the cake tough and rubbery. Type 00 flour is milled very fine from softer wheat, and it is what pizza dough wants: it stretches without tearing and gives a crisper base, though I have used it in a sponge in a pinch and nobody complained. Swapping bread flour for plain needs more liquid, and swapping 00 for plain needs less. If the recipe does not tell me which flour, the answer for cakes is plain, and for anything with yeast it is usually bread flour."
+        },
+        {
+          "heading": "5. Swaps that do not work",
+          "text": "Ground almonds for plain flour is the one that catches people out. It works for a small proportion, a quarter at most, and it puts tree nuts into the bake, which rules it out of anything Nina will eat. As a straight swap there is no gluten, so the cake collapses and the texture is sandy. Baking powder will not stand in for yeast, whatever the internet says: it makes a quick bread, not a loaf. Cream cheese for butter only works in a frosting, where it is already soft; in a sponge it makes a heavy, wet cake. Brown sugar for caster sugar adds moisture and colour, lovely in banana bread and wrong in a Victoria sponge. And double cream for milk in a scone dough makes them rich and flat, not light."
+        }
+      ]
+    },
+    {
+      "id": "doc-oven-notes",
+      "title": "Notes on the oven",
+      "docType": "oven-note",
+      "date": "2026-09-12",
+      "author": "Marta",
+      "entities": ["eq-oven", "eq-thermometer", "rec-pizza-dough", "rec-buttermilk-scones"],
+      "sections": [
+        {
+          "heading": "1. What the oven is",
+          "text": "Small, fan, one shelf, and the dial stops at 220 °C. It takes about fifteen minutes to come up to temperature and another ten to settle, which is why the first thing in is always the thing that matters least. The fan means a recipe written for a conventional oven needs about twenty degrees less on the dial, and my cards are written for this oven, so 180 °C on the card is 180 °C on the dial. The back left corner is the hot spot; I have measured it and it is consistently the darkest place in the oven for anything that sits near it. One shelf means one tray at a time, or two trays swapped halfway, and no pretending otherwise. Anything that needs two trays, like a batch of scones, gets baked in two rounds rather than crowded."
+        },
+        {
+          "heading": "2. Where the shelf goes",
+          "text": "Middle shelf for almost everything: cakes, bread, brownies, traybakes. The exceptions are pizza, which goes on the top shelf to catch the most heat, and anything with a pastry base, which goes low so the base cooks before the top burns. I rotate the tin after half the baking time, turning it front to back and swapping sides if there is more than one, and I do it quickly with the door open for as short a time as possible. Rotating is the single biggest improvement I have made to the results from this oven, more than any recipe change. Without it one edge of every cake is dark and the other is pale, and I used to think it was my mixing."
+        },
+        {
+          "heading": "3. Why pizza is baked at 220",
+          "text": "The pizza dough card asks for 250 °C, and this oven cannot get there. The dial stops at 220 and the thermostat is optimistic even about that. So the pizza goes in at 220 on the top shelf with the oven preheated for at least half an hour, and it takes ten minutes rather than the six or seven a proper pizza oven would give. The result is a crisper, drier base than a real pizzeria and it is honestly good. The one thing I do not do is open the door to look. The other confusion with pizza is time: the card says 1470 minutes, and almost all of that is the cold rest in the fridge, not the bake. Ten minutes in the oven, a day and a bit in the fridge."
+        },
+        {
+          "heading": "4. The probe thermometer",
+          "text": "The probe thermometer is the only reason I know any of this. I hang the probe in the middle of the oven, clipped to the shelf, and leave it there for ten minutes before I trust the number. Set to 180 it reads about 190 at the back and 175 at the front, which explains a lot of my early cakes. For bread I use the same probe in the loaf: 96 °C in the middle means it is done, and it has never let me down, even when the crust looks pale. It also settles arguments about whether the oven is really at temperature when the light goes out. It is not. The light means the element is off, not that the oven is ready."
+        }
+      ]
+    },
+    {
+      "id": "doc-bake-sale-plan",
+      "title": "Office bake sale plan",
+      "docType": "plan",
+      "date": "2026-12-15",
+      "author": "Marta",
+      "entities": ["occ-bake-sale", "rec-ccc", "rec-chocolate-brownies", "rec-cinnamon-rolls", "per-tom", "ing-butter", "alg-dairy"],
+      "sections": [
+        {
+          "heading": "1. What I am making",
+          "text": "Twenty-ish colleagues, so I am aiming at ninety-six pieces and pricing them so that nobody feels obliged. A double batch of chocolate chip cookies, which is forty-eight; two batches of brownies, which is twenty-four; two batches of cinnamon rolls, which is twenty-four. That is more than enough and leaves a few for the table at home. The sale is Friday the eighteenth and I am writing this on Tuesday the fifteenth, so the baking fits into Wednesday and Thursday evenings. Everything has to be made, cooled, packed and labelled without a fridge on site, which rules out anything with fresh cream in it. The prices: cookies at fifty pence each or three for a pound, brownies at a pound fifty, cinnamon rolls at two pounds."
+        },
+        {
+          "heading": "2. Packaging and no fridge",
+          "text": "No fridge at the office, so everything has to be safe on a desk for a day. Brownies and cookies are fine in boxes at room temperature; cinnamon rolls are best on the day but will survive a day in a sealed box, and I will tell people to eat them first. I am using paper bags for cookies with a little greaseproof square, and shallow boxes for brownies and rolls, each one lined with parchment. Nothing goes in a cling-film wrap, because it sweats and the tops go soft. I am packing on Thursday night and keeping everything in the coolest corner of the kitchen, which in December is the windowsill. The boxes get a label on top, not underneath, so nobody has to pick them up to read them."
+        },
+        {
+          "heading": "3. Labelling for Tom",
+          "text": "Tom is dairy-free, so the labels matter more than usual. All three things contain butter, so none of them is safe for him, and I would rather say so plainly than have him take a cookie to be polite. Each label lists the allergens in words: contains gluten and dairy, plus egg on the cookies and the brownies, because the cinnamon rolls have none. The cookies were going to be the dairy-free option until I actually read my own recipe, which has a hundred and seventy grams of butter in it. I am putting a small card at the front of the table saying which items contain dairy, because people who do not bake assume a plain-looking cookie is the safe one."
+        },
+        {
+          "heading": "4. Timings across two evenings",
+          "text": "Wednesday evening: brownies first, because they need to cool completely, then the cookie dough, which rests in the fridge for an hour before baking. Two trays of cookies, twelve minutes each, and the second batch goes in while the first cools. Thursday evening: cinnamon rolls, which are the long ones at a hundred and eighty-five minutes from start to finish, most of it proofing. I make the dough at six, shape at seven, and they come out of the oven around half past eight, which leaves time to cool and box. Friday morning is packing and labelling only. The one thing I will not do is bake on Friday morning before work; that is how the last lot got rushed and the brownies ended up dry."
+        }
+      ]
+    },
+    {
+      "id": "doc-allergen-brief",
+      "title": "Allergy briefing for the birthday",
+      "docType": "allergy-brief",
+      "date": "2026-12-19",
+      "author": "Marta",
+      "entities": ["occ-birthday", "per-nina", "per-tom", "alg-nuts", "alg-dairy", "rec-lemon-tart", "rec-croissant"],
+      "sections": [
+        {
+          "heading": "1. Who is coming",
+          "text": "Nina is severely allergic to tree nuts. This is not a preference and it is not a mild intolerance; it is the kind of allergy where a shared spoon is a problem and where the reaction can start before the cake is finished. Ground almonds are the nut in my cupboard, and they are in more things than people expect. Tom avoids all dairy, including butter, which means no butter, milk, cream, buttermilk or cream cheese in anything he eats. Everyone else at the table has no restrictions that I know of, but I am not going to assume that either. Nine guests, and I would rather brief myself properly than rely on memory at the table. The birthday is on the twenty-first and I am writing this two days before."
+        },
+        {
+          "heading": "2. What is on the table",
+          "text": "Lemon tart and croissants. The tart is plain flour, butter, caster sugar, eggs, three lemons and double cream, so it is nut-free and Nina can eat it, but it is full of dairy and egg and Tom cannot. The croissants contain butter and milk, and there is nothing nut-related anywhere near them. So the honest position is that neither dessert is safe for Tom, and the tart is the safest thing on the table for her. I am not going to attempt a dairy-free version of a laminated pastry two days before the party, because that is how mistakes happen. Instead the tart gets cut first, before anything else is on the bench, and the slices Nina will have are plated separately."
+        },
+        {
+          "heading": "3. Cross-contamination",
+          "text": "The stand mixer is the main risk, because the bowl and the whisk are the same ones I use for everything and a wash is not always as thorough as I think. Before anything else on the day, the bowl, the whisk, the spatula and the bench get washed in hot soapy water and dried on a clean tea towel, not the one that lives on the rail. The ground almonds live in a jar at the back of the cupboard and stay shut. No nuts are used in the kitchen at all that day, which is the simplest rule and the one I can actually keep. Separate utensils for the tart and for anything else, separate boards, and the sieve gets washed and dried rather than tapped out."
+        },
+        {
+          "heading": "4. What I say to guests",
+          "text": "I tell people the facts, in plain words, at the door and again at the table. The tart is nut-free and contains gluten, dairy and egg. The croissants contain gluten and dairy. Nothing on the table has nuts in it, and nothing with nuts has been in the kitchen today. I do not say I think it is fine, and I do not say it should be fine, because those words mean nothing to someone with a serious allergy. If Nina asks a question I answer it directly, and if I do not know the answer I say so and go and read the packet. Tom gets the same treatment for dairy. The rule I keep in my head is that the person with the allergy decides what they eat, and my job is accurate information, not reassurance."
+        }
+      ]
+    },
+    {
+      "id": "doc-croissant-schedule",
+      "title": "Croissant timeline",
+      "docType": "schedule",
+      "date": "2026-12-19",
+      "author": "Marta",
+      "entities": ["ing-butter", "ing-flour-bread", "ing-yeast", "tech-lamination", "tech-chilling", "tech-proofing", "eq-oven"],
+      "sections": [
+        {
+          "heading": "1. Day one: the dough",
+          "text": "Five hundred grams of strong white bread flour, ten grams of yeast, ten grams of salt, fifty grams of caster sugar and two hundred millilitres of milk, mixed to a soft dough and kneaded until it comes away from the bowl. Ninety minutes of prep in the card is generous; the mixing is fifteen minutes and the rest is resting and cleaning up. Then it goes into the fridge overnight, wrapped flat, because cold dough is easier to laminate. The butter for the block is three hundred grams, which is more than half the weight of the flour, and it comes out of the fridge at the same time as the dough goes in. Total for the recipe is 1010 minutes, and this is the part where I do almost nothing."
+        },
+        {
+          "heading": "2. Day two: three turns",
+          "text": "The butter gets beaten between two sheets of parchment into a rectangle about twenty by thirty centimetres, then chilled until it is cold but still bends. The dough is rolled out to twice the size of the butter, the butter goes on one half, the other half folds over, and the edges are sealed. Then the first turn: roll out, fold in three like a letter, wrap and chill for at least thirty minutes. Three turns in total, with a chill between each, and the chilling is not optional. By the third turn I have twenty-seven layers and a dough that looks marbled if I have done it badly. Lamination is forty-five minutes of actual work spread across an afternoon of waiting. I write the turn number on the cling film so I do not lose count."
+        },
+        {
+          "heading": "3. Cold but pliable",
+          "text": "Warm butter is the whole game. If it is too cold it cracks and breaks through the dough in shards, and the layers never form; if it is too warm it squashes into the dough and the croissants come out bready and greasy rather than flaky. The target is cold but pliable, roughly the temperature of a fridge door, and I test it by pressing a finger in: it should dent, not shatter. When the kitchen gets warm I work in short bursts and put the dough back in the fridge before it starts to soften. If it does soften, twenty minutes in the fridge fixes it, and adding flour does not. The instructions to chill between turns are not padding; they are the recipe."
+        },
+        {
+          "heading": "4. Day three: shaping and baking",
+          "text": "Roll the dough out to about four millimetres, cut triangles, roll each one from the wide end with a light hand, and put them on a tray with room to grow. Proof for about two hours at room temperature, until they are puffy and wobble when the tray is nudged. Then an egg wash, brushed lightly so the layers stay separate, and into the oven at 200 °C for twenty minutes, turning the tray after ten. The 900 minutes of rest in the total is a tidy number for something that really spans two nights and three days. If they come out of the oven at nine in the morning on the twenty-first, then the first ones start on the nineteenth, which is today. Nothing about this is difficult. It is all timing."
+        }
+      ]
+    },
+    {
+      "id": "doc-brownie-postmortem",
+      "title": "Brownies post-mortem",
+      "docType": "post-mortem",
+      "date": "2026-11-08",
+      "author": "Marta",
+      "entities": ["rec-chocolate-brownies", "tech-folding", "tech-whisking", "ing-cocoa", "ing-chocolate-70", "eq-oven", "ing-eggs"],
+      "sections": [
+        {
+          "heading": "1. What happened",
+          "text": "Two hundred grams of butter, two hundred of dark chocolate at seventy per cent, two hundred and fifty of caster sugar, three eggs, a hundred and twenty of plain flour and thirty of cocoa. The same recipe I have made before. But this lot came out cakey and dry, with a crumb that was more sponge than brownie and a top that was dull rather than shiny. They were baked on the eighth, for a planning meeting that never happened, so I had a whole tray and nobody to blame but myself. I think I know what went wrong, and it was two things rather than one: I folded the flour in for far too long, and I left them in the oven for thirty-two minutes because the middle still looked wet at twenty-five."
+        },
+        {
+          "heading": "2. Over-folding and over-baking",
+          "text": "Brownies are not a cake. The flour is there to hold the fat and sugar together, not to build a structure, and every extra fold develops gluten that makes the crumb bready. I should fold until the streaks of flour just disappear and then stop, which takes about three minutes by hand, not five. The baking is the same story: the card says twenty-five minutes at 175 °C, and I gave it thirty-two because I was frightened of a wet middle. A brownie is meant to be slightly underdone in the centre when it comes out; it sets as it cools. The skewer test is useless here. I should be looking for a set edge and a centre that still has a slight wobble, not for a clean skewer."
+        },
+        {
+          "heading": "3. The oven runs hot",
+          "text": "The oven is part of this. I set it to 175 and the probe in the middle reads closer to 190 once it has been on for twenty minutes, and the back is hotter still. That means my twenty-five minutes was really thirty at the temperature the recipe meant. The fix is either to set the dial twenty degrees lower or to take ten minutes off the clock, and I have gone with setting it lower because it is easier to remember. I also rotate the tin after twelve minutes, which I did not do this time. The edges were already set and dark when the middle went in, which is exactly what a hot oven does. The thermometer has paid for itself in brownies alone."
+        },
+        {
+          "heading": "4. The shiny crust",
+          "text": "The shiny top comes from whisking the eggs and the sugar hard, for three to five minutes, until the mixture is pale and thick enough to leave a trail. That dissolves the sugar and gives the papery crust. I whisked for one minute because I was in a hurry, which is why the top was dull. Next time: whisk the eggs and caster sugar for a full four minutes, melt the butter and chocolate together and let them cool slightly, fold the flour and cocoa in until just combined, and bake at 160 °C on the dial for twenty-two minutes, checking at twenty. Then cool completely in the tin before cutting, which is the step I always want to skip and never should."
+        }
+      ]
+    },
+    {
+      "id": "doc-shopping-list",
+      "title": "Weekend shopping list",
+      "docType": "shopping-list",
+      "date": "2026-12-12",
+      "author": "Marta",
+      "entities": ["shop-corner", "shop-supplier", "shop-market", "occ-brunch", "ing-buttermilk", "ing-butter", "ing-eggs"],
+      "sections": [
+        {
+          "heading": "1. Already in the pantry",
+          "text": "The pantry has caster sugar, light brown sugar, vanilla, baking powder, cinnamon, fine sea salt and the starter. It has about three hundred grams of plain flour in the jar, which is not enough for the three bakes, and no buttermilk at all. The corner shop sells one-kilogram bags of plain flour at a price that makes me wince, but it is Saturday and the bakery supplier does not deliver at weekends. So the plan is: corner shop for eggs and butter, market for bananas, and flour from wherever I can get it today. The brunch is on the fourteenth for six people, and the menu is Victoria sponge, buttermilk scones and banana bread, which between them need eight hundred grams of plain flour, four hundred and five grams of butter and six eggs."
+        },
+        {
+          "heading": "2. The corner shop",
+          "text": "Eggs, butter and a lemon, because the buttermilk is made from milk and lemon and I have milk. Six eggs for the baking plus a couple spare, five hundred grams of butter for the three recipes and a bit over, and one lemon. The corner shop's butter is fine and its eggs are better than the supermarket's. It also has plain flour in one-kilogram bags, so I will take one of those as insurance even though the supplier is cheaper, because a second trip is worse than the markup. I am not buying buttermilk there; if they have it, it will be close to its date, and the milk-and-lemon version is indistinguishable in scones."
+        },
+        {
+          "heading": "3. The market and the supplier",
+          "text": "The Saturday farmers market is Saturday only, which is today, and it is where the bananas come from. Three ripe bananas for the banana bread, plus a couple extra to go black in the bowl for next week, because the recipe is better with bananas that look past it. The bakery supplier is the sensible place for flour, buttermilk, chocolate and yeast, and it does not deliver at weekends, so anything I need from there has to be collected on a weekday. For this weekend that means I have missed it. Lesson recorded: do the supplier run on Friday, and use the market on Saturday for the fruit."
+        },
+        {
+          "heading": "4. Quantities for brunch",
+          "text": "Plain flour: two hundred grams for the sponge, three hundred and fifty for the scones, two hundred and fifty for the banana bread, so eight hundred grams and a kilogram bag covers it. Butter: two hundred for the sponge, eighty-five for the scones, a hundred and twenty for the banana bread, so four hundred and five grams, and a five-hundred-gram block is right. Caster sugar: two hundred for the sponge and thirty for the scones. Light brown sugar: a hundred and fifty for the banana bread. Eggs: four for the sponge and two for the banana bread. Buttermilk: a hundred and fifty millilitres, made from milk and lemon. Baking powder: one teaspoon for the banana bread and two for the scones. Cinnamon: one teaspoon. Vanilla: one teaspoon for the sponge. Bananas: three."
+        }
+      ]
+    },
+    {
+      "id": "doc-lamination",
+      "title": "Why butter temperature matters",
+      "docType": "science-note",
+      "date": "2026-10-25",
+      "author": "Marta",
+      "entities": ["rec-croissant", "ing-butter", "tech-lamination", "tech-chilling", "eq-thermometer", "ing-flour-bread"],
+      "sections": [
+        {
+          "heading": "1. What lamination is",
+          "text": "Lamination is the business of trapping thin sheets of butter between thin sheets of dough and then baking the whole thing. In the oven the water in the butter turns to steam, the steam pushes the layers apart, and the dough sets around the gaps. That is where the flakiness comes from: not from the dough itself, but from the space the butter leaves behind. The dough for croissants is five hundred grams of strong white bread flour, and the butter block is three hundred grams, which is a lot, and it is supposed to be a lot. If the butter is not in distinct layers by the time the dough goes into the oven, there is nothing to make steam, and the result is a soft, bready roll with a greasy crumb."
+        },
+        {
+          "heading": "2. Cold butter and chilling",
+          "text": "Three turns, each one folding the dough into three, gives twenty-seven layers. Between turns the dough goes into the fridge for at least thirty minutes, and the chilling is what keeps the butter in sheets instead of letting it soak into the dough. The technique list gives lamination forty-five minutes, but the work is done in five-minute bursts. The cold also relaxes the gluten, so the dough rolls without fighting back. If I try to do two turns back to back the dough starts to spring and the butter starts to warm, and the second turn is worse than the first. The fridge is not a pause in the recipe; it is part of it. The difference between good croissants and bready ones is mostly fridge discipline."
+        },
+        {
+          "heading": "3. When the butter gets warm",
+          "text": "Warm butter is the failure mode. If the butter softens too much it stops being a sheet and becomes part of the dough, so the layers fuse and there is nothing to separate them in the oven. The dough feels greasy, the surface looks blotchy, and the baked result is heavy and short rather than flaky. It happens fast, and the temptation is to add flour to dry it out, which makes it worse: the flour goes into the dough, not the butter, and the whole thing gets tough. The rescue is to stop, wrap the dough and put it in the fridge for twenty minutes, then carry on more slowly. If butter actually breaks through the surface, dust the bench lightly and fold it back in."
+        },
+        {
+          "heading": "4. The thermometer",
+          "text": "The probe thermometer tells me what my hands cannot. I aim for the butter block at about sixteen to eighteen degrees: cold enough to hold its shape, warm enough to bend without cracking. I test the block in two places, not one, because the edges warm faster than the middle. If it reads above twenty I put it back in the fridge for ten minutes, and if it reads below twelve I leave it on the bench for five. The dough should be similarly cool. It sounds precious for a home kitchen, but it has cut out the guesswork entirely, and the croissants have been consistent since I started doing it. The same probe checks the oven and the bread, so it is the most-used tool in the drawer."
+        }
+      ]
+    },
+    {
+      "id": "doc-starter-log",
+      "title": "Starter log",
+      "docType": "starter-log",
+      "date": "2026-12-01",
+      "author": "Marta",
+      "entities": ["ing-starter", "rec-sourdough-loaf", "ing-flour-bread", "rec-buttermilk-scones", "rec-banana-bread", "ing-banana"],
+      "sections": [
+        {
+          "heading": "1. Feeding schedule",
+          "text": "The starter gets fed once a day when it is in the fridge and twice a day when it is out on the counter being woken up. Equal weights of starter, strong white bread flour and warm water, which is a hundred per cent hydration, and enough of it that the jar is never more than half full. If I am baking sourdough on Saturday, the last feed is Friday night, and the one before that is Friday morning. The discard goes into a jar in the fridge rather than down the sink. On the first of December the starter had been in the fridge for eleven days and looked flat and grey with a layer of liquid on top, which is normal and not a sign of death. Two feeds and it was back."
+        },
+        {
+          "heading": "2. Smell and behaviour",
+          "text": "After a feed and four hours it should be domed, covered in small bubbles and smell of yoghurt with a sour edge. After eight hours it is at its peak: risen by half again, still domed, and the smell is stronger. After twelve it collapses slightly in the middle, smells sharp and acetone-like, and that is hungry, not ready. A starter that smells of nail varnish has gone past the point where I want to bake with it. The behaviour matters as much as the smell: it should double in four to six hours at room temperature, and if it takes eight it is weak. I write the time it took to double on the lid in pencil, because the starter's mood changes with the weather and the flour."
+        },
+        {
+          "heading": "3. A weak starter",
+          "text": "A weak starter does not fail dramatically; it just makes everything slower. The sourdough loaf that normally proofs in twelve hours in the fridge will need sixteen, and if I do not notice, the loaf goes into the oven under-proofed and comes out dense. That is the most common cause of a dense crumb in my kitchen, and it is not the recipe's fault. The fix is not more starter, which makes the dough sour and slack; it is feeding the starter more often for two days before the bake, and giving the bulk fermentation an extra hour. I know the starter is strong when it doubles within four hours of a feed and smells of yoghurt rather than acetone. If it is not there, I delay the bake rather than hope."
+        },
+        {
+          "heading": "4. Using the discard",
+          "text": "Discard is not waste. A spoonful of it goes into the buttermilk scones, with the buttermilk cut back by about the same weight, and they come out with a slightly tangy flavour and a better rise than baking powder alone. It also goes into the banana bread, where the extra acidity is welcome and the bananas hide any sourness. I do not use discard in a Victoria sponge, because the flavour is too strong for something that delicate. The rule I use is that discard is a flavouring and a mild leavener, not a substitute for yeast or baking powder, so it goes where the flavour fits. The jar in the fridge is usually a week old, which is fine for scones and banana bread and not fine for a loaf."
+        }
+      ]
+    }
+  ]
+}

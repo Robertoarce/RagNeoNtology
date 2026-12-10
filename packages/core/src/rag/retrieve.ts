@@ -4,6 +4,7 @@ import { REL_LABELS, REL_WEIGHTS } from '../graph/labels.js';
 import type { ChunkDTO, GraphStore, NodeDTO, SubgraphDTO } from '../store/types.js';
 import { scoreFuse, stem, tokenize } from '../store/text.js';
 import { getAliasIndex, type Runtime } from './runtime.js';
+import { documentClassIds } from '../domains.js';
 
 export interface Fact {
   ref: string;
@@ -60,7 +61,22 @@ export interface RetrieveOptions {
   maxNodes?: number;
 }
 
-const EXCLUDED_FROM_GRAPH = ['sg:Document', 'sg:DocumentChunk'];
+const EXCLUDED_FROM_GRAPH = documentClassIds();
+
+/**
+ * Relations that answer a question rather than describe the world. A
+ * substitution or an allergy is the point of the question; "this recipe uses
+ * butter" is background. The bonus lifts them above structural edges.
+ */
+const ANSWER_RELATION_BONUS: Record<string, number> = {
+  'bk:substituteFor': 1.4,
+  'bk:containsAllergen': 1.1,
+  'bk:allergicTo': 1.1,
+  'bk:precedes': 0.5,
+  'sg:affectsSupplier': 0.8,
+  'sg:affectsItem': 0.8,
+  'sg:mitigatedBy': 0.6,
+};
 
 function now(): number {
   return Number(process.hrtime.bigint() / 1_000_000n);
@@ -299,6 +315,7 @@ export async function retrieve(
       const rank =
         (2 - Math.min(proximity, 2)) * 2 +
         weight +
+        (ANSWER_RELATION_BONUS[edge.rel] ?? 0) +
         (seedSet.has(subject.id) ? 0.6 : 0) +
         (seedSet.has(object.id) ? 0.4 : 0);
       return { fact, rank };

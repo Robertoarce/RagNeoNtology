@@ -1,13 +1,18 @@
-# SHACL shapes for the SupplyGraph ontology.
-# Generated from packages/ontology/src/classes.ts — do not edit by hand.
+# SHACL shapes for SupplyGraph Supply Chain Ontology.
+# Generated from packages/ontology/src — do not edit by hand.
 
 @prefix sg:      <https://w3id.org/supplygraph/ontology#> .
-@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix sgd:     <https://w3id.org/supplygraph/data/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
 
 <https://w3id.org/supplygraph/ontology#shapes> a owl:Ontology ;
-  rdfs:comment "SHACL shapes derived from the SupplyGraph class definitions."@en .
+  rdfs:comment "SHACL shapes derived from the class definitions."@en .
 
 sg:SupplierShape a sh:NodeShape ;
   sh:targetClass sg:Supplier ;

@@ -1,5 +1,6 @@
 # The supply-chain ontology
 
+> This document describes **SupplyGraph**, the supply-chain domain. For the second ontology shipped in this repository — recipes, ingredients and allergens — see [BAKING.md](BAKING.md).
 Namespace: `https://w3id.org/supplygraph/ontology#` (prefix `sg:`)
 Data namespace: `https://w3id.org/supplygraph/data/` (prefix `sgd:`)
 Version: 1.0.0 · 50 classes (30 concrete) · 53 object properties · 38 datatype properties

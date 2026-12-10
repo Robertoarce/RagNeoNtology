@@ -5,10 +5,7 @@ import {
   type GraphEdge,
   type GraphNode,
 } from '@supplygraph/ontology';
-import { ALL_ENTITY_NODES } from '../data/entities.js';
-import { ENGINEERING_EDGES, ENGINEERING_NODES } from '../data/engineering.js';
-import { TRANSACTION_EDGES, TRANSACTION_NODES } from '../data/transactions.js';
-import corpus from '../data/corpus.json' with { type: 'json' };
+import { activeDomain, documentChunkClass, documentClass, relationId } from '../domains.js';
 import { isSubclassOf } from './ids.js';
 
 export interface SourceSection {
@@ -123,37 +120,42 @@ const TOKEN_ALIAS_CLASSES = new Set([
  * Human-authored labels additionally contribute distinctive tokens ("MagTech",
  * "Kyoto"), which is how an analyst actually refers to a supplier mid-sentence.
  */
-export function buildAliasIndex(nodes: GraphNode[]): Map<string, string> {
-  const candidates = new Map<string, Set<string>>();
-  const add = (alias: string, id: string) => {
+export function buildAliasIndex(nodes: GraphNode[], tokenClasses?: Set<string>): Map<string, string> {
+  /** alias -> id -> priority. A full-label match beats a token that happens to appear inside another label. */
+  const candidates = new Map<string, Map<string, number>>();
+  const add = (alias: string, id: string, priority: number) => {
     const key = squeeze(alias).toLowerCase();
     if (key.length < 4 || key.length > MAX_ALIAS_LENGTH) return;
     if (GENERIC_TOKENS.has(key)) return;
-    if (!candidates.has(key)) candidates.set(key, new Set());
-    candidates.get(key)!.add(id);
+    const byId = candidates.get(key) ?? new Map<string, number>();
+    byId.set(id, Math.max(byId.get(id) ?? 0, priority));
+    candidates.set(key, byId);
   };
 
   for (const node of nodes) {
-    add(node.label, node.id);
+    add(node.label, node.id, 3);
     const name = node.props.name;
-    if (typeof name === 'string') add(name, node.id);
+    if (typeof name === 'string') add(name, node.id, 2);
     const sku = node.props.sku;
-    if (typeof sku === 'string') add(sku, node.id);
+    if (typeof sku === 'string') add(sku, node.id, 3);
 
-    if (!TOKEN_ALIAS_CLASSES.has(node.type)) continue;
+    const allowsTokens = tokenClasses ? tokenClasses.has(node.type) : TOKEN_ALIAS_CLASSES.has(node.type);
+    if (!allowsTokens) continue;
     const words = node.label.split(/[^\p{L}\p{N}-]+/u).filter(Boolean);
     if (words.length > 1) {
       for (const word of words) {
         if (word.length < 5) continue;
-        add(word, node.id);
+        add(word, node.id, 1);
       }
     }
   }
 
   const index = new Map<string, string>();
-  for (const [alias, ids] of candidates) {
-    // Ambiguous aliases are dropped rather than guessed.
-    if (ids.size === 1) index.set(alias, [...ids][0]!);
+  for (const [alias, byId] of candidates) {
+    const best = Math.max(...byId.values());
+    const winners = [...byId.entries()].filter(([, priority]) => priority === best);
+    // Ambiguous aliases at the same priority are dropped rather than guessed.
+    if (winners.length === 1) index.set(alias, winners[0]![0]);
   }
   return index;
 }
@@ -168,10 +170,6 @@ export function buildSearchText(node: GraphNode, classLabel: string, keywords: s
   return parts.filter(Boolean).join(' \n ');
 }
 
-function documentsFromCorpus(): SourceDocument[] {
-  const docs = (corpus as { documents: SourceDocument[] }).documents;
-  return docs.map((doc) => ({ ...doc, entities: [...doc.entities] }));
-}
 
 /**
  * Expand a textual mention into chunk -> entity links. Called at seed time and
@@ -189,6 +187,8 @@ export function findMentions(text: string, aliasIndex: Map<string, string>): str
 
 /** Multi-level BOM explosion, materialised as `sg:incorporates` edges. */
 function deriveIncorporates(nodes: GraphNode[], edges: GraphEdge[]): GraphEdge[] {
+  // Only the supply ontology declares sg:incorporates; other domains skip it.
+  if (!OBJECT_PROPERTY_BY_ID.has('sg:incorporates')) return [];
   const bomOfItem = new Map<string, string>();
   for (const edge of edges) {
     if (edge.rel === 'sg:hasBom') bomOfItem.set(edge.from, edge.to);
@@ -305,10 +305,11 @@ function validate(nodes: GraphNode[], edges: GraphEdge[]): ValidationIssue[] {
 
 /** Build the complete graph + retrieval corpus from the source modules. */
 export function buildDataset(): BuiltDataset {
-  const documents = documentsFromCorpus();
+  const domain = activeDomain();
+  const documents: SourceDocument[] = domain.documents.map((doc) => ({ ...doc, entities: [...doc.entities] }));
 
-  const baseNodes: GraphNode[] = [...ALL_ENTITY_NODES, ...ENGINEERING_NODES, ...TRANSACTION_NODES];
-  const baseEdges: GraphEdge[] = [...ENGINEERING_EDGES, ...TRANSACTION_EDGES];
+  const baseNodes: GraphNode[] = domain.nodes;
+  const baseEdges: GraphEdge[] = [...domain.edges];
 
   const derivedEdges = deriveIncorporates(baseNodes, baseEdges);
 
@@ -320,13 +321,13 @@ export function buildDataset(): BuiltDataset {
   for (const doc of documents) {
     docNodes.push({
       id: doc.id,
-      type: 'sg:Document',
+      type: documentClass(),
       label: doc.title,
       description: `${doc.docType} · ${doc.date}`,
       props: { name: doc.title, docType: doc.docType, date: doc.date, author: doc.author, status: 'published' },
     });
     for (const entityId of doc.entities) {
-      chunkEdges.push({ from: doc.id, rel: 'sg:documents', to: entityId });
+      chunkEdges.push({ from: doc.id, rel: relationId('documents'), to: entityId });
     }
     doc.sections.forEach((section, index) => {
       const chunkId = `${doc.id}-c${index + 1}`;
@@ -343,7 +344,7 @@ export function buildDataset(): BuiltDataset {
       });
       chunkNodes.push({
         id: chunkId,
-        type: 'sg:DocumentChunk',
+        type: documentChunkClass(),
         label: `${doc.title} · ${section.heading}`,
         description: section.text.slice(0, 180),
         props: {
@@ -355,7 +356,7 @@ export function buildDataset(): BuiltDataset {
           status: 'indexed',
         },
       });
-      chunkEdges.push({ from: doc.id, rel: 'sg:hasChunk', to: chunkId });
+      chunkEdges.push({ from: doc.id, rel: relationId('hasChunk'), to: chunkId });
     });
   }
 

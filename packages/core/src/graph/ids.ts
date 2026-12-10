@@ -2,7 +2,7 @@ import { CLASS_BY_ID, OBJECT_PROPERTY_BY_ID, ancestorsOf } from '@supplygraph/on
 
 /** `sg:hasPoLine` -> `HAS_PO_LINE` */
 export function relToType(rel: string): string {
-  const local = rel.replace(/^sg:/, '');
+  const local = rel.includes(':') ? rel.slice(rel.indexOf(':') + 1) : rel;
   return local
     .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
     .replace(/[^A-Za-z0-9]+/g, '_')
@@ -40,7 +40,7 @@ const LABEL_OVERRIDES: Record<string, string> = {
 /** `sg:PurchaseOrder` -> `PurchaseOrder` (Neo4j label safe). */
 export function classToLabel(classId: string): string {
   if (LABEL_OVERRIDES[classId]) return LABEL_OVERRIDES[classId]!;
-  const local = classId.replace(/^sg:/, '');
+  const local = classId.includes(':') ? classId.slice(classId.indexOf(':') + 1) : classId;
   return local.charAt(0).toUpperCase() + local.slice(1);
 }
 

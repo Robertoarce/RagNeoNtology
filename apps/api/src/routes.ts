@@ -1,126 +1,16 @@
 import type { FastifyInstance } from 'fastify';
-import { createLlm, getRuntime, ontology, type BackendMode } from '@supplygraph/core';
+import { activeDomain, createLlm, documentClassIds, getRuntime, ontology, type BackendMode } from '@supplygraph/core';
 import {
   ask,
   impactAnalysis,
+  kitchenImpact,
+  kitchenOverview,
+  kitchenSources,
+  shoppingList,
   singleSourceExposure,
   supplierConcentration,
 } from '@supplygraph/core';
 import type { NodeDTO } from '@supplygraph/core';
-
-/**
- * Graphs the explorer can show. Each layer is a set of ontology classes; edges
- * between the selected nodes are pulled from the graph itself, so a layer never
- * invents structure that is not in the data.
- */
-const LAYERS: Record<string, { label: string; description: string; classes: string[] }> = {
-  supply: {
-    label: 'Supply network',
-    description: 'Suppliers, materials, components and the products and customers they reach.',
-    classes: [
-      'sg:StrategicSupplier',
-      'sg:Supplier',
-      'sg:RawMaterial',
-      'sg:Component',
-      'sg:PackagingMaterial',
-      'sg:FinishedGood',
-      'sg:SemiFinished',
-      'sg:Customer',
-    ],
-  },
-  procurement: {
-    label: 'Procurement',
-    description: 'Requisitions, RFQs, agreements, purchase orders and the items they cover.',
-    classes: [
-      'sg:StrategicSupplier',
-      'sg:Supplier',
-      'sg:PurchaseOrder',
-      'sg:PurchaseOrderLine',
-      'sg:SupplyAgreement',
-      'sg:Rfq',
-      'sg:SupplierQuote',
-      'sg:Requisition',
-      'sg:RawMaterial',
-      'sg:Component',
-      'sg:FinishedGood',
-    ],
-  },
-  production: {
-    label: 'Production',
-    description: 'Plants, work centres, production orders and the routings they execute.',
-    classes: [
-      'sg:Plant',
-      'sg:WorkCenter',
-      'sg:ProductionOrder',
-      'sg:ProductionPlan',
-      'sg:Routing',
-      'sg:Operation',
-      'sg:FinishedGood',
-      'sg:Component',
-    ],
-  },
-  engineering: {
-    label: 'Engineering',
-    description: 'Bills of materials, structure lines and engineering changes.',
-    classes: [
-      'sg:BillOfMaterials',
-      'sg:BOMLine',
-      'sg:EngineeringChange',
-      'sg:FinishedGood',
-      'sg:Component',
-      'sg:RawMaterial',
-    ],
-  },
-  risk: {
-    label: 'Risk',
-    description: 'Risk events and everything they touch: suppliers, items, facilities, customers.',
-    classes: [
-      'sg:RiskEvent',
-      'sg:StrategicSupplier',
-      'sg:Supplier',
-      'sg:RawMaterial',
-      'sg:Component',
-      'sg:FinishedGood',
-      'sg:Customer',
-      'sg:Plant',
-      'sg:NonConformance',
-    ],
-  },
-  logistics: {
-    label: 'Logistics',
-    description: 'Lots, shipments, carriers, inventory positions and facilities.',
-    classes: [
-      'sg:Lot',
-      'sg:Shipment',
-      'sg:InventoryPosition',
-      'sg:Carrier',
-      'sg:Facility',
-      'sg:Plant',
-      'sg:DistributionCenter',
-      'sg:Warehouse',
-      'sg:RawMaterial',
-      'sg:Component',
-      'sg:FinishedGood',
-      'sg:Customer',
-    ],
-  },
-  all: {
-    label: 'Everything',
-    description: 'Every instance in the graph, documents excluded.',
-    classes: [],
-  },
-};
-
-const SUGGESTIONS = [
-  'If Shenzhen MagTech stops shipping magnets, which products and customers are exposed?',
-  'Which items are single-sourced and what revenue depends on them?',
-  'Why is the AX-200 build at risk this quarter?',
-  'What does the MagTech supply agreement require for buffer stock?',
-  'Which suppliers have open quality issues and what is the containment?',
-  'Where are the gear sets used and how much stock covers the AX-200?',
-  'What is the lead-time gap between the 96-day magnet lead time and the 12-week buffer?',
-  'Which risk events are still open and how severe are they?',
-];
 
 function compareNodes(a: NodeDTO, b: NodeDTO): number {
   return a.label.localeCompare(b.label);
@@ -134,6 +24,13 @@ export function registerRoutes(app: FastifyInstance): void {
     return {
       ok: health.ok,
       backend: runtime.backend,
+      domain: {
+        id: activeDomain().id,
+        name: activeDomain().brand.name,
+        tagline: activeDomain().brand.tagline,
+        subtitle: activeDomain().brand.subtitle,
+        insightsKind: activeDomain().insightsKind,
+      },
       warning: runtime.warning,
       neo4j: health,
       embedder: { name: stats.embedder, dimensions: stats.embeddingDimensions },
@@ -154,9 +51,21 @@ export function registerRoutes(app: FastifyInstance): void {
     return runtime.store.stats();
   });
 
+  app.get('/api/domain', async () => {
+    const domain = activeDomain();
+    return {
+      id: domain.id,
+      brand: domain.brand,
+      copy: domain.copy,
+      suggestions: domain.suggestions,
+      layers: domain.layers.map(({ id, label, description }) => ({ id, label, description })),
+      insightsKind: domain.insightsKind,
+    };
+  });
+
   app.get('/api/layers', async () => {
-    return Object.entries(LAYERS).map(([id, layer]) => ({
-      id,
+    return activeDomain().layers.map((layer) => ({
+      id: layer.id,
       label: layer.label,
       description: layer.description,
       classCount: layer.classes.length,
@@ -178,8 +87,10 @@ export function registerRoutes(app: FastifyInstance): void {
 
   app.get('/api/graph', async (request, reply) => {
     const query = request.query as { layer?: string; limit?: string; q?: string };
-    const layerId = query.layer && LAYERS[query.layer] ? query.layer : 'supply';
-    const layer = LAYERS[layerId]!;
+    const domain = activeDomain();
+    const layers = new Map(domain.layers.map((entry) => [entry.id, entry]));
+    const layerId = query.layer && layers.has(query.layer) ? query.layer : domain.layers[0]!.id;
+    const layer = layers.get(layerId)!;
     const limit = Math.min(Number(query.limit ?? 400) || 400, 800);
     const runtime = await getRuntime();
 
@@ -188,7 +99,7 @@ export function registerRoutes(app: FastifyInstance): void {
       if (!hits.length) return { nodes: [], edges: [], layer: layerId, meta: { reason: 'no match' } };
       const subgraph = await runtime.store.neighbors(
         hits.map((hit) => hit.node.id),
-        { depth: 2, limit, excludeClasses: ['sg:Document', 'sg:DocumentChunk'] },
+        { depth: 2, limit, excludeClasses: documentClassIds() },
       );
       return {
         ...subgraph,
@@ -247,7 +158,7 @@ export function registerRoutes(app: FastifyInstance): void {
       depth: Math.min(Number(query.depth ?? 1) || 1, 3),
       limit: Math.min(Number(query.limit ?? 150) || 150, 300),
       relTypes: query.rels ? query.rels.split(',').filter(Boolean) : undefined,
-      excludeClasses: ['sg:Document', 'sg:DocumentChunk'],
+      excludeClasses: documentClassIds(),
     });
   });
 
@@ -259,7 +170,7 @@ export function registerRoutes(app: FastifyInstance): void {
       reply.code(404);
       return { error: `No node with id ${id}` };
     }
-    const subgraph = await runtime.store.neighbors([id], { depth: 1, limit: 80, excludeClasses: ['sg:Document', 'sg:DocumentChunk'] });
+    const subgraph = await runtime.store.neighbors([id], { depth: 1, limit: 80, excludeClasses: documentClassIds() });
     const relations = subgraph.edges
       .filter((edge) => edge.source === id || edge.target === id)
       .map((edge) => {
@@ -404,7 +315,42 @@ export function registerRoutes(app: FastifyInstance): void {
     return { rows: await supplierConcentration(runtime.store) };
   });
 
-  app.get('/api/suggestions', async () => ({ suggestions: SUGGESTIONS }));
+  // ── baking domain ────────────────────────────────────────────────────────
+  app.get('/api/kitchen/overview', async () => {
+    const runtime = await getRuntime();
+    const [sources, overview, occasions] = await Promise.all([
+      kitchenSources(runtime.store),
+      kitchenOverview(runtime.store),
+      runtime.store.listByClass('bk:Occasion', 20),
+    ]);
+    return { sources, occasions, ...overview };
+  });
+
+  app.get('/api/kitchen/impact', async (request, reply) => {
+    const query = request.query as { id?: string };
+    if (!query.id) {
+      reply.code(400);
+      return { error: 'Pass ?id=<ingredientId>' };
+    }
+    const runtime = await getRuntime();
+    const impact = await kitchenImpact(runtime.store, query.id);
+    if (!impact) {
+      reply.code(404);
+      return { error: `No node with id ${query.id}` };
+    }
+    return impact;
+  });
+
+  app.get('/api/kitchen/shopping', async (request, reply) => {
+    const query = request.query as { occasion?: string };
+    if (!query.occasion) {
+      reply.code(400);
+      return { error: 'Pass ?occasion=<occasionId>' };
+    }
+    const runtime = await getRuntime();
+    return { lines: await shoppingList(runtime.store, query.occasion) };
+  });
+  app.get('/api/suggestions', async () => ({ suggestions: activeDomain().suggestions }));
 
   app.get('/api/runtime', async () => {
     const mode = (process.env.GRAPH_BACKEND as BackendMode | undefined) ?? 'auto';

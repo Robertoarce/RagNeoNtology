@@ -6,12 +6,13 @@ import { formatNumber } from '../lib/format';
 import { GraphView } from '../components/GraphView';
 import { Chip, Legend, Loading, Panel, SectionLabel, Stat } from '../components/ui';
 import { useHealth } from '../lib/health';
+import { useDomain } from '../lib/domain';
 
-const PIPELINE = [
+const pipelineFor = (aliasExample: string) => [
   {
     step: '01',
     title: 'Link the entities',
-    body: 'The question is matched against an alias table of every supplier, item, order and risk, then against the entity full-text index. This is where "MagTech" becomes sup-magtech.',
+    body: `The question is matched against an alias table of every entity in the graph, then against the entity full-text index. This is where ${aliasExample}.`,
     tech: 'alias index · entityFulltext',
     metric: 'link',
   },
@@ -45,11 +46,13 @@ const PIPELINE = [
   },
 ];
 
-const SAMPLE_QUESTION = 'Why is the AX-200 build at risk this quarter?';
+const FALLBACK_QUESTION = 'Why is the AX-200 build at risk this quarter?';
 
 export function Overview() {
   const navigate = useNavigate();
   const health = useHealth();
+  const domain = useDomain();
+  const SAMPLE_QUESTION = domain.copy.sampleQuestion || FALLBACK_QUESTION;
   const [trace, setTrace] = useState<AskPayload | null>(null);
   const [traceError, setTraceError] = useState<string | null>(null);
 
@@ -69,7 +72,7 @@ export function Overview() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [SAMPLE_QUESTION]);
 
   const stats = health.data?.stats;
   const previewGroups = [...new Set((graph.data?.nodes ?? []).map((node) => node.group))];
@@ -81,19 +84,13 @@ export function Overview() {
         <div className="rise pt-1">
           <div className="mb-4 flex items-center gap-2">
             <Chip tone="acid" dot>
-              GraphRAG · supply chain
+              {domain.copy.badge}
             </Chip>
             <Chip>Neo4j 5.26</Chip>
             <Chip>OWL</Chip>
           </div>
-          <h2 className="display max-w-[15ch] text-[38px] leading-[1.05] text-bone md:text-[46px]">
-            Answers built from the graph, not only from text.
-          </h2>
-          <p className="mt-4 max-w-[52ch] text-[14px] leading-relaxed text-bone-dim">
-            SupplyGraph answers procurement and production questions by combining a formal
-            supply-chain ontology, a Neo4j knowledge graph and a document corpus. Every claim is
-            cited — to a graph fact or to the clause in the source document.
-          </p>
+          <h2 className="display max-w-[16ch] text-[38px] leading-[1.05] text-bone md:text-[46px]">{domain.copy.heroTitle}</h2>
+          <p className="mt-4 max-w-[52ch] text-[14px] leading-relaxed text-bone-dim">{domain.copy.heroBody}</p>
           <div className="mt-6 flex flex-wrap items-center gap-2.5">
             <button type="button" className="btn btn-primary" onClick={() => navigate('/ask')}>
               Ask the graph
@@ -191,7 +188,7 @@ export function Overview() {
           The retrieval pipeline
         </SectionLabel>
         <div className="grid gap-px overflow-hidden rounded-[14px] border border-white/[0.07] bg-white/[0.06] md:grid-cols-2 xl:grid-cols-5">
-          {PIPELINE.map((item) => (
+          {pipelineFor(domain.copy.aliasExample).map((item) => (
             <div key={item.step} className="group bg-ink-850 p-4 transition-colors hover:bg-ink-800">
               <div className="flex items-center justify-between">
                 <span className="mono text-[10px] tracking-[0.16em] text-dim">{item.step}</span>
@@ -216,7 +213,7 @@ export function Overview() {
         <Panel flush className="overflow-hidden">
           <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2.5">
             <div>
-              <span className="label">Supply network</span>
+              <span className="label">{domain.copy.graphTitle}</span>
               <span className="ml-2 mono text-[10px] text-dim">
                 {graph.data ? `${graph.data.nodes.length} nodes · ${graph.data.edges.length} edges` : 'loading'}
               </span>
@@ -249,7 +246,7 @@ export function Overview() {
           <Panel>
             <SectionLabel>Try a question</SectionLabel>
             <ul className="space-y-1">
-              {(suggestions.data?.suggestions ?? []).slice(0, 4).map((question) => (
+              {(domain.suggestions.length ? domain.suggestions : suggestions.data?.suggestions ?? []).slice(0, 4).map((question) => (
                 <li key={question}>
                   <button
                     type="button"
@@ -286,7 +283,7 @@ export function Overview() {
           React · Neo4j · OWL · Fastify
         </span>
         <span className="text-[11px] text-dim">
-          Demo dataset: Helios Motion GmbH — 146 entities, 16 documents.
+          {domain.brand.name} · {domain.brand.subtitle} · {stats?.documents ?? 16} documents
         </span>
       </footer>
     </div>

@@ -1,6 +1,7 @@
 import { CLASS_BY_ID } from '@supplygraph/ontology';
 import type { GraphNode } from '@supplygraph/ontology';
 import { labelsForClass } from '../graph/ids.js';
+import { activeDomain, documentChunkClass, documentClass } from '../domains.js';
 import { buildAliasIndex, buildDataset, chunkSearchText, findMentions, type BuiltDataset } from '../graph/dataset.js';
 import type { SeedBundle } from '../store/memory.js';
 import type { Embedder } from './embeddings.js';
@@ -22,10 +23,9 @@ export async function prepareCorpus(embedder: Embedder): Promise<PreparedCorpus>
     throw new Error(`Ontology validation failed with ${errors.length} error(s):\n${preview}`);
   }
 
-  const entityNodes = dataset.nodes.filter(
-    (node) => node.type !== 'sg:DocumentChunk' && node.type !== 'sg:Document',
-  );
-  const aliasIndex = buildAliasIndex(entityNodes);
+  const documentTypes = new Set([documentClass(), documentChunkClass()]);
+  const entityNodes = dataset.nodes.filter((node) => !documentTypes.has(node.type));
+  const aliasIndex = buildAliasIndex(entityNodes, new Set(activeDomain().aliasTokenClasses));
 
   const mentions = new Map<string, string[]>();
   for (const chunk of dataset.chunks) {
@@ -55,7 +55,7 @@ export async function prepareCorpus(embedder: Embedder): Promise<PreparedCorpus>
 
 /** `Entity:Party:Organization:Supplier:Node` — the label chain written to Neo4j. */
 export function labelChainFor(node: GraphNode): string[] {
-  if (node.type === 'sg:DocumentChunk') return ['Chunk', 'DocumentChunk', 'Node'];
+  if (node.type === documentChunkClass()) return ['Chunk', 'DocumentChunk', 'Node'];
   return [...labelsForClass(node.type), 'Node'];
 }
 

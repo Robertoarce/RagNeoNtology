@@ -262,4 +262,86 @@ export const api = {
   exposure: () => request<{ rows: ExposureRow[] }>('/api/exposure'),
   concentration: () => request<{ rows: ConcentrationRow[] }>('/api/concentration'),
   suggestions: () => request<{ suggestions: string[] }>('/api/suggestions'),
+  domain: () => request<DomainPayload>('/api/domain'),
+  kitchenOverview: () => request<KitchenOverview>('/api/kitchen/overview'),
+  kitchenImpact: (id: string) => request<KitchenImpact>(`/api/kitchen/impact?id=${encodeURIComponent(id)}`),
+  kitchenShopping: (occasionId: string) =>
+    request<{ lines: ShoppingLine[] }>(`/api/kitchen/shopping?occasion=${encodeURIComponent(occasionId)}`),
 };
+
+// ─── domain config ──────────────────────────────────────────────────────────
+
+export interface DomainPayload {
+  id: 'supply' | 'baking';
+  brand: { name: string; tagline: string; subtitle: string };
+  copy: {
+    heroTitle: string;
+    heroBody: string;
+    sampleQuestion: string;
+    searchPlaceholder: string;
+    graphTitle: string;
+    insightsTitle: string;
+    insightsKicker: string;
+    badge: string;
+    askPlaceholder: string;
+    aliasExample: string;
+  };
+  suggestions: string[];
+  layers: Array<{ id: string; label: string; description: string }>;
+  insightsKind: 'supply' | 'baking';
+}
+
+// ─── baking insights ────────────────────────────────────────────────────────
+
+export interface KitchenSource {
+  ingredient: NodeDTO;
+  recipeCount: number;
+  allergens: string[];
+  inPantry: boolean;
+}
+
+export interface SubstitutionRow {
+  ingredient: NodeDTO;
+  substitutes: NodeDTO[];
+  usedIn: number;
+  addsAllergens: string[];
+  inPantry: boolean;
+}
+
+export interface SafetyRow {
+  person: NodeDTO;
+  avoids: NodeDTO[];
+  safe: NodeDTO[];
+  unsafe: NodeDTO[];
+}
+
+export interface KitchenOverview {
+  sources: KitchenSource[];
+  occasions: NodeDTO[];
+  substitutions: SubstitutionRow[];
+  safety: SafetyRow[];
+}
+
+export interface KitchenImpact {
+  seed: NodeDTO;
+  subgraph: Subgraph;
+  recipes: Array<{ recipe: NodeDTO; path: string[] }>;
+  occasions: NodeDTO[];
+  people: NodeDTO[];
+  allergens: NodeDTO[];
+  substitutions: NodeDTO[];
+  metrics: {
+    recipesAffected: number;
+    servingsAffected: number;
+    peopleAffected: number;
+    allergensInvolved: number;
+    substitutesAvailable: number;
+  };
+}
+
+export interface ShoppingLine {
+  ingredient: NodeDTO;
+  quantity: number;
+  unit: string;
+  shop: string;
+}

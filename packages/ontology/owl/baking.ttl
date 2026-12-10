@@ -1,0 +1,499 @@
+# BakeGraph Home Baking Ontology v1.0.0
+# An OWL ontology for an everyday cooking assistant. It models recipes, the ingredients they consume, the allergens those ingredients carry, the techniques that order the work, the equipment with its limits, and the people at the table who have to be kept safe.
+#
+# Generated from packages/ontology/src — do not edit by hand.
+# Run: pnpm run ontology:build
+
+@prefix bk:      <https://w3id.org/bakegraph/ontology#> .
+@prefix bkd:     <https://w3id.org/bakegraph/data/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+
+<https://w3id.org/bakegraph/ontology#> a owl:Ontology ;
+  rdfs:label "BakeGraph Home Baking Ontology"@en ;
+  rdfs:comment "An OWL ontology for an everyday cooking assistant. It models recipes, the ingredients they consume, the allergens those ingredients carry, the techniques that order the work, the equipment with its limits, and the people at the table who have to be kept safe."@en ;
+  owl:versionInfo "1.0.0" ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:creator "SupplyGraph / BakeGraph" ;
+  rdfs:seeAlso <https://w3id.org/bakegraph/ontology#> .
+
+#################################################################
+#    Classes
+#################################################################
+
+bk:Thing a owl:Class ;
+  rdfs:label "Thing"@en ;
+  rdfs:comment "Root class of the BakeGraph ontology. Everything in a kitchen belongs to it."@en ;
+  owl:deprecated false ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:Food a owl:Class ;
+  rdfs:label "Food"@en ;
+  rdfs:comment "Something edible: either an ingredient that goes in, or a recipe that comes out."@en ;
+  rdfs:subClassOf bk:Thing ;
+  owl:deprecated false ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:Ingredient a owl:Class ;
+  rdfs:label "Ingredient"@en ;
+  rdfs:comment "A single thing you buy and put in a bowl: flour, butter, eggs, a lemon. Ingredients carry allergens and substitutions."@en ;
+  rdfs:subClassOf bk:Food ;
+  skos:altLabel "ingredient"@en, "component"@en, "what goes in"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:DryIngredient a owl:Class ;
+  rdfs:label "Dry Ingredient"@en ;
+  rdfs:comment "Shelf-stable dry goods: flour, sugar, cocoa, salt."@en ;
+  rdfs:subClassOf bk:Ingredient ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:DairyIngredient a owl:Class ;
+  rdfs:label "Dairy"@en ;
+  rdfs:comment "Dairy and dairy-adjacent ingredients: butter, milk, cream, buttermilk, cream cheese."@en ;
+  rdfs:subClassOf bk:Ingredient ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:Leavener a owl:Class ;
+  rdfs:label "Leavener"@en ;
+  rdfs:comment "What makes a bake rise: yeast, sourdough starter, baking powder, bicarbonate of soda."@en ;
+  rdfs:subClassOf bk:Ingredient ;
+  skos:altLabel "rising agent"@en, "yeast"@en, "baking powder"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:Sweetener a owl:Class ;
+  rdfs:label "Sweetener"@en ;
+  rdfs:comment "Sugars and syrups. They also carry structure and moisture, not just sweetness."@en ;
+  rdfs:subClassOf bk:Ingredient ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:Fat a owl:Class ;
+  rdfs:label "Fat"@en ;
+  rdfs:comment "Butter, oil and other fats. Fat coats gluten and carries flavour."@en ;
+  rdfs:subClassOf bk:Ingredient ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:Flavour a owl:Class ;
+  rdfs:label "Flavouring"@en ;
+  rdfs:comment "Vanilla, chocolate, cocoa, spices — the things you add for taste rather than structure."@en ;
+  rdfs:subClassOf bk:Ingredient ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:Produce a owl:Class ;
+  rdfs:label "Produce"@en ;
+  rdfs:comment "Fresh fruit and other perishables."@en ;
+  rdfs:subClassOf bk:Ingredient ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:Recipe a owl:Class ;
+  rdfs:label "Recipe"@en ;
+  rdfs:comment "A set of ingredients, techniques and equipment that produces one finished bake. This is the structural centre of the graph."@en ;
+  rdfs:subClassOf bk:Food ;
+  skos:altLabel "dish"@en, "bake"@en, "what to make"@en ;
+  owl:deprecated false ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:Cake a owl:Class ;
+  rdfs:label "Cake"@en ;
+  rdfs:comment "Baked in a tin and served in slices: sponges, loaf cakes, brownies."@en ;
+  rdfs:subClassOf bk:Recipe ;
+  skos:altLabel "sponge"@en, "loaf"@en, "brownie"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:Bread a owl:Class ;
+  rdfs:label "Bread"@en ;
+  rdfs:comment "Yeasted or sourdough, shaped and baked on a stone or in a pot."@en ;
+  rdfs:subClassOf bk:Recipe ;
+  skos:altLabel "loaf"@en, "sourdough"@en, "dough"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:Pastry a owl:Class ;
+  rdfs:label "Pastry"@en ;
+  rdfs:comment "Laminated or shortcrust: croissants, tarts, anything with layers or a crust."@en ;
+  rdfs:subClassOf bk:Recipe ;
+  skos:altLabel "crust"@en, "laminated"@en, "tart"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:Biscuit a owl:Class ;
+  rdfs:label "Biscuit"@en ;
+  rdfs:comment "Small, crisp or crumbly: cookies, scones, shortbread."@en ;
+  rdfs:subClassOf bk:Recipe ;
+  skos:altLabel "cookie"@en, "scone"@en, "shortbread"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:Technique a owl:Class ;
+  rdfs:label "Technique"@en ;
+  rdfs:comment "A named method with a duration and an order: creaming, folding, laminating, proofing. Techniques are what make a recipe a process rather than a list."@en ;
+  rdfs:subClassOf bk:Thing ;
+  skos:altLabel "method"@en, "step"@en, "how to"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:Equipment a owl:Class ;
+  rdfs:label "Equipment"@en ;
+  rdfs:comment "A tool or appliance the bake depends on, with a stated limit such as maximum oven temperature."@en ;
+  rdfs:subClassOf bk:Thing ;
+  skos:altLabel "tool"@en, "appliance"@en, "kit"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:Allergen a owl:Class ;
+  rdfs:label "Allergen"@en ;
+  rdfs:comment "A declarable allergen: gluten, dairy, egg, nuts. The graph propagates these through ingredients into recipes and out to people."@en ;
+  rdfs:subClassOf bk:Thing ;
+  skos:altLabel "allergy"@en, "intolerance"@en, "free from"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:Cuisine a owl:Class ;
+  rdfs:label "Cuisine"@en ;
+  rdfs:comment "A culinary tradition a recipe belongs to."@en ;
+  rdfs:subClassOf bk:Thing ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:Occasion a owl:Class ;
+  rdfs:label "Occasion"@en ;
+  rdfs:comment "Why you are baking: a Sunday brunch, an office bake sale, a birthday."@en ;
+  rdfs:subClassOf bk:Thing ;
+  skos:altLabel "event"@en, "party"@en, "reason"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:Person a owl:Class ;
+  rdfs:label "Person"@en ;
+  rdfs:comment "Someone who eats the result. People carry allergies, which is how a recipe becomes unsafe for someone."@en ;
+  rdfs:subClassOf bk:Thing ;
+  skos:altLabel "guest"@en, "eater"@en, "who"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:Shop a owl:Class ;
+  rdfs:label "Shop"@en ;
+  rdfs:comment "Where an ingredient is bought. Two ingredients from the same shop share a single point of failure."@en ;
+  rdfs:subClassOf bk:Thing ;
+  skos:altLabel "store"@en, "market"@en, "supplier"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:Document a owl:Class ;
+  rdfs:label "Document"@en ;
+  rdfs:comment "A recipe card, a troubleshooting note, an oven manual, a shopping list or a post-mortem."@en ;
+  rdfs:subClassOf bk:Thing ;
+  skos:altLabel "note"@en, "card"@en, "source"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:DocumentChunk a owl:Class ;
+  rdfs:label "Document Chunk"@en ;
+  rdfs:comment "A retrievable passage of a document, with links to the things it names."@en ;
+  rdfs:subClassOf bk:Thing ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+#################################################################
+#    Object properties
+#################################################################
+
+bk:usesIngredient a owl:ObjectProperty ;
+  rdfs:label "uses"@en ;
+  rdfs:comment "An ingredient that goes into the recipe."@en ;
+  rdfs:domain bk:Recipe ;
+  rdfs:range bk:Ingredient ;
+  owl:inverseOf bk:ingredientIn ;
+  skos:altLabel "contains"@en, "needs"@en, "made with"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:ingredientIn a owl:ObjectProperty ;
+  rdfs:label "is used in"@en ;
+  rdfs:comment "Inverse of bk:usesIngredient: every recipe that calls for this ingredient."@en ;
+  rdfs:domain bk:Ingredient ;
+  rdfs:range bk:Recipe ;
+  owl:inverseOf bk:usesIngredient ;
+  skos:altLabel "where used"@en, "used in"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:containsAllergen a owl:ObjectProperty ;
+  rdfs:label "contains allergen"@en ;
+  rdfs:comment "A declarable allergen present in the ingredient."@en ;
+  rdfs:domain bk:Ingredient ;
+  rdfs:range bk:Allergen ;
+  owl:inverseOf bk:allergenIn ;
+  skos:altLabel "allergy"@en, "contains"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:allergenIn a owl:ObjectProperty ;
+  rdfs:label "is found in"@en ;
+  rdfs:comment "Inverse of bk:containsAllergen."@en ;
+  rdfs:domain bk:Allergen ;
+  rdfs:range bk:Ingredient ;
+  owl:inverseOf bk:containsAllergen ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:substituteFor a owl:ObjectProperty ;
+  rdfs:label "substitutes for"@en ;
+  rdfs:comment "A tested swap for this ingredient. Substitutions are the most graph-native part of baking knowledge: they chain, and they inherit allergens."@en ;
+  rdfs:domain bk:Ingredient ;
+  rdfs:range bk:Ingredient ;
+  skos:altLabel "instead of"@en, "swap"@en, "alternative"@en, "replace"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:requiresTechnique a owl:ObjectProperty ;
+  rdfs:label "requires technique"@en ;
+  rdfs:comment "A method the recipe depends on."@en ;
+  rdfs:domain bk:Recipe ;
+  rdfs:range bk:Technique ;
+  owl:inverseOf bk:stepOf ;
+  skos:altLabel "method"@en, "step"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:stepOf a owl:ObjectProperty ;
+  rdfs:label "is a step in"@en ;
+  rdfs:comment "Inverse of bk:requiresTechnique."@en ;
+  rdfs:domain bk:Technique ;
+  rdfs:range bk:Recipe ;
+  owl:inverseOf bk:requiresTechnique ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:precedes a owl:ObjectProperty ;
+  rdfs:label "comes before"@en ;
+  rdfs:comment "Ordering between techniques: proofing happens before baking."@en ;
+  rdfs:domain bk:Technique ;
+  rdfs:range bk:Technique ;
+  skos:altLabel "then"@en, "order"@en, "next"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:usesEquipment a owl:ObjectProperty ;
+  rdfs:label "uses equipment"@en ;
+  rdfs:comment "Equipment the recipe needs."@en ;
+  rdfs:domain bk:Recipe ;
+  rdfs:range bk:Equipment ;
+  skos:altLabel "tool"@en, "needs"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:needsEquipment a owl:ObjectProperty ;
+  rdfs:label "needs equipment"@en ;
+  rdfs:comment "Equipment a technique cannot be done without."@en ;
+  rdfs:domain bk:Technique ;
+  rdfs:range bk:Equipment ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:servesAt a owl:ObjectProperty ;
+  rdfs:label "is served at"@en ;
+  rdfs:comment "The occasion this recipe is being made for."@en ;
+  rdfs:domain bk:Recipe ;
+  rdfs:range bk:Occasion ;
+  skos:altLabel "for"@en, "party"@en, "event"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:attendedBy a owl:ObjectProperty ;
+  rdfs:label "is attended by"@en ;
+  rdfs:comment "A person who will eat at the occasion."@en ;
+  rdfs:domain bk:Occasion ;
+  rdfs:range bk:Person ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:allergicTo a owl:ObjectProperty ;
+  rdfs:label "is allergic to"@en ;
+  rdfs:comment "An allergen this person must avoid. This is what turns a recipe into a risk for a specific guest."@en ;
+  rdfs:domain bk:Person ;
+  rdfs:range bk:Allergen ;
+  skos:altLabel "cannot eat"@en, "intolerant"@en, "allergy"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:loves a owl:ObjectProperty ;
+  rdfs:label "loves"@en ;
+  rdfs:comment "A recipe this person is known to ask for."@en ;
+  rdfs:domain bk:Person ;
+  rdfs:range bk:Recipe ;
+  skos:altLabel "favourite"@en, "favorite"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:variantOf a owl:ObjectProperty ;
+  rdfs:label "is a variant of"@en ;
+  rdfs:comment "A recognisable variation — a gluten-free version, a different fruit."@en ;
+  rdfs:domain bk:Recipe ;
+  rdfs:range bk:Recipe ;
+  skos:altLabel "version"@en, "gluten free"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:cuisineOf a owl:ObjectProperty ;
+  rdfs:label "belongs to cuisine"@en ;
+  rdfs:comment "The culinary tradition the recipe comes from."@en ;
+  rdfs:domain bk:Recipe ;
+  rdfs:range bk:Cuisine ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:boughtAt a owl:ObjectProperty ;
+  rdfs:label "is bought at"@en ;
+  rdfs:comment "Where the ingredient is normally bought."@en ;
+  rdfs:domain bk:Ingredient ;
+  rdfs:range bk:Shop ;
+  skos:altLabel "shop"@en, "store"@en, "where to buy"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:pairsWith a owl:ObjectProperty ;
+  rdfs:label "pairs with"@en ;
+  rdfs:comment "A recipe that goes well alongside this one."@en ;
+  rdfs:domain bk:Recipe ;
+  rdfs:range bk:Recipe ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:documents a owl:ObjectProperty ;
+  rdfs:label "documents"@en ;
+  rdfs:comment "The thing this document provides evidence about."@en ;
+  rdfs:domain bk:Document ;
+  rdfs:range bk:Thing ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:hasChunk a owl:ObjectProperty ;
+  rdfs:label "has chunk"@en ;
+  rdfs:comment "A retrievable passage of the document."@en ;
+  rdfs:domain bk:Document ;
+  rdfs:range bk:DocumentChunk ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+bk:mentions a owl:ObjectProperty ;
+  rdfs:label "mentions"@en ;
+  rdfs:comment "A thing named in the passage. This is the bridge between text and the kitchen graph."@en ;
+  rdfs:domain bk:DocumentChunk ;
+  rdfs:range bk:Thing ;
+  skos:altLabel "references"@en, "talks about"@en ;
+  dcterms:isPartOf <https://w3id.org/bakegraph/ontology#> .
+
+#################################################################
+#    Datatype properties
+#################################################################
+
+bk:name a owl:DatatypeProperty ;
+  rdfs:label "Name"@en ;
+  rdfs:comment "Human readable name."@en ;
+  rdfs:domain bk:Thing ;
+  rdfs:range xsd:string .
+
+bk:category a owl:DatatypeProperty ;
+  rdfs:label "Category"@en ;
+  rdfs:comment "What kind of thing this is."@en ;
+  rdfs:domain bk:Thing ;
+  rdfs:range xsd:string .
+
+bk:unit a owl:DatatypeProperty ;
+  rdfs:label "Unit"@en ;
+  rdfs:comment "Unit the quantity is measured in: g, ml, whole, tsp."@en ;
+  rdfs:domain bk:Ingredient ;
+  rdfs:range xsd:string .
+
+bk:quantity a owl:DatatypeProperty ;
+  rdfs:label "Quantity"@en ;
+  rdfs:comment "Amount used in the recipe."@en ;
+  rdfs:domain bk:Thing ;
+  rdfs:range xsd:decimal .
+
+bk:pricePerUnit a owl:DatatypeProperty ;
+  rdfs:label "Price per unit"@en ;
+  rdfs:comment "Typical shop price in euros."@en ;
+  rdfs:domain bk:Ingredient ;
+  rdfs:range xsd:decimal .
+
+bk:inPantry a owl:DatatypeProperty ;
+  rdfs:label "In the pantry"@en ;
+  rdfs:comment "Whether this is already in the cupboard right now."@en ;
+  rdfs:domain bk:Ingredient ;
+  rdfs:range xsd:boolean .
+
+bk:servings a owl:DatatypeProperty ;
+  rdfs:label "Servings"@en ;
+  rdfs:comment "How many people the recipe serves."@en ;
+  rdfs:domain bk:Recipe ;
+  rdfs:range xsd:integer .
+
+bk:difficulty a owl:DatatypeProperty ;
+  rdfs:label "Difficulty"@en ;
+  rdfs:comment "easy, medium or hard."@en ;
+  rdfs:domain bk:Recipe ;
+  rdfs:range xsd:string .
+
+bk:prepMinutes a owl:DatatypeProperty ;
+  rdfs:label "Prep time (min)"@en ;
+  rdfs:comment "Hands-on time before baking."@en ;
+  rdfs:domain bk:Recipe ;
+  rdfs:range xsd:integer .
+
+bk:cookMinutes a owl:DatatypeProperty ;
+  rdfs:label "Bake time (min)"@en ;
+  rdfs:comment "Time in the oven."@en ;
+  rdfs:domain bk:Recipe ;
+  rdfs:range xsd:integer .
+
+bk:restMinutes a owl:DatatypeProperty ;
+  rdfs:label "Rest time (min)"@en ;
+  rdfs:comment "Proofing, chilling or resting time."@en ;
+  rdfs:domain bk:Recipe ;
+  rdfs:range xsd:integer .
+
+bk:totalMinutes a owl:DatatypeProperty ;
+  rdfs:label "Total time (min)"@en ;
+  rdfs:comment "Start to finish, including waiting."@en ;
+  rdfs:domain bk:Recipe ;
+  rdfs:range xsd:integer .
+
+bk:ovenTempC a owl:DatatypeProperty ;
+  rdfs:label "Oven temperature (°C)"@en ;
+  rdfs:comment "Temperature the recipe is baked at."@en ;
+  rdfs:domain bk:Recipe ;
+  rdfs:range xsd:integer .
+
+bk:durationMinutes a owl:DatatypeProperty ;
+  rdfs:label "Duration (min)"@en ;
+  rdfs:comment "How long the technique takes."@en ;
+  rdfs:domain bk:Technique ;
+  rdfs:range xsd:integer .
+
+bk:maxTempC a owl:DatatypeProperty ;
+  rdfs:label "Maximum temperature (°C)"@en ;
+  rdfs:comment "Highest temperature the equipment can hold."@en ;
+  rdfs:domain bk:Equipment ;
+  rdfs:range xsd:integer .
+
+bk:capacity a owl:DatatypeProperty ;
+  rdfs:label "Capacity"@en ;
+  rdfs:comment "What the equipment holds or how much it makes at once."@en ;
+  rdfs:domain bk:Equipment ;
+  rdfs:range xsd:string .
+
+bk:docType a owl:DatatypeProperty ;
+  rdfs:label "Document type"@en ;
+  rdfs:comment "Recipe card, troubleshooting note, shopping list, post-mortem."@en ;
+  rdfs:domain bk:Document ;
+  rdfs:range xsd:string .
+
+bk:date a owl:DatatypeProperty ;
+  rdfs:label "Date"@en ;
+  rdfs:comment "When the document or occasion happened."@en ;
+  rdfs:domain bk:Thing ;
+  rdfs:range xsd:date .
+
+bk:author a owl:DatatypeProperty ;
+  rdfs:label "Author"@en ;
+  rdfs:comment "Who wrote it or who is hosting."@en ;
+  rdfs:domain bk:Thing ;
+  rdfs:range xsd:string .
+
+bk:rating a owl:DatatypeProperty ;
+  rdfs:label "Rating"@en ;
+  rdfs:comment "How well it turned out, 1 to 5."@en ;
+  rdfs:domain bk:Thing ;
+  rdfs:range xsd:decimal .
+
+bk:note a owl:DatatypeProperty ;
+  rdfs:label "Note"@en ;
+  rdfs:comment "Free-text observation."@en ;
+  rdfs:domain bk:Thing ;
+  rdfs:range xsd:string .
+
+bk:section a owl:DatatypeProperty ;
+  rdfs:label "Section"@en ;
+  rdfs:comment "Heading of the passage inside its document."@en ;
+  rdfs:domain bk:DocumentChunk ;
+  rdfs:range xsd:string .
+
+bk:orderIndex a owl:DatatypeProperty ;
+  rdfs:label "Chunk index"@en ;
+  rdfs:comment "Position of the passage in the document."@en ;
+  rdfs:domain bk:DocumentChunk ;
+  rdfs:range xsd:integer .

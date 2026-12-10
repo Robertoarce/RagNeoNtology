@@ -25,7 +25,14 @@ export type ClassGroup =
   | 'production'
   | 'logistics'
   | 'knowledge'
-  | 'risk';
+  | 'risk'
+  // baking domain
+  | 'recipe'
+  | 'technique'
+  | 'equipment'
+  | 'allergen'
+  | 'occasion'
+  | 'person';
 
 export type CytoscapeShape =
   | 'ellipse'

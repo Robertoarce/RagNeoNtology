@@ -27,9 +27,10 @@ export function toEdgeDTO(edge: GraphEdge, label?: string, weight?: number): Edg
     target: edge.to,
     rel: edge.rel,
     type,
-    label: label ?? edge.rel.replace('sg:', ''),
+    label: label ?? edge.rel.split(':').pop() ?? edge.rel,
   };
   if (edge.props?.depth !== undefined) dto.derived = true;
+  if (edge.props) dto.props = edge.props;
   if (typeof weight === 'number') dto.weight = weight;
   return dto;
 }

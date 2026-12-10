@@ -42,5 +42,25 @@ export {
   type SupplierConcentrationRow,
 } from './analytics.js';
 export { runSeed } from './seed.js';
+export {
+  activeDomain,
+  DOMAINS,
+  documentClass,
+  documentChunkClass,
+  documentClassIds,
+  type DomainDefinition,
+  type LayerDefinition,
+} from './domains.js';
+export {
+  kitchenImpact,
+  kitchenOverview,
+  kitchenSources,
+  shoppingList,
+  type KitchenImpact,
+  type KitchenSource,
+  type SafetyRow,
+  type ShoppingLine,
+  type SubstitutionRow,
+} from './analytics-baking.js';
 export { REL_LABELS, REL_WEIGHTS, REL_GROUPS, REL_GROUP_COLORS } from './graph/labels.js';
 export { relToType, typeToRel, classToLabel, labelsForClass } from './graph/ids.js';

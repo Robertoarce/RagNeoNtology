@@ -1,5 +1,5 @@
 import neo4j, { type Driver, type QueryResult, type Session } from 'neo4j-driver';
-import { CLASS_BY_ID, OBJECT_PROPERTIES, ontology } from '@supplygraph/ontology';
+import { CLASS_BY_ID, DOMAIN, OBJECT_PROPERTIES, ontology } from '@supplygraph/ontology';
 import type { ClassGroup } from '@supplygraph/ontology';
 import { classToLabel, relToType, typeToRel, TYPE_TO_REL } from '../graph/ids.js';
 import { REL_LABELS } from '../graph/labels.js';
@@ -27,7 +27,7 @@ export interface Neo4jConfig {
 
 export function neo4jConfigFromEnv(env: NodeJS.ProcessEnv = process.env): Neo4jConfig {
   return {
-    uri: env.NEO4J_URI?.trim() || 'bolt://localhost:7687',
+    uri: env.NEO4J_URI?.trim() || (DOMAIN === 'supply' ? 'bolt://localhost:7687' : 'bolt://localhost:7688'),
     user: env.NEO4J_USER?.trim() || 'neo4j',
     password: env.NEO4J_PASSWORD || 'supplygraph-dev',
     database: env.NEO4J_DATABASE?.trim() || 'neo4j',
@@ -249,13 +249,15 @@ export class Neo4jStore implements GraphStore {
         toNode: unknown;
         relType: string;
         startId: string;
+        relProps?: Record<string, string | number | boolean | null>;
       }>(
         // `a` is always the frontier node and `b` its neighbour; the stored
         // direction of the relationship is recovered separately so arrows stay
         // truthful without breaking the breadth-first chain.
         `UNWIND $ids AS id
          MATCH (a:Entity {id: id})-[r]-(b:Entity)
-         RETURN a AS fromNode, b AS toNode, type(r) AS relType, startNode(r).id AS startId`,
+         RETURN a AS fromNode, b AS toNode, type(r) AS relType,
+                startNode(r).id AS startId, properties(r) AS relProps`,
         { ids: frontier },
       );
 
@@ -285,8 +287,9 @@ export class Neo4jStore implements GraphStore {
             target: target.id,
             rel,
             type: relToType(rel),
-            label: REL_LABELS[rel] ?? rel.replace('sg:', ''),
+            label: REL_LABELS[rel] ?? rel.split(':').pop() ?? rel,
             derived: rel === 'sg:incorporates',
+            props: (row.relProps ?? {}) as Record<string, string | number | boolean | null>,
           });
         }
       }
@@ -298,7 +301,7 @@ export class Neo4jStore implements GraphStore {
 
   async edgesAmong(ids: string[], limit = 600): Promise<EdgeDTO[]> {
     if (ids.length < 2) return [];
-    const rows = await this.run<{ fromId: string; toId: string; relType: string }>(
+    const rows = await this.run<{ fromId: string; toId: string; relType: string; relProps?: Record<string, string | number | boolean | null> }>(
       `MATCH (a:Entity)-[r]->(b:Entity)
        WHERE a.id IN $ids AND b.id IN $ids
        RETURN a.id AS fromId, b.id AS toId, type(r) AS relType
@@ -315,8 +318,9 @@ export class Neo4jStore implements GraphStore {
         target: row.toId,
         rel,
         type: row.relType,
-        label: REL_LABELS[rel] ?? rel.replace('sg:', ''),
+        label: REL_LABELS[rel] ?? rel.split(':').pop() ?? rel,
         derived: rel === 'sg:incorporates',
+        props: (row.relProps ?? {}) as Record<string, string | number | boolean | null>,
       });
     }
     return out;

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { Link, useSearchParams } from 'react-router-dom';
 import { api, type AskPayload, type Citation } from '../lib/api';
 import { useAsync } from '../lib/hooks';
+import { useDomain } from '../lib/domain';
 import { GROUP_COLORS, docTypeLabel, formatDate } from '../lib/format';
 import { GraphView } from '../components/GraphView';
 import { Chip, Loading, SectionLabel } from '../components/ui';
@@ -16,6 +17,7 @@ interface Turn {
 type TraceTab = 'entities' | 'passages' | 'facts' | 'graph';
 
 export function Console() {
+  const domain = useDomain();
   const [params, setParams] = useSearchParams();
   const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState('');
@@ -169,7 +171,7 @@ export function Console() {
             <textarea
               className="field !h-auto min-h-[42px] resize-none py-2.5"
               rows={1}
-              placeholder="Ask about suppliers, BOM exposure, orders, risk…"
+              placeholder={domain.copy.askPlaceholder}
               value={input}
               onChange={(event) => setInput(event.target.value)}
               onKeyDown={(event) => {

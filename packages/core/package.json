@@ -10,7 +10,8 @@
   "scripts": {
     "seed": "node --import tsx ./src/scripts/seed.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "vitest run"
+    "test": "cross-env DOMAIN=baking vitest run",
+    "test:supply": "cross-env DOMAIN=supply vitest run"
   },
   "dependencies": {
     "@supplygraph/ontology": "workspace:*",

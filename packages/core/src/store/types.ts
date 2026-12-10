@@ -26,6 +26,8 @@ export interface EdgeDTO {
   label: string;
   derived?: boolean;
   weight?: number;
+  /** Relationship properties, e.g. the quantity on a recipe -> ingredient edge. */
+  props?: Record<string, string | number | boolean | null>;
 }
 
 export interface SubgraphDTO {
