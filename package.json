@@ -1,0 +1,27 @@
+{
+  "name": "ragneontology",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SupplyGraph - ontology-grounded GraphRAG over Neo4j for supply chain, procurement and production",
+  "packageManager": "pnpm@10.34.7",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @supplygraph/api --filter @supplygraph/web dev",
+    "build": "pnpm run ontology:build && pnpm -r --filter @supplygraph/web --filter @supplygraph/api build",
+    "start": "pnpm --filter @supplygraph/api start",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "neo4j:up": "docker compose up -d",
+    "neo4j:down": "docker compose down",
+    "neo4j:status": "docker compose ps",
+    "seed": "pnpm --filter @supplygraph/core seed",
+    "reset": "pnpm --filter @supplygraph/core seed",
+    "ontology:build": "pnpm --filter @supplygraph/ontology build"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

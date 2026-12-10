@@ -1,0 +1,33 @@
+node_modules/
+dist/
+build/
+.next/
+out/
+
+# env / secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# neo4j local data (when bind-mounted)
+.data/
+
+# logs & caches
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.tsbuildinfo
+*.tsbuildinfo
+.cache/
+coverage/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# generated artifacts
+apps/web/public/screenshots/

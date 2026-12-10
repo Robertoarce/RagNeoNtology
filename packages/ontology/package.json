@@ -1,0 +1,20 @@
+{
+  "name": "@supplygraph/ontology",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./owl": "./owl/supply-chain.ttl"
+  },
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "node --import tsx ./src/scripts/build-ontology.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

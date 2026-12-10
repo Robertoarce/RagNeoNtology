@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.ico binary
+
+pnpm-lock.yaml -diff linguist-generated
+packages/ontology/owl/*.ttl linguist-generated

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="SupplyGraph — ontology-grounded GraphRAG over Neo4j for supply chain, procurement and production."
+    />
+    <title>SupplyGraph · Ontology-grounded GraphRAG</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Visible fallback: a boot failure must never leave a blank page.
+      window.addEventListener('error', function (event) {
+        var root = document.getElementById('root');
+        if (root && root.childElementCount === 0) {
+          root.innerHTML =
+            '<div style="font:12px ui-monospace,monospace;color:#ff9aa5;padding:24px;white-space:pre-wrap">' +
+            'The client failed to start.\n\n' +
+            (event.message || '') +
+            '\n' +
+            ((event.error && event.error.stack) || '') +
+            '</div>';
+        }
+      });
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

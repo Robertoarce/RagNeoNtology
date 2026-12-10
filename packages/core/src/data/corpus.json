@@ -1,0 +1,388 @@
+{
+  "documents": [
+    {
+      "id": "doc-sa-magtech",
+      "title": "Supply Agreement SA-2026-MAGTECH",
+      "docType": "contract",
+      "date": "2026-02-14",
+      "author": "Anna Kovács",
+      "entities": ["sa-magtech", "sup-magtech", "mat-ndfeb", "fac-vitoria", "inv-vitoria-ndfeb", "per-kovacs"],
+      "sections": [
+        {
+          "heading": "1. Scope and term",
+          "text": "This restatement of Supply Agreement SA-2026-MAGTECH is concluded with Shenzhen MagTech and governs the supply of sintered NdFeB magnet N42SH, part RM-NDFEB-N42, to Plant Vitoria and Plant Brno. The agreement covers all rare-earth magnet content in the AX-100, AX-200 and BX-500 drive families. The term runs from 2024-01-01 to 2026-12-31. MagTech is designated as the sole approved source for RM-NDFEB-N42 for the duration of the term. Volumes are forecast rather than committed, and the parties acknowledge that the buyer carries the customer obligations under its own long-term agreements. The supplier holds the relevant export licences for the material. The English text prevails over any translation."
+        },
+        {
+          "heading": "2. Lead time, call-off and buffer stock",
+          "text": "The contractual lead time is 96 days from receipt of a firm call-off. Call-offs are issued weekly against a rolling twelve-month forecast, with the first thirteen weeks firm. Purchase order 1041, placed 2026-10-14 for 1,200 kg with a promised date of 2027-01-18, is a representative call-off at the full contractual lead time. MagTech additionally holds a rolling buffer of twelve weeks of forecast demand, equivalent to 84 days, at its own cost. Because the buffer covers 84 days against a 96-day lead time, a structural gap of 12 days exists in the protection the arrangement provides. Consignment stock at Plant Vitoria is held separately, stands at 420 kg, or 9.5 days of cover, against a safety requirement of 600 kg, and does not count toward the buffer."
+        },
+        {
+          "heading": "3. Price adjustment and coating specification",
+          "text": "Prices are fixed for the calendar year subject to a rare-earth index clause. If the published composite index for praseodymium and neodymium moves more than 5% against the reference quarter, either party may request a review, and the adjustment is capped at the movement in the index. The base price at signature is EUR 86.40 per kilogram. Coating thickness is specified at a minimum of 12 micrometres on all surfaces, measured by eddy current at five points per sample, with an AQL of 0.65 for critical characteristics and 1.5 for major. Inspection record 501 measured 8 micrometres on a delivery sampled 2026-09-18. Non-conformance 78 was closed with a deviation covering that lot only, and the deviation does not amend the specification."
+        },
+        {
+          "heading": "4. Termination and licence-change notification",
+          "text": "Either party may terminate for material breach after 30 days written notice and failure to cure. Termination for convenience requires six months notice and does not relieve the buyer of the obligation to take buffer stock at the prevailing price. The supplier must notify the buyer within five working days of any change to export licensing status, customs classification, manufacturing location or ownership affecting RM-NDFEB-N42. Notification is a condition of continued supply, not a remedy. Where a licensing change threatens delivery, the parties meet within ten working days to agree an allocation and recovery plan. The agreement expires on 2026-12-31 and renewal is under negotiation. Governing law is the law of the buyer seat."
+        }
+      ]
+    },
+    {
+      "id": "doc-sa-rhein",
+      "title": "Supply Agreement SA-2026-RHEIN",
+      "docType": "contract",
+      "date": "2026-03-02",
+      "author": "Anna Kovács",
+      "entities": ["sa-rhein", "sup-rhein", "mat-gearset", "rfq-771", "rsk-gear"],
+      "sections": [
+        {
+          "heading": "1. Scope and term",
+          "text": "Supply Agreement SA-2026-RHEIN covers the helical gear set 17:1, part RM-GEAR-17, machined and case-hardened, supplied to Plant Brno for the AX-200 drive unit. Rhein Getriebe is the only approved source for this part at the date of signature. The term runs from 2023-06-01 to 2027-05-31. Volumes are derived from the AX-200 build plan, currently 24,000 units a year, and the unit price is EUR 312 per set, firm for twelve months and thereafter adjusted annually against a steel and energy basket. Delivery is DAP Brno. Packaging, labelling and lot identification are specified in the quality annex. The supplier holds four weeks of safety stock at its own premises. Neither party may assign the agreement without written consent."
+        },
+        {
+          "heading": "2. Single-source designation and capacity",
+          "text": "The buyer designates Rhein Getriebe as single source for RM-GEAR-17 for the term. The designation obliges the buyer to direct all AX-200 gear set demand to the supplier and the supplier to reserve capacity accordingly. It is conditional on the delivery performance regime in clause 9 and on support for second-source qualification under clause 10, and it lapses if the supplier defaults. The supplier commits to a capacity of 28,000 sets a year and has notified a temporary ceiling of 2,300 sets a month until the second quarter of 2027, pending a fourth hobbing machine. The ceiling annualises to 27,600 sets, marginally below the commitment. In a shortage, allocation is pro rata to the previous twelve months of call-offs, with service demand ranking ahead of build."
+        },
+        {
+          "heading": "3. Second source qualification support",
+          "text": "The supplier supports qualification of a second source for RM-GEAR-17 without restriction. Support includes release of the controlled drawing and applicable process specifications to the buyer and to any supplier nominated by the buyer, reference samples from three separate production lots, access to dimensional and metallurgical inspection data, and technical review of the nominee process failure mode analysis. The supplier is not required to disclose cost breakdowns or commercially sensitive process parameters. A qualifying second source must complete PPAP level 3 and a 300-hour durability run before serial release, and the buyer funds all tooling and testing at the nominee. RFQ-2026-771 was issued under this clause. The obligation lapses only if the designation is withdrawn for supplier default."
+        },
+        {
+          "heading": "4. Delivery performance regime",
+          "text": "Delivery performance is measured as OTIF against the confirmed date at line level, on the definition set out in SOP OMS-03. The target is 95%. A supplier below 90% enters formal escalation, and a fourth consecutive monthly miss triggers a written improvement plan with a 90-day cure period, a hold on new business awards and a review of the single-source designation. Rhein Getriebe closed the third quarter of 2026 at 91.4% OTIF against a 63-day average lead time, above the escalation floor but below target. Late lines were attributed to hobbing tool changes and to a heat treatment subcontractor. The supplier reports performance monthly by the fifth working day and attends a quarterly review with the buyer."
+        }
+      ]
+    },
+    {
+      "id": "doc-rb-ree",
+      "title": "Risk Bulletin RB-2026-11 — Rare-earth export licence review",
+      "docType": "risk-bulletin",
+      "date": "2026-11-10",
+      "author": "Anna Kovács",
+      "entities": ["rsk-ree", "sup-magtech", "mat-ndfeb", "inv-vitoria-ndfeb", "req-3310", "sa-magtech"],
+      "sections": [
+        {
+          "heading": "1. Situation",
+          "text": "On 2026-11-10 the buyer was advised that the export licensing authority in the supplier jurisdiction has opened a review of licences covering rare-earth permanent magnets. Shenzhen MagTech has confirmed that existing licences remain valid for the duration of the review but that new applications will not be processed until it closes. The review has no published end date, and MagTech has been unable to confirm whether shipments already in transit are affected. RM-NDFEB-N42 is single sourced from MagTech under agreement SA-2026-MAGTECH, which expires on 2026-12-31, and there is no qualified alternate source or alternate grade. This bulletin quantifies the exposure and sets out the options for decision at the executive S&OP."
+        },
+        {
+          "heading": "2. Exposure and existing mitigations",
+          "text": "Rare-earth magnet content is 0.70 kg per AX-100 and per AX-200 unit and 1.40 kg per BX-500 unit. At the week-50 plan of 1,150 AX-100, 620 AX-200 and 180 BX-500, weekly magnet demand is approximately 1,491 kg, and weekly revenue at risk on the two drive families alone is approximately EUR 0.9 million. A freeze of 16 weeks would place of the order of EUR 14 million of revenue at risk. Consignment stock at Plant Vitoria is 420 kg, or 9.5 days of cover, against a safety requirement of 600 kg. Mitigations already in place are the twelve-week buffer, requisition 3310 for a 900 kg buffer, equivalent to roughly 1,285 drive units at 0.70 kg each, now in approval, and purchase order 1041 for 1,200 kg, not yet shipped. All three depend on the same supplier and the same licence, so they are correlated rather than independent."
+        },
+        {
+          "heading": "3. Options and decision requested",
+          "text": "Air freight on the open 1,200 kg would cost approximately EUR 9 per kilogram and recover about 30 days of transit, but does not address licensing. Substitution to a lower grade with reduced heavy rare-earth content would need requalification of the stator and rotor and a coating change, and is not available before the second quarter of 2027. A second magnet source is the only structural answer, with a nine to twelve month qualification lead time including PPAP. A pre-buy against the expiring agreement before 2026-12-31 would add four to six weeks of cover within the forecast tolerance. The executive S&OP is asked to approve air freight, authorise the pre-buy, and release funding for second-source qualification. The buyer will report licence status weekly. Without a decision the business holds less than ten days of verified cover."
+        }
+      ]
+    },
+    {
+      "id": "doc-qa-gan",
+      "title": "Quality Alert QA-2026-08 — GaN MOSFET lot drift",
+      "docType": "quality-alert",
+      "date": "2026-11-21",
+      "author": "Lena Fischer",
+      "entities": ["qi-502", "lot-gan-4417", "mat-gan", "cmp-pcb", "prd-ax100", "inv-brno-gan"],
+      "sections": [
+        {
+          "heading": "1. Finding and containment",
+          "text": "Incoming inspection of the GaN MOSFET 650 V, part RM-GAN-650, sampled from lot GAN-4417 on 2026-11-21 recorded a threshold voltage drift of 11% against the 5% acceptance limit. The drift was measured across 32 devices from three reels at 25 degrees Celsius and confirmed on a repeat run the same day. The failure is recorded as inspection 502. The lot comprises 4,800 devices and is quarantined in the bonded store at Plant Brno with red status in the warehouse management system. Traceability was run forward: no device from this lot has been issued to production, and the SMT line WC-04 has drawn only from the preceding lot, which passed electrical sampling. Finished PCB stock is being re-verified against the date code of the MOSFETs consumed. No field return has been attributed to this lot."
+        },
+        {
+          "heading": "2. Build impact",
+          "text": "Each controller PCB, part CP-PCB-300, carries six GaN devices, so the quarantined lot represents 800 PCBs. Against the week-50 plan of 1,950 PCBs across the AX-100, AX-200 and BX-500, that is roughly two and a half days of SMT output. On-hand GaN at Brno is 2,100 devices, or 5.2 days of cover against a safety stock requirement of 4,000. The binding constraint is therefore the delayed purchase order 1045 for 14,400 devices, promised 2026-11-20, not the quarantined lot, and the constraint falls on the AX-100 and the BX-500 first because both consume the same PCB. Without release of replacement material, WC-04 runs out of GaN before the end of week 50 and the assembly line stops three days later. The position is reported daily to the planner."
+        },
+        {
+          "heading": "3. Supplier 8D and release criteria",
+          "text": "The supplier opened an 8D on 2026-11-21 and acknowledged containment the same day. The timeline requires root cause by 2026-12-05, corrective action defined by 2026-12-19 and effectiveness verification after three production lots. Release of lot GAN-4417 requires either successful re-test of all 4,800 devices at temperature with drift within 5%, or a documented deviation approved by the buyer. Release of future lots requires a gate voltage screening step added to the supplier control plan and a certificate of analysis per reel. A sorting-only response without a control plan change will not be accepted. Inspection 502 remains open until the 8D is closed."
+        }
+      ]
+    },
+    {
+      "id": "doc-qa-gbx",
+      "title": "Quality Alert QA-2026-09 — Gearbox housing porosity",
+      "docType": "quality-alert",
+      "date": "2026-12-02",
+      "author": "Lena Fischer",
+      "entities": ["nc-77", "cmp-gbx", "prd-ax200", "mo-0412", "sup-baltic", "lot-balc-2201", "ecn-117"],
+      "sections": [
+        {
+          "heading": "1. Finding and containment",
+          "text": "First article inspection of the AX-200 gearbox housing, part CP-GBX-200, from the die-cast tool at Baltic Casting recorded surface porosity on 6.2% of the 38 housings inspected. The defect appears as clustered gas porosity on the bearing seat face and on two of the four mounting bosses. Three housings failed leak test at 0.5 bar. The finding was raised on 2026-12-02 as non-conformance 77 and remains open. The housings come from production after engineering change ECN-117, which moved the part from a machined aluminium body to die-cast magnesium AZ91D. Lot B-2201, 2,600 kg of magnesium, is on hold and will not be released to the die-caster until the 8D closes. Housings already at Brno are being sorted by visual and leak test before issue to the line."
+        },
+        {
+          "heading": "2. Impact on AX-200 builds",
+          "text": "Non-conformance 77 affects the AX-200 build directly. Manufacturing order 0412 for 240 AX-200 units at Plant Brno was released before the finding and has consumed housings from the affected window; 218 units have been built and leak tested with no failures at end of line, and the balance is held pending sorted housings. The week-50 plan calls for 620 AX-200 units, which requires 620 housings. Sorted stock at Brno covers approximately two days. Any interruption beyond that stops the assembly line, since the housing is a single-source part with one tool and no alternate. Finished AX-200 at DC Rotterdam is not affected. No customer has reported a leak or a noise complaint attributable to the housing, and no finished unit has shipped without a leak test."
+        },
+        {
+          "heading": "3. Root cause, disposition and supplier actions",
+          "text": "The supplier hypothesis is low die temperature on the bearing seat insert, causing premature solidification and gas entrapment. Thermal traces from the affected window show die temperature between 168 and 182 degrees Celsius against a specified 200 to 220. The thermocouple on that circuit has been recalibrated and was found 14 degrees low. Baltic Casting is running a design of experiments on die temperature, fill time and vacuum level, with results due on 2026-12-19, and has added a 100% leak test at the casting cell. Disposition for the 26 sorted rejects is scrap with material credit. Housings inside the measured window may be accepted under deviation after sorting. NC-77 closes only when three consecutive lots pass at zero porosity on the bearing seat face."
+        }
+      ]
+    },
+    {
+      "id": "doc-pdr-ax200",
+      "title": "Production Deviation Report PDR-2026-14 — AX-200 line stoppage",
+      "docType": "deviation-report",
+      "date": "2026-12-03",
+      "author": "Tomás Ruiz",
+      "entities": ["wc-assy", "prd-ax200", "mo-0412", "nc-77", "cmp-gbx", "fac-brno"],
+      "sections": [
+        {
+          "heading": "1. Stoppage and root cause",
+          "text": "Assembly Line WC-02 at Plant Brno stopped at 21:40 on 2026-12-02 during the second shift and restarted at 12:10 on 2026-12-03, a loss of 14.5 hours of run time. The trigger was a leak test failure on an AX-200 gearbox housing at the final station, followed by three further failures in the next eleven units. The line was stopped rather than run to a hold area because the failures were intermittent and the cause was unknown. Quality confirmed that the failed housings carried the porosity described in non-conformance 77, all on the bearing seat face, where a pore cluster prevents the shaft seal from seating. The housings had passed the goods-in sampling plan, which does not inspect that face. Root cause of the stoppage is that inspection plan gap, not a line fault."
+        },
+        {
+          "heading": "2. Units affected and recovery",
+          "text": "Thirty-eight AX-200 units were rejected at end of line and returned to the hold area. At the stop, 355 units of the week-49 AX-200 schedule had been completed, so 265 units were deferred into week 50. To recover, WC-02 runs two extended shifts on 2026-12-04 and 2026-12-05 plus a Saturday shift, adding 21 hours at the demonstrated effective rate of 18.3 units per hour, or 384 units of additional capacity against a recovery requirement of 303 units. Overtime is approved for 46 operators at a premium of 25%. Sorted housing supply at Brno covers the recovery and leaves a margin of 74 pieces. Maintenance has no outstanding work orders on the line and no tooling fault was found."
+        },
+        {
+          "heading": "3. Capacity impact on the week-50 plan",
+          "text": "The week-50 plan is 1,150 AX-100, 620 AX-200 and 180 BX-500. If all three families run across WC-02, total demand is 1,950 units against an effective capacity of 292 units a day, or 1,460 in a five-day week, so the plan already assumes two Saturday shifts and a temporary third shift on winding to lift stator supply. Carrying the 303-unit recovery into the same week, WC-02 needs 2,253 units in seven working days, which is 322 a day and above demonstrated capacity. The planning position is that the plan holds only if the AX-100 volume is trimmed by 250 units or the BX-500 build moves into week 51. Both options are escalated to the S&OP for decision."
+        }
+      ]
+    },
+    {
+      "id": "doc-sop-iqc",
+      "title": "SOP IQC-01 — Incoming inspection and sampling",
+      "docType": "sop",
+      "date": "2026-01-15",
+      "author": "Lena Fischer",
+      "entities": ["per-fischer", "mat-ndfeb", "mat-gan", "qi-501", "qi-503", "nc-78"],
+      "sections": [
+        {
+          "heading": "1. Purpose, scope and sampling plans",
+          "text": "This procedure defines incoming inspection and sampling for purchased material received at Plant Brno and Plant Vitoria, including production material, service parts and consignment stock. The purpose is to verify that received material meets the drawing, the purchase order and the applicable specification before release to production, and to provide traceability from the receiving lot to the finished unit. The warehouse does not release material without a pass status in the warehouse management system. Sampling plans are attribute plans with an AQL of 0.65 for critical characteristics, 1.5 for major and 4.0 for minor. Reduced inspection follows ten consecutive accepted lots and is withdrawn after any rejection; tightened inspection applies after two rejections in five lots. Sampling is never permitted on a characteristic where the drawing specifies a 100% test."
+        },
+        {
+          "heading": "2. Magnet-specific checks",
+          "text": "Every receipt of RM-NDFEB-N42 is inspected against the magnet specification in addition to the general plan. Coating thickness is measured by eddy current at five points on each of twenty samples, and the minimum of 12 micrometres must be met at every point. Adhesion is checked by cross-cut test on three samples, magnetic flux against the reference block, dimensions on the critical mounting faces, and visual condition for chipping, cracks and blistering at four times magnification. Inspection 501, recorded 2026-09-18, failed a delivery at 8 micrometres against the 12 micrometre minimum and led to non-conformance 78, closed with a deviation limited to that lot. Any coating result below specification is a critical characteristic failure and rejects the lot without recourse to the acceptance number."
+        },
+        {
+          "heading": "3. GaN electrical sampling",
+          "text": "Receipts of RM-GAN-650 are sampled at 32 devices per lot, drawn across at least three reels, and tested for threshold voltage, on-resistance, breakdown voltage at 650 V and gate leakage. The acceptance limit on threshold drift is 5% against the supplier datasheet value at 25 degrees Celsius, with a sample of eight tested at temperature. A failed electrical sample cannot be accepted under a reduced plan and the lot is quarantined in the bonded store. Where a supplier changes die, fab or assembly site, the first three lots are inspected at the full sample plan with no reduction. Results are recorded against the reel date code rather than the delivery note. Gear set receipts are inspected to the same standard and inspection 503 passed on 2026-11-08."
+        },
+        {
+          "heading": "4. Escalation, records and traceability",
+          "text": "A rejected lot raises a non-conformance report within one working day and is placed on hold in the warehouse management system. The supplier receives the report with photographs and measurement data and must respond with containment within 48 hours and root cause within ten working days. Repeat failures within six months escalate to the supplier quality engineer and may trigger a supplier audit. Records retained are the inspection record, the sampling plan applied, the measurement data, the certificate of analysis and the non-conformance reference. Retention is ten years for safety-related characteristics and five years for all others. Traceability links the receiving lot to the manufacturing order and to the finished unit serial number, so a field issue can be traced back to the inspected lot."
+        }
+      ]
+    },
+    {
+      "id": "doc-sop-otif",
+      "title": "SOP OMS-03 — OTIF definition and supplier escalation",
+      "docType": "sop",
+      "date": "2026-04-01",
+      "author": "Anna Kovács",
+      "entities": ["per-kovacs", "sup-magtech", "sup-rhein", "sup-copperline", "sup-taiwan"],
+      "sections": [
+        {
+          "heading": "1. Definition and calculation",
+          "text": "OTIF means on time and in full. A delivery line is on time when the goods are received at the destination plant or warehouse on or before the confirmed date, and in full when the received quantity is at least 98% and no more than 102% of the confirmed quantity. The confirmed date is the date the supplier has accepted in writing through the purchase order acknowledgement, not the originally requested date and not the date on an unconfirmed order. An early shipment counts only where the planner has accepted it. OTIF is calculated monthly as delivery lines received on time and in full divided by delivery lines due in the month. Measurement is by line, not by order and not by value. A line cancelled by the buyer within the lead time is excluded; a line cancelled by the supplier counts as a miss."
+        },
+        {
+          "heading": "2. Targets and escalation thresholds",
+          "text": "The target is 95% OTIF at supplier level and the escalation floor is 90%. A supplier between 90% and 95% is monitored and receives a monthly scorecard with line-level detail. A supplier below 90% enters formal escalation, which begins with a written request for a recovery plan within ten working days and a review meeting within twenty. A supplier below 85% additionally requires a buyer-side stock build and a sourcing review. Quality performance in parts per million is reported alongside OTIF and is not combined into a single score, because a supplier can meet one and miss the other. Current positions include CopperLine at 99.2%, AluNorte at 96.2%, Baltic Casting at 94.1%, Rhein Getriebe at 91.4%, Taiwan Semi Devices at 88.3% and Shenzhen MagTech at 82.4%."
+        },
+        {
+          "heading": "3. Fourth consecutive miss",
+          "text": "Four consecutive monthly misses below the 90% floor, or four consecutive months below the 95% target without an accepted recovery plan, triggers the following measures. The supplier is placed on new business hold, meaning no new part numbers and no volume increases are awarded. The buyer reviews any single-source designation. A senior-level meeting is convened with supplier management. Payment terms may be adjusted to cover the cost of expediting and buffer stock. A dual-source qualification is opened or accelerated. The measures are lifted after three consecutive months at or above 95%. Where a supplier is single sourced, the buyer must document a continuity plan before the hold takes effect, so that the consequence does not fall on the customer."
+        },
+        {
+          "heading": "4. Reporting cadence",
+          "text": "Supplier performance is reported monthly by the fifth working day for the preceding month. The report covers OTIF by supplier and by line, the reasons for misses coded to a standard list, ppm and non-conformance counts, and open corrective actions, and is distributed to procurement, planning, quality and the plant managers. The quarterly business review uses the rolling three-month figure and the trend against the same quarter of the previous year. Suppliers receive their own scorecard within two working days of the internal report and may dispute a line within ten working days with evidence of receipt. Undisputed figures stand. This definition is the only one used in commercial discussions and in the supplier agreements, and any deviation must be agreed in writing by procurement."
+        }
+      ]
+    },
+    {
+      "id": "doc-ecn-117",
+      "title": "Engineering Change ECN-117 — AX-200 gearbox housing",
+      "docType": "engineering-change",
+      "date": "2026-06-15",
+      "author": "Tomás Ruiz",
+      "entities": ["ecn-117", "prd-ax200", "cmp-gbx", "mat-mgaz91", "sup-baltic", "mat-al6061"],
+      "sections": [
+        {
+          "heading": "1. Change description and validation",
+          "text": "Engineering change ECN-117 changes the material and process for the AX-200 gearbox housing, part CP-GBX-200, from a machined aluminium 6061-T6 body to a die-cast magnesium AZ91D body supplied by Baltic Casting. The geometry is unchanged except for two added stiffening ribs and a revised bearing seat tolerance. The change is driven by cost and by a seven-minute reduction in machining time per unit. The gear set is not affected and remains single sourced from Rhein Getriebe. Validation covered dimensional layout on five parts, material certification, 500 hours of salt spray, thermal cycling from minus 30 to plus 85 degrees Celsius and a 300-hour durability run on the assembled drive, with no functional failure. Porosity on the bearing seat face in early parts was addressed by a die modification. PPAP level 3 was approved."
+        },
+        {
+          "heading": "2. Supply impact",
+          "text": "Baltic Casting becomes the single source for CP-GBX-200 with a 28-day lead time, an OTIF of 94.1% and a quality performance of 240 ppm. Magnesium AZ91D at EUR 3.60 per kilogram replaces aluminium 6061-T6 at EUR 3.15 per kilogram, but housing weight falls to 2.4 kg, so material cost per unit falls. Supply is covered by purchase order 1046 for 2,600 kg. There is no qualified second die-caster and no alternate tool. The change concentrates a former two-process part into one supplier and one tool, and is recorded as a new single-point dependency in the sourcing plan. Capacity at Baltic Casting covers 24,000 housings a year on a three-shift pattern with one tool. The control plan requires a leak test on 100% of parts at the casting cell."
+        },
+        {
+          "heading": "3. Cost saving",
+          "text": "The change delivers a saving of EUR 18 per unit at the current AX-200 volume of 24,000 units a year, or approximately EUR 432,000 a year at full run rate. The saving splits into EUR 14 of conversion cost from the eliminated machining operations and EUR 4 of material and scrap, net of the higher cost per kilogram of AZ91D. Tooling of EUR 96,000 is capitalised and recovered over the first 18 months. No price change to the customer is proposed and the saving accrues to margin. The business case was approved on the full annual volume, so the saving is realised only if Baltic Casting sustains the OTIF and quality levels assumed in it. The saving is reported monthly against the business case."
+        },
+        {
+          "heading": "4. Implementation and phase-out",
+          "text": "The change cut in at Brno on 2026-06-15. Machined aluminium housings on hand, 640 pieces, were consumed first under a deviation that permitted mixing within a manufacturing order provided the housing type was recorded on the unit record, and the last machined housing was consumed in the third quarter. The aluminium housing drawing is now obsolete and the machining programme has been withdrawn from the contract manufacturer. Service demand for the machined variant is covered by 90 housings held as service stock. The gearbox housing bill of material, bom-gbx, is at the revision issued with this change. Any return to the machined design requires a new engineering change and a new PPAP submission."
+        }
+      ]
+    },
+    {
+      "id": "doc-sop-minutes",
+      "title": "S&OP Minutes — November 2026",
+      "docType": "minutes",
+      "date": "2026-11-25",
+      "author": "Tomás Ruiz",
+      "entities": ["fac-brno", "fac-vitoria", "plan-2027q1", "rsk-ree", "rsk-gan", "rsk-gear", "per-ruiz"],
+      "sections": [
+        {
+          "heading": "1. Demand and supply review",
+          "text": "The demand review confirms a rolling twelve-month requirement of 42,000 AX-100, 24,000 AX-200 and 9,200 BX-500 units, with customer schedules stable at Velocita Bikes, UrbanMove and CargoOne. The draft Q1 2027 plan was tabled and is not approved; the planning assumption is a flat first quarter with a four per cent uplift from April, pending a magnet-constrained scenario. Supply review: magnet consignment stock at Vitoria is 420 kg, or 9.5 days, against a safety of 600 kg, with requisition 3310 for a 900 kg buffer still in approval. Gear set stock at Brno is 310 sets, or 6.1 days, against a safety of 500. Cell cover is 8,400 pieces, 7.4 days against a safety of 12,000, with purchase order 1044 confirmed. GaN cover is 2,100 pieces, 5.2 days against a safety of 4,000."
+        },
+        {
+          "heading": "2. Capacity at Brno and Vitoria",
+          "text": "Plant Brno runs winding, assembly, end-of-line test and SMT. Effective capacity is 480 units a day on winding at 84.2% OEE, 320 on assembly at 91.4%, 360 on test and 240 on SMT at 79.5%. SMT is the tightest constraint and is the reason the week-50 plan of 1,950 PCBs requires a Saturday shift. Plant Vitoria runs stator and rotor build and has released manufacturing order 0414 for 900 stators, with 640 stators already shipped as lot 3310. The Brno week-50 plan is 1,150 AX-100, 620 AX-200 and 180 BX-500, and manufacturing order 0415 for 120 BX-500 is planned for week 51. The plan is achievable only with the overtime already approved on assembly and a temporary third shift on winding."
+        },
+        {
+          "heading": "3. Open risks",
+          "text": "Three risks are open above medium severity. The rare-earth licence review is critical, scored 78, with a potential freeze of up to 16 weeks and no qualified alternate source for the magnet. The GaN lot drift is high, scored 61, with 4,800 devices quarantined and the supplier 8D open. The Rhein capacity ceiling is high, scored 52, at 2,300 sets a month until the second quarter of 2027. Freight disruption on the Red Sea route is medium, scored 44, and adds 12 days to ocean transit; it is managed through early order release and the DC Rotterdam buffer. The magnet coating deviation is closed at a score of 28. The committee noted that the three open risks are correlated through the single-source magnet position, which is the principal exposure to the first quarter."
+        },
+        {
+          "heading": "4. Decisions and actions",
+          "text": "Decisions. The week-50 plan is approved subject to the SMT Saturday shift and the approved assembly overtime. The draft Q1 2027 plan is not approved and returns in December with a magnet-constrained scenario. Air freight on the open 1,200 kg magnet order is referred to the executive S&OP with a recommendation to approve. Actions. The buyer owns the buffer requisition and the weekly licence status report, due every Monday. The planner owns the recovery schedule for the AX-200 line and the revision of the week-50 plan. Supplier quality owns the GaN 8D and the housing porosity containment, with written status required before the next review. Procurement owns the dual-source RFQ for the gear set. The next review is scheduled for December."
+        }
+      ]
+    },
+    {
+      "id": "doc-aud-kyoto",
+      "title": "Supplier Audit AUD-2026-03 — Kyoto Precision Metals",
+      "docType": "audit",
+      "date": "2026-07-08",
+      "author": "Lena Fischer",
+      "entities": ["sup-kyoto", "mat-silsteel", "cmp-stator", "per-fischer"],
+      "sections": [
+        {
+          "heading": "1. Scope and findings",
+          "text": "Audit AUD-2026-03 was conducted at Kyoto Precision Metals over two days ending 2026-07-08. The scope was the manufacture of silicon steel M330-35A laminations for the stator assembly and its rotor counterpart, covering receiving, blanking, annealing, stacking, burr control, final inspection and calibration, across three production shifts. The supplier holds a 42-day lead time, an OTIF of 97.1% and a quality performance of 35 ppm, and supplies approximately EUR 3.1 million a year. Four findings were raised, three minor and one major. The major finding concerns lamination stacking: the stack height gauge on line 2 had not been calibrated since 2025 and the master ring used for verification was out of tolerance by 0.04 mm, affecting three lots in the previous quarter, all contained. Minor findings cover burr height checking frequency, a missing annealing reaction plan and two gauges past their calibration due date."
+        },
+        {
+          "heading": "2. Rating",
+          "text": "The supplier is rated approved with conditions. The score is 82 out of 100, down from 88 at the previous audit, driven by the calibration finding. No finding affects product currently in transit. The rating permits continued supply at current volumes but suspends the award of new part numbers until the major finding is closed. The quality management system certificate is valid. Management commitment was assessed as strong: the plant manager attended the closing meeting and accepted all findings without reservation. The supplier carries no open non-conformances against delivered product at the date of the audit, and the two findings from the 2024 audit were verified as closed during this visit."
+        },
+        {
+          "heading": "3. Corrective actions",
+          "text": "The supplier submitted corrective actions within ten working days. For the major finding, the stack height gauge has been recalibrated, the master ring replaced, and a daily verification step added to the control plan with a recorded value. For burr control, checking frequency has moved to every two hours with a reaction plan at 0.04 mm burr height, since burr above 0.05 mm is a known cause of interlamination shorts and winding rejects. For annealing, a documented reaction plan has been issued and operators trained. For the overdue gauges, the calibration schedule has been rebuilt and a monthly compliance report added. Verification of effectiveness is scheduled for the follow-up audit, and the major finding closes only after three months of records showing no missed calibration."
+        },
+        {
+          "heading": "4. Recommendation",
+          "text": "The audit supports an increase in the allocation of silicon steel lamination volume to Kyoto Precision Metals, subject to closure of the major finding. The supplier has capacity, a 42-day lead time against 96 days from the magnet source, and a quality performance of 35 ppm, the best in the lamination group. A shift of volume would reduce exposure on the stator and rotor build and shorten the pipeline into Plant Vitoria. The recommendation is conditional on the follow-up audit and on price agreement, and no commercial terms have yet been discussed. Procurement is asked to open the discussion in the fourth quarter, ahead of the 2027 plan, and quality will not support any volume increase before the verification visit."
+        }
+      ]
+    },
+    {
+      "id": "doc-log-redsea",
+      "title": "Logistics Notice LOG-2026-11 — Red Sea routing change",
+      "docType": "logistics-notice",
+      "date": "2026-11-05",
+      "author": "Anna Kovács",
+      "entities": ["rsk-freight", "shp-9001", "shp-9002", "car-mare", "car-rhenus", "fac-dc-rotterdam", "cus-velocita"],
+      "sections": [
+        {
+          "heading": "1. Situation and impacted lanes",
+          "text": "Ocean freight on the Asia to Europe route continues to be routed around the Cape of Good Hope. Transit from the supplier port to Rotterdam is 12 days longer than the schedule on which current purchase orders were built. Two carriers have confirmed the routing through the first quarter of 2027 and a third has not confirmed. The notice applies to all inbound material from Asia, including magnets from Shenzhen MagTech, GaN devices and cells, and does not apply to European road and rail lanes. Shipment 9001 to Velocita Bikes is delayed with Mare Atlantic Line. Shipment 9002 to UrbanMove is in transit with Rhenus Freight within the revised transit time. Shipment 9003 to CargoOne was delivered by Nordic Road and is closed. No shipment has been lost or damaged; the effect is delay only."
+        },
+        {
+          "heading": "2. Mitigation",
+          "text": "Three measures are in place. Order release is pulled forward by two weeks on Asia lanes where the supplier accepts, which recovers most of the 12 days at the cost of additional inventory. DC Rotterdam holds a finished goods buffer; the AX-100 position is 180 units, or 12 days of cover against a safety stock of 120, and is being raised to four weeks for the first quarter. Partial air freight is approved for A-class material where a line stop is otherwise likely, at a trigger of eight days of cover, and is not approved for bulk material. Purchase order 1041 for 1,200 kg of magnets was placed at the 96-day lead time and is unaffected if it ships on schedule. Purchase order 1045 for GaN is already delayed and the routing adds to that delay."
+        },
+        {
+          "heading": "3. Customer communication",
+          "text": "Velocita Bikes has been informed of the delay to shipment 9001 with a revised date and a commitment on the following shipment, and the account is on weekly status until delivery. CargoOne is not currently affected, but has been told that the BX-500 lane may move by up to five days in the first quarter and that any change will be confirmed two weeks ahead. UrbanMove has asked for a written statement of the transit assumption used in its confirmed dates, and a response is being prepared by the planner. No customer has requested a penalty discussion. Commercial teams have the approved wording and are asked not to give dates outside the confirmed schedule."
+        }
+      ]
+    },
+    {
+      "id": "doc-rfq-771",
+      "title": "RFQ-2026-771 — Dual sourcing of the 17:1 helical gear set",
+      "docType": "rfq",
+      "date": "2026-11-20",
+      "author": "Anna Kovács",
+      "entities": ["rfq-771", "q-771-ventus", "q-771-rhein", "mat-gearset", "sup-ventus", "sup-rhein", "prd-ax200"],
+      "sections": [
+        {
+          "heading": "1. Scope, volume and technical requirements",
+          "text": "RFQ-2026-771 was issued on 2026-11-20 for dual sourcing of the helical gear set 17:1, part RM-GEAR-17, used in the AX-200 drive unit. The annual requirement is 24,000 sets, with a monthly take near 2,000 sets and a peak of 2,300. The contract would run three years from first serial delivery with an option to extend by two. The intention is to qualify a second source alongside Rhein Getriebe, not to replace it, and the award will be for 30% to 50% of volume. The part is a case-hardened matched set per drawing RM-GEAR-17 at the revision issued with the RFQ. Requirements cover material certification, heat treatment depth and hardness, flank and root fillet finish, backlash, contact pattern on a rolling test and noise at 3,000 rpm, with process capability of at least 1.67 on tooth thickness."
+        },
+        {
+          "heading": "2. Commercial requirements and evaluation",
+          "text": "Bidders quote a firm unit price for twelve months and an adjustment mechanism thereafter, indexed to steel and energy. Lead time is stated from call-off to delivery at Brno, with the current source at 63 days. Capacity is stated by month for three years with the constraint identified, and tooling cost, ownership and life are declared. Payment terms are 60 days from receipt. Declared ppm for the last twelve months is required, and the bidder must confirm support for a 95% OTIF target under SOP OMS-03. Bids are evaluated on total cost of ownership at 40%, quality capability at 25%, capacity and lead time at 20% and commercial risk at 15%. A panel of procurement, quality and planning scores independently and reconciles in a moderation meeting."
+        },
+        {
+          "heading": "3. Bid timeline and responses",
+          "text": "Two responses were received by the closing date. Ventus Gear, a Swedish prospect with a 49-day lead time, quoted EUR 298 per set for the full annual volume with tooling of EUR 74,000 and declared capacity of 2,600 sets a month from the second quarter of 2027. Rhein Getriebe quoted EUR 318 per set at 63 days with no tooling since the tool is already in place, and capacity of 2,300 sets a month rising to 2,800 after the fourth hobbing machine is installed. Neither bid has been evaluated and Ventus Gear has not been audited. The initial read is that Ventus is EUR 14 per set below the current price and Rhein EUR 6 above, and that the 14-day lead time difference is worth more than the price difference at current inventory cover."
+        }
+      ]
+    },
+    {
+      "id": "doc-qbr-rhein",
+      "title": "Supplier QBR — Rhein Getriebe Q3 2026",
+      "docType": "qbr",
+      "date": "2026-10-08",
+      "author": "Anna Kovács",
+      "entities": ["sup-rhein", "sa-rhein", "mat-gearset", "rsk-gear", "po-1043", "rfq-771"],
+      "sections": [
+        {
+          "heading": "1. Delivery and quality performance",
+          "text": "Rhein Getriebe closed the third quarter of 2026 at 91.4% OTIF against a 95% target, above the 90% escalation floor for the second consecutive quarter. Two delivery lines were late, both on the AX-200 gear set, totalling 380 sets and 11 days. Quality performance was 90 ppm with one non-conformance, a tooth flank finish deviation on 40 sets, sorted and replaced within four days. Average lead time was 63 days against the 63-day contractual standard and the rolling twelve-month OTIF is 92.1%. The supplier attributes the late lines to a hobbing tool change that overran and to the heat treatment subcontractor, and has added a tool life tracking sheet. Purchase order 1043 for 480 sets, promised 2026-11-30, is currently delayed."
+        },
+        {
+          "heading": "2. Capacity constraint and the 2,300 ceiling",
+          "text": "The supplier restated the capacity position. Installed capacity is 2,800 sets a month on three hobbing machines, but the effective ceiling is 2,300 sets a month until the second quarter of 2027 because one machine is dedicated to a bearing component for another customer and cannot be released before that customer requalifies. A fourth hobbing machine is ordered with installation planned for the second quarter of 2027. The contractual commitment is 28,000 sets a year, which the ceiling annualises to 27,600, so commitment and ceiling do not reconcile at current loading. The buyer run rate is approximately 2,000 sets a month and is not constrained today, but the week-50 plan and the first quarter of 2027 leave little headroom."
+        },
+        {
+          "heading": "3. Joint actions and outlook",
+          "text": "Five joint actions were agreed, each with an owner and a date. The supplier provides a monthly capacity statement by machine and part number. The supplier confirms the fourth machine installation date in writing and reports monthly against it. The buyer firms the first quarter of 2027 forecast at the end of the current month so capacity can be reserved. The supplier releases the drawing and process specifications to support second-source qualification under clause 10. Both parties review the allocation rules with a worked example at 2,300 sets. The outlook for the first quarter of 2027 is tight but workable, with about 300 sets a month of headroom. The buyer confirmed that a dual-source RFQ will be issued in November under clause 10, targeting a qualified second source no earlier than the third quarter of 2027."
+        }
+      ]
+    },
+    {
+      "id": "doc-sus-rohs",
+      "title": "Compliance Declaration — RoHS, REACH and battery regulation",
+      "docType": "compliance",
+      "date": "2026-05-20",
+      "author": "Lena Fischer",
+      "entities": ["prd-bx500", "cmp-bat", "mat-cell", "mat-gan", "mat-ndfeb", "mat-mgaz91", "mat-crate"],
+      "sections": [
+        {
+          "heading": "1. Scope of declared materials and RoHS status",
+          "text": "This declaration covers the materials and components placed on the market in the AX-100, AX-200 and BX-500 drive units and in the Stator Service Kit 100. Declared scope includes the NdFeB magnet N42SH, silicon steel M330-35A, aluminium 6061-T6, copper wire 0.80 mm, the GaN MOSFET 650 V, the Li-ion cell 21700, magnesium alloy AZ91D, the helical gear set 17:1, the Hall effect sensor HE-12 and the export crate. Articles are assessed at homogeneous material level. All ten material families are assessed as compliant with the RoHS substance restrictions, and no exemption is claimed for lead in solder; the controller PCB is assembled with lead-free solder with declarations and test data on three lots. The one open point is phthalates in the battery harness, where the sub-supplier has declared compliance without analytical data."
+        },
+        {
+          "heading": "2. REACH and battery regulation",
+          "text": "No substance on the REACH candidate list is present above 0.1% by weight in any declared article, with the exception of process aids used in magnet coating, which are not present in the finished article above the threshold. The BX-500 battery pack, part CP-BAT-48V, contains forty 21700 cells and falls under the EU battery regulation. Obligations are the carbon footprint declaration, recycled content documentation, the battery passport with a unique identifier, and collection and take-back labelling; the pack is rated above the threshold for the passport requirement. The cell supplier has provided carbon footprint data for two production years but not for the current year, and the passport data fields are defined but not populated."
+        },
+        {
+          "heading": "3. Supplier declarations and open items",
+          "text": "Declarations on file cover the magnet, the laminations, the aluminium extrusions, the copper wire, the GaN devices, the cells, the magnesium castings, the gear sets, the sensors and the crates, each dated and signed. Four items remain open. The phthalate test data for the battery harness is outstanding and requested for the next lot. The current-year cell carbon footprint declaration is outstanding from the cell supplier. The battery passport data set is defined but not populated and the responsible function is not yet assigned. The magnesium casting declaration predates the change under ECN-117 and must be reissued for the AZ91D housing. None of the open items indicates non-compliance; they are documentation gaps. Closure is targeted before the end of the first quarter of 2027."
+        }
+      ]
+    },
+    {
+      "id": "doc-spend-q4",
+      "title": "Q4 2026 Spend and Concentration Analysis",
+      "docType": "spend-analysis",
+      "date": "2026-12-01",
+      "author": "Anna Kovács",
+      "entities": ["sup-magtech", "sup-taiwan", "sup-yuanpower", "sup-rhein", "sup-kyoto", "mat-ndfeb", "rfq-771"],
+      "sections": [
+        {
+          "heading": "1. Spend by category",
+          "text": "Direct material spend for the fourth quarter of 2026 is concentrated in four categories: rare-earth magnets, cells and battery packs, semiconductor devices, and gear sets and castings. Recorded annual spend with the five suppliers that carry a purchase ledger totals EUR 22.6 million: YuanPower Cells at EUR 6.9 million, Taiwan Semi Devices at EUR 5.4 million, Shenzhen MagTech at EUR 4.6 million, Kyoto Precision Metals at EUR 3.1 million and Rhein Getriebe at EUR 2.6 million. The remaining suppliers, including AluNorte, CopperLine, Baltic Casting, Nordic Sensors and Iberia Fasteners, are individually below the reporting threshold. Magnet spend is the most volatile line because the price is indexed and the unit of measure is kilograms."
+        },
+        {
+          "heading": "2. Top suppliers and performance",
+          "text": "Three of the top five suppliers sit below the OTIF escalation floor: MagTech at 82.4%, Taiwan Semi Devices at 88.3% and YuanPower Cells at 89.6%. The best delivery performers are CopperLine at 99.2% and Kyoto Precision Metals at 97.1%, both on short lead times. Quality performance varies by more than an order of magnitude, from 35 ppm at Kyoto to 420 ppm at MagTech. Lead time ranges from 10 days at Iberia Fasteners to 96 days at MagTech. The pattern is consistent: the longest lead times, the highest risk scores and the weakest delivery performance sit with the Asia-based suppliers, while the short-lead European suppliers perform best on every measure. That correlation, rather than any single supplier score, is the finding."
+        },
+        {
+          "heading": "3. Single-source exposure",
+          "text": "Three materials are single sourced. RM-NDFEB-N42 is supplied only by Shenzhen MagTech, the Li-ion cell 21700 only by YuanPower Cells and the helical gear set 17:1 only by Rhein Getriebe. Together these account for EUR 14.1 million of the EUR 22.6 million recorded, or 62% of spend with a named supplier. All three carry a risk score above 40 and one is the subject of an open critical risk. The gear set is further constrained by a capacity ceiling of 2,300 sets a month until the second quarter of 2027. The cell position is covered by a take-or-pay commitment of 180,000 cells under an agreement running to 2028-02-28, which limits flexibility in both directions."
+        },
+        {
+          "heading": "4. Concentration and recommendations",
+          "text": "Concentration is the principal structural weakness in the category. Three recommendations follow. First, complete RFQ-2026-771 and qualify a second gear set source for 30% to 50% of volume, targeting first serial delivery in the third quarter of 2027; the two bids received, at EUR 298 and EUR 318 per set, bracket the current EUR 312 and make the case on lead time rather than price. Second, treat the rare-earth licence review as a board-level supply risk and fund second-source qualification for magnets, with a technical RFQ in the first quarter of 2027. Third, renew the MagTech agreement, which expires on 2026-12-31, only with a verified buffer and a licence notification clause. A dual-source target of 70% of spend by the end of 2027 is recommended."
+        }
+      ]
+    }
+  ]
+}

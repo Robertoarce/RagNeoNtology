@@ -1,0 +1,331 @@
+# SHACL shapes for the SupplyGraph ontology.
+# Generated from packages/ontology/src/classes.ts — do not edit by hand.
+
+@prefix sg:      <https://w3id.org/supplygraph/ontology#> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/supplygraph/ontology#shapes> a owl:Ontology ;
+  rdfs:comment "SHACL shapes derived from the SupplyGraph class definitions."@en .
+
+sg:SupplierShape a sh:NodeShape ;
+  sh:targetClass sg:Supplier ;
+  rdfs:label "Supplier shape"@en ;
+  sh:property [
+    sh:path sg:name ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "name" ;
+  ] ;
+  sh:property [
+    sh:path sg:country ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "country" ;
+  ] ;
+  sh:property [
+    sh:path sg:status ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "status" ;
+  ] ;
+  .
+
+sg:CustomerShape a sh:NodeShape ;
+  sh:targetClass sg:Customer ;
+  rdfs:label "Customer shape"@en ;
+  sh:property [
+    sh:path sg:name ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "name" ;
+  ] ;
+  sh:property [
+    sh:path sg:country ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "country" ;
+  ] ;
+  .
+
+sg:RawMaterialShape a sh:NodeShape ;
+  sh:targetClass sg:RawMaterial ;
+  rdfs:label "Raw Material shape"@en ;
+  sh:property [
+    sh:path sg:sku ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "sku" ;
+  ] ;
+  sh:property [
+    sh:path sg:unit ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "unit" ;
+  ] ;
+  sh:property [
+    sh:path sg:criticality ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "criticality" ;
+  ] ;
+  .
+
+sg:ComponentShape a sh:NodeShape ;
+  sh:targetClass sg:Component ;
+  rdfs:label "Component shape"@en ;
+  sh:property [
+    sh:path sg:sku ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "sku" ;
+  ] ;
+  sh:property [
+    sh:path sg:unit ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "unit" ;
+  ] ;
+  sh:property [
+    sh:path sg:criticality ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "criticality" ;
+  ] ;
+  .
+
+sg:FinishedGoodShape a sh:NodeShape ;
+  sh:targetClass sg:FinishedGood ;
+  rdfs:label "Finished Good shape"@en ;
+  sh:property [
+    sh:path sg:sku ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "sku" ;
+  ] ;
+  sh:property [
+    sh:path sg:unit ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "unit" ;
+  ] ;
+  .
+
+sg:PlantShape a sh:NodeShape ;
+  sh:targetClass sg:Plant ;
+  rdfs:label "Plant shape"@en ;
+  sh:property [
+    sh:path sg:name ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "name" ;
+  ] ;
+  sh:property [
+    sh:path sg:country ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "country" ;
+  ] ;
+  .
+
+sg:DistributionCenterShape a sh:NodeShape ;
+  sh:targetClass sg:DistributionCenter ;
+  rdfs:label "Distribution Center shape"@en ;
+  sh:property [
+    sh:path sg:name ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "name" ;
+  ] ;
+  sh:property [
+    sh:path sg:country ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "country" ;
+  ] ;
+  .
+
+sg:WorkCenterShape a sh:NodeShape ;
+  sh:targetClass sg:WorkCenter ;
+  rdfs:label "Work Center shape"@en ;
+  sh:property [
+    sh:path sg:name ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "name" ;
+  ] ;
+  .
+
+sg:BillOfMaterialsShape a sh:NodeShape ;
+  sh:targetClass sg:BillOfMaterials ;
+  rdfs:label "Bill of Materials shape"@en ;
+  sh:property [
+    sh:path sg:version ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "version" ;
+  ] ;
+  .
+
+sg:BOMLineShape a sh:NodeShape ;
+  sh:targetClass sg:BOMLine ;
+  rdfs:label "BOM Line shape"@en ;
+  sh:property [
+    sh:path sg:quantity ;
+    sh:minCount 1 ;
+    sh:datatype xsd:decimal ;
+    sh:name "quantity" ;
+  ] ;
+  .
+
+sg:RequisitionShape a sh:NodeShape ;
+  sh:targetClass sg:Requisition ;
+  rdfs:label "Purchase Requisition shape"@en ;
+  sh:property [
+    sh:path sg:status ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "status" ;
+  ] ;
+  .
+
+sg:SupplyAgreementShape a sh:NodeShape ;
+  sh:targetClass sg:SupplyAgreement ;
+  rdfs:label "Supply Agreement shape"@en ;
+  sh:property [
+    sh:path sg:effectiveDate ;
+    sh:minCount 1 ;
+    sh:datatype xsd:date ;
+    sh:name "effectiveDate" ;
+  ] ;
+  sh:property [
+    sh:path sg:status ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "status" ;
+  ] ;
+  .
+
+sg:PurchaseOrderShape a sh:NodeShape ;
+  sh:targetClass sg:PurchaseOrder ;
+  rdfs:label "Purchase Order shape"@en ;
+  sh:property [
+    sh:path sg:status ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "status" ;
+  ] ;
+  sh:property [
+    sh:path sg:orderDate ;
+    sh:minCount 1 ;
+    sh:datatype xsd:date ;
+    sh:name "orderDate" ;
+  ] ;
+  .
+
+sg:PurchaseOrderLineShape a sh:NodeShape ;
+  sh:targetClass sg:PurchaseOrderLine ;
+  rdfs:label "Purchase Order Line shape"@en ;
+  sh:property [
+    sh:path sg:quantity ;
+    sh:minCount 1 ;
+    sh:datatype xsd:decimal ;
+    sh:name "quantity" ;
+  ] ;
+  .
+
+sg:ProductionOrderShape a sh:NodeShape ;
+  sh:targetClass sg:ProductionOrder ;
+  rdfs:label "Production Order shape"@en ;
+  sh:property [
+    sh:path sg:status ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "status" ;
+  ] ;
+  sh:property [
+    sh:path sg:quantity ;
+    sh:minCount 1 ;
+    sh:datatype xsd:decimal ;
+    sh:name "quantity" ;
+  ] ;
+  .
+
+sg:QualityInspectionShape a sh:NodeShape ;
+  sh:targetClass sg:QualityInspection ;
+  rdfs:label "Quality Inspection shape"@en ;
+  sh:property [
+    sh:path sg:status ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "status" ;
+  ] ;
+  .
+
+sg:NonConformanceShape a sh:NodeShape ;
+  sh:targetClass sg:NonConformance ;
+  rdfs:label "Non-Conformance shape"@en ;
+  sh:property [
+    sh:path sg:status ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "status" ;
+  ] ;
+  .
+
+sg:InventoryPositionShape a sh:NodeShape ;
+  sh:targetClass sg:InventoryPosition ;
+  rdfs:label "Inventory Position shape"@en ;
+  sh:property [
+    sh:path sg:quantity ;
+    sh:minCount 1 ;
+    sh:datatype xsd:decimal ;
+    sh:name "quantity" ;
+  ] ;
+  .
+
+sg:ShipmentShape a sh:NodeShape ;
+  sh:targetClass sg:Shipment ;
+  rdfs:label "Shipment shape"@en ;
+  sh:property [
+    sh:path sg:status ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "status" ;
+  ] ;
+  .
+
+sg:RiskEventShape a sh:NodeShape ;
+  sh:targetClass sg:RiskEvent ;
+  rdfs:label "Risk Event shape"@en ;
+  sh:property [
+    sh:path sg:severity ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "severity" ;
+  ] ;
+  sh:property [
+    sh:path sg:status ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "status" ;
+  ] ;
+  .
+
+sg:DocumentShape a sh:NodeShape ;
+  sh:targetClass sg:Document ;
+  rdfs:label "Document shape"@en ;
+  sh:property [
+    sh:path sg:docType ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "docType" ;
+  ] ;
+  sh:property [
+    sh:path sg:date ;
+    sh:minCount 1 ;
+    sh:datatype xsd:date ;
+    sh:name "date" ;
+  ] ;
+  .
