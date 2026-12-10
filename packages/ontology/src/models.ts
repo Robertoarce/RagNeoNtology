@@ -56,8 +56,16 @@ export const MODELS: Record<DomainId, OntologyModel> = {
   orbit: orbitModel,
 };
 
-/** The ontology this process serves. Selected once at startup — one graph, one schema. */
-const requested = process.env.DOMAIN as DomainId | undefined;
+/**
+ * The ontology this process serves, selected once at startup.
+ *
+ * `process` is read through `globalThis` so this module stays importable (and
+ * type-checkable) from the browser bundle, which only needs the types.
+ */
+const env = (
+  globalThis as { process?: { env?: Record<string, string | undefined> } }
+).process?.env;
+const requested = env?.DOMAIN as DomainId | undefined;
 export const DOMAIN_ID: DomainId = requested && requested in MODELS ? requested : 'baking';
 export const activeModel: OntologyModel = MODELS[DOMAIN_ID];
 

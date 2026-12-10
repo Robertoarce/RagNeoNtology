@@ -118,14 +118,39 @@ export function Explorer() {
       {/* ── left controls ─────────────────────────────────────────────────── */}
       <aside className="flex w-full shrink-0 flex-col gap-4 overflow-y-auto border-b border-white/[0.06] p-3.5 lg:w-[228px] lg:border-b-0 lg:border-r">
         <div>
-          <SectionLabel>View</SectionLabel>
-          <select className="field !h-[32px] !text-[12px]" value={layer} onChange={(event) => setLayer(event.target.value)}>
-            {(layers.data ?? []).map((entry) => (
-              <option key={entry.id} value={entry.id}>
-                {entry.label}
-              </option>
-            ))}
-          </select>
+          <SectionLabel
+            right={
+              <span className="mono text-[9.5px] text-dim">{(layers.data ?? []).length} layers</span>
+            }
+          >
+            Layers
+          </SectionLabel>
+          {/* Every layer is visible at once — a closed <select> hid six of them. */}
+          <ul className="space-y-0.5">
+            {(layers.data ?? []).map((entry) => {
+              const active = entry.id === layer;
+              return (
+                <li key={entry.id}>
+                  <button
+                    type="button"
+                    onClick={() => setLayer(entry.id)}
+                    className={`flex w-full items-center gap-2 rounded-md px-1.5 py-[5px] text-left transition-colors ${
+                      active ? 'bg-white/[0.06] text-bone' : 'text-bone-dim hover:bg-white/[0.03]'
+                    }`}
+                  >
+                    <span
+                      className="h-3 w-[2px] shrink-0 rounded-full"
+                      style={{ background: 'var(--acid)', opacity: active ? 1 : 0 }}
+                    />
+                    <span className="flex-1 truncate text-[11.5px]">{entry.label}</span>
+                    <span className="mono text-[9px] text-dim">
+                      {entry.classCount ? `${entry.classCount} cl` : '—'}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
           <p className="mt-1.5 text-[10.5px] leading-snug text-dim">
             {isSearch ? `Search results for “${debouncedQuery}”` : activeLayer?.description}
           </p>
