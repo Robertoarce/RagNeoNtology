@@ -322,7 +322,7 @@ function TraceRow({
   return (
     <div className="flex items-center gap-3 px-4 py-2.5">
       <span className="w-[112px] shrink-0 text-[11.5px] text-mute">{label}</span>
-      <span className="num w-[74px] shrink-0 truncate text-[12.5px] text-bone">{value}</span>
+      <span className="num w-[88px] shrink-0 truncate text-[11.5px] text-bone">{value}</span>
       <span className="min-w-0 flex-1 truncate text-[10.5px] text-dim">{detail}</span>
       <span className="num shrink-0 text-[10px] text-dim">{ms}ms</span>
     </div>
