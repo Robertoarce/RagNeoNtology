@@ -147,7 +147,7 @@ export function Explorer() {
         </div>
 
         <div>
-          <SectionLabel right={<span className="mono text-[9.5px] text-dim">{groupCounts.size} groups</span>}>
+          <SectionLabel right={<span className="mono text-[9.5px] text-dim">{groupCounts.size} {groupCounts.size === 1 ? 'group' : 'groups'}</span>}>
             Classes
           </SectionLabel>
           <ul className="space-y-0.5">
@@ -220,7 +220,7 @@ export function Explorer() {
         <div className="mt-auto hidden pt-2 lg:block">
           <p className="text-[10px] leading-relaxed text-dim">
             Nodes are sized by degree. Dashed edges are shortcuts materialised at load time
-            from the structure — a BOM explosion in the supply graph.
+            from the structure of the data itself.
           </p>
         </div>
       </aside>

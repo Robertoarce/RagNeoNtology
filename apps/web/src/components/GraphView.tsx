@@ -28,6 +28,7 @@ const SHAPES = new Set([
   'hexagon',
   'round-hexagon',
   'octagon',
+  'star',
   'tag',
   'vee',
 ]);

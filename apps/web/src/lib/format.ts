@@ -16,6 +16,10 @@ export const GROUP_COLORS: Record<ClassGroup, string> = {
   allergen: '#ff6b6b',
   occasion: '#f9a8d4',
   person: '#fcd34d',
+  celestial: '#6fa8ff',
+  mission: '#ff9f45',
+  agency: '#4dd6c1',
+  discovery: '#c084fc',
 };
 
 export const GROUP_LABELS: Record<ClassGroup, string> = {
@@ -33,6 +37,10 @@ export const GROUP_LABELS: Record<ClassGroup, string> = {
   allergen: 'Allergens',
   occasion: 'Occasions',
   person: 'People',
+  celestial: 'Bodies',
+  mission: 'Missions',
+  agency: 'Agencies',
+  discovery: 'Discoveries',
 };
 
 export function formatMoney(value: number, currency = 'EUR'): string {

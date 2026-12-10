@@ -10,9 +10,9 @@
   },
   "scripts": {
     "dev": "pnpm --parallel --filter @supplygraph/api --filter @supplygraph/web dev",
-    "build": "pnpm run ontology:build && pnpm -r --filter @supplygraph/web --filter @supplygraph/api build",
-    "start": "cross-env DOMAIN=baking pnpm --filter @supplygraph/api start",
-    "start:supply": "cross-env DOMAIN=supply PORT=8788 pnpm --filter @supplygraph/api start",
+    "build": "pnpm run ontology:build && pnpm -r --filter @supplygraph/web --filter @supplygraph/api --filter @supplygraph/gateway build",
+    "start": "pnpm --filter @supplygraph/gateway start",
+    "start:api": "cross-env DOMAIN=baking PORT=8791 pnpm --filter @supplygraph/api start",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "neo4j:up": "docker compose up -d",

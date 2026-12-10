@@ -11,7 +11,8 @@
     "seed": "node --import tsx ./src/scripts/seed.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "cross-env DOMAIN=baking vitest run",
-    "test:supply": "cross-env DOMAIN=supply vitest run"
+    "test:supply": "cross-env DOMAIN=supply vitest run",
+    "test:orbit": "cross-env DOMAIN=orbit vitest run"
   },
   "dependencies": {
     "@supplygraph/ontology": "workspace:*",

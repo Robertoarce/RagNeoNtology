@@ -1,0 +1,264 @@
+{
+  "documents": [
+    {
+      "id": "doc-mission-voyager",
+      "title": "Mission fact sheet — Voyager 1 and 2",
+      "docType": "fact-sheet",
+      "date": "2026-10-12",
+      "author": "OrbitGraph",
+      "entities": ["voyager1", "voyager2", "jupiter", "saturn", "uranus", "neptune", "io"],
+      "sections": [
+        {
+          "heading": "1. An alignment worth waiting for",
+          "text": "Every so often the outer planets line up in a way that lets a single spacecraft visit them one after another. The useful geometry recurs on a cycle of roughly 176 years, and the last favourable window opened in the late 1970s. NASA built two spacecraft for it and called the pair Voyager. Voyager 2 left Earth first, on 20 August 1977, and Voyager 1 followed on 5 September 1977 on a faster, steeper path. Each carried its own power supply, its own cameras and a dish antenna pointed back at Earth. The plan was ambitious even by later standards: use each planet's gravity as a slingshot toward the next, spending little fuel and covering ground no mission had attempted. The trade-off was a fixed itinerary, decided years in advance, with almost no room to improvise."
+        },
+        {
+          "heading": "2. Two spacecraft, two itineraries",
+          "text": "Voyager 1 reached Jupiter in 1979 and Saturn in 1980, then was steered away from the plane of the planets. Its Jupiter pass caught the eruption plumes of Io and confirmed that the moon is volcanically alive, a surprise that reframed small icy worlds as geologically active places. Voyager 2 took the slow road: Jupiter in 1979, Saturn in 1981, Uranus in 1986 and Neptune in 1989. It remains the only spacecraft to visit all four giant planets, and its Neptune pass included a close look at Triton, a moon moving backwards around its planet. Between them the two craft returned the first close-up portraits of the outer solar system: ring systems seen from inside, moons that turned out to be worlds, and storms wide enough to swallow Earth."
+        },
+        {
+          "heading": "3. The golden record",
+          "text": "Each spacecraft carries a gold-plated copper phonograph record, twelve inches across, intended for whoever might one day find it. The records hold images of Earth and its people, natural sounds, greetings in 55 languages and a selection of music from different cultures. On the cover, etched diagrams explain how to play the disc and where the spacecraft came from, using a map of pulsars and the hydrogen atom as a clock and a ruler. The content was chosen by a small committee and the arguments about it were vigorous. Nothing about the record helps the mission; it is a message in a bottle, written on the assumption that a civilisation capable of catching a spacecraft might also be curious about the one that sent it."
+        },
+        {
+          "heading": "4. Where they are now",
+          "text": "Both spacecraft kept working long after the planetary tour ended. Voyager 1 crossed into interstellar space in 2012 and is the most distant human-made object, more than a light-day away. Voyager 2 followed in 2018, still sending measurements of the tenuous boundary where the Sun's wind gives way to the interstellar medium. Their power supplies lose a little output every year, so instruments have been switched off one by one to keep the essentials running. Engineers expect a few more years of data at most. The mission has already outlived its designers' ambitions by several decades, and the fact that we can still hear a 1977 transmitter faintly is one of the quiet triumphs of exploration."
+        }
+      ]
+    },
+    {
+      "id": "doc-mission-cassini",
+      "title": "Mission fact sheet — Cassini-Huygens",
+      "docType": "fact-sheet",
+      "date": "2026-09-28",
+      "author": "OrbitGraph",
+      "entities": ["cassini", "huygens", "saturn", "titan", "enceladus", "esa", "nasa"],
+      "sections": [
+        {
+          "heading": "1. The long way to Saturn",
+          "text": "Cassini launched in 1997 and did not fly straight to Saturn, because no rocket of the time could deliver a spacecraft that heavy on a direct path. Instead it borrowed energy from the planets, passing Venus twice and Earth once, then Jupiter in 2000. Those flybys are not detours so much as free velocity: each close pass bends the trajectory and hands over some of the planet's orbital energy. Cassini arrived in 2004 and braked into orbit, becoming the first spacecraft to circle Saturn. Its payload was large by any standard, with cameras, radar, spectrometers and fields-and-particles instruments, plus a passenger: Huygens, a lander built by ESA. The mission was a genuine partnership, with NASA supplying the orbiter and much of the engineering, and European teams providing the lander and several instruments."
+        },
+        {
+          "heading": "2. Huygens lands on Titan",
+          "text": "On 14 January 2005 Huygens separated from Cassini and dropped toward Titan. It entered the moon's thick nitrogen atmosphere behind a heat shield, then deployed parachutes and spent more than an hour descending, measuring pressure, temperature, winds and composition as it went. It touched down on a surface of damp sand and pebbles, in a landscape shaped by flowing liquid, and kept transmitting for over an hour after landing. No landing has ever taken place farther from Earth. Huygens confirmed that Titan is the only moon with a substantial atmosphere and the only place beyond Earth where stable liquid sits on the surface, though that liquid is methane and ethane rather than water. Much of what we know about Titan's air comes from that single descent."
+        },
+        {
+          "heading": "3. Plumes at Enceladus",
+          "text": "Early in the mission Cassini's magnetometer noticed a disturbance in the space around Enceladus, and a close pass in 2005 found the cause: jets of water vapour and ice grains erupting from the moon's south polar region. Cassini flew through the plumes several times, sampling them directly with its instruments and finding water, salts and organic molecules. The jets come from a subsurface ocean, and the material escaping is what feeds Saturn's faint E ring. It is a rare case where a spacecraft could taste an ocean without landing on it. Enceladus is small, 252 kilometres in radius, and should have frozen solid long ago; tidal heating from Saturn keeps it warm enough for liquid water, and the plumes are the visible exhaust of that process."
+        },
+        {
+          "heading": "4. The Grand Finale",
+          "text": "By 2017 Cassini was running low on fuel, and the team chose an ending that squeezed out extra science. A series of dives took the spacecraft between Saturn's rings and the planet's cloud tops, a gap no probe had ever crossed. Those passes measured the mass of the rings and the gravity field of the planet, tying the interior to the visible atmosphere. Then on 15 September 2017 Cassini plunged into Saturn itself, burning up deliberately so that nothing from Earth could one day contaminate Titan or Enceladus. The mission ended with the spacecraft still sending data as it fell. Thirteen years at Saturn produced hundreds of thousands of images and a new picture of the outer solar system as a place with oceans, weather and chemistry in unexpected abundance."
+        }
+      ]
+    },
+    {
+      "id": "doc-mission-mars",
+      "title": "Mission fact sheet — Curiosity and Perseverance",
+      "docType": "fact-sheet",
+      "date": "2026-11-02",
+      "author": "OrbitGraph",
+      "entities": ["curiosity", "perseverance", "mars", "nasa", "mars-exploration", "disc-mars-water"],
+      "sections": [
+        {
+          "heading": "1. Getting down safely",
+          "text": "Landing on Mars is hard because the atmosphere is thick enough to burn you and thin enough that parachutes alone will not slow you down. Curiosity, which launched in 2011 and landed in 2012, was too heavy for airbags, so engineers invented the sky crane: after a heat shield and parachute slowed the descent, a rocket-powered descent stage flew itself to the target and lowered the rover on cables before flying away to crash. Perseverance, launched in 2020 and landed in February 2021, used the same method with better navigation, comparing camera images to an onboard map and steering around hazards during the final seconds. Both landings depended on a long chain of events going right, and both worked on the first attempt, which is a testament to rehearsal more than luck."
+        },
+        {
+          "heading": "2. What each rover is for",
+          "text": "Curiosity is a chemistry laboratory on wheels. It landed in Gale crater, where layered sediments record a lake that existed billions of years ago, and it has spent its life drilling rocks, baking and analysing samples, and measuring the chemistry of the atmosphere. Perseverance has a different brief: it landed in Jezero crater, an ancient river delta, to look for signs of past life and to collect and seal rock samples for a future mission to retrieve. It also tests technologies that later crews would need, including equipment to extract oxygen from the carbon-dioxide atmosphere. Both rovers belong to NASA's Mars Exploration Program, which has kept orbiters, landers and rovers working at the planet continuously for decades. One rover asks whether an environment was habitable; the other asks whether anything lived there and packs the evidence for the trip home."
+        },
+        {
+          "heading": "3. The water story",
+          "text": "The case that liquid water once flowed on Mars was built over decades and by many missions, and the rovers added the field evidence. Orbiters photographed valleys and deltas; the rovers found the minerals that only form in water. Curiosity's lake deposits include clays and sulphate salts, and its measurements showed that the water was not too salty or too acidic to have been hospitable, at least for a while. Perseverance has found layered mudstones and coarse deposits that look like the work of flowing water in a delta. The picture now is of a wetter early Mars with rivers, lakes and perhaps a northern ocean, which lost most of its water as the planet's atmosphere thinned and its global magnetic field faded away."
+        },
+        {
+          "heading": "4. Caching samples for the future",
+          "text": "Perseverance collects cores of rock about the size of a piece of chalk, seals them in metal tubes and leaves some of them on the surface for a later mission to collect. The point is to bring Martian material to laboratories on Earth, where instruments too heavy to launch can measure trace chemistry, isotope ratios and possible biosignatures with far greater precision than any rover. The tube cache is therefore a promise to the future, and it depends on a retrieval campaign that does not yet exist in hardware. Until then the samples sit in a known place, catalogued and photographed, while the rover continues its own analyses. It is the first time a mission has prepared a return on the assumption that someone will eventually come to pick it up."
+        }
+      ]
+    },
+    {
+      "id": "doc-mission-jupiter",
+      "title": "Mission fact sheet — Galileo and Juno",
+      "docType": "fact-sheet",
+      "date": "2026-10-30",
+      "author": "OrbitGraph",
+      "entities": ["galileo", "juno", "jupiter", "europa", "io", "disc-europa-ocean", "nasa"],
+      "sections": [
+        {
+          "heading": "1. Galileo arrives",
+          "text": "Galileo launched in 1989 and took a circuitous route, flying past Venus once and Earth twice before reaching Jupiter in 1995. It was the first spacecraft to orbit a giant planet. On arrival it released a small probe into Jupiter's atmosphere, which parachuted down for about an hour before being crushed by pressure and heat, transmitting measurements of composition, temperature and winds. The probe found that Jupiter's atmosphere is richer in heavier elements than the Sun, a clue to how the planet formed and what it swallowed early on. Galileo then spent eight years touring the system, returning images of the four Galilean moons and watching Io's volcanoes change from orbit. It found that three of those moons are not the dead, cratered objects people expected but worlds with ice, heat and, in at least one case, an ocean."
+        },
+        {
+          "heading": "2. Evidence for an ocean at Europa",
+          "text": "Galileo's most consequential result came from a magnetometer. During close passes over Europa, the instrument recorded a magnetic field that changed direction as Jupiter's own field rotated past, the signature of a conductor responding to a changing external field. The most plausible conductor was a layer of salty water beneath the ice. The team announced the inference in 1996, and it has survived every test since: the strength, phase and variability of the signal fit a global ocean, and independent arguments from the moon's cracked surface and its tidal flexing point the same way. Europa has a radius of 1,561 kilometres, so a global ocean there would hold more water than all of Earth's oceans combined, wrapped in an ice shell whose thickness is still debated."
+        },
+        {
+          "heading": "3. Juno goes over the poles",
+          "text": "Juno launched in 2011 and arrived in 2016, and it does not behave like Galileo. Instead of orbiting around the equator, it swings in a highly elongated polar orbit, diving close over the north pole, passing within a few thousand kilometres of the cloud tops, and climbing far out again. That geometry is inefficient for sightseeing and ideal for measurement: the poles had never been seen in detail, and the close passes let instruments sample the gravity and magnetic fields at high resolution. Juno's cameras returned images of cyclones arranged in rings around both poles, a pattern with no counterpart on the other giant planets. Its orbit also keeps it mostly clear of the worst of Jupiter's radiation belts, which would otherwise destroy its electronics within weeks."
+        },
+        {
+          "heading": "4. Looking inside a giant",
+          "text": "Juno's main job is to weigh and probe Jupiter, not to photograph it. By tracking tiny changes in the spacecraft's radio signal as it passes over the planet, the team maps the gravity field, which reveals how mass is arranged inside. The magnetic field measurements show a field far more complex than the simple dipole of a textbook, with an equator-crossing patch and a north-south asymmetry. A microwave radiometer peers below the cloud tops, measuring temperatures at different depths and finding that the atmosphere is well mixed far deeper than expected. Together the results suggest a diffuse core rather than a sharp boundary, and a planet that grew by accreting rubble rather than collapsing from a single dense cloud."
+        }
+      ]
+    },
+    {
+      "id": "doc-moon-guide",
+      "title": "A guide to the moons",
+      "docType": "guide",
+      "date": "2026-11-08",
+      "author": "OrbitGraph",
+      "entities": ["luna", "apollo11", "europa", "ganymede", "titan", "enceladus", "triton"],
+      "sections": [
+        {
+          "heading": "1. Our own moon",
+          "text": "Luna is the largest moon relative to its planet in the solar system, 1,737 kilometres in radius, and it is the only one people have visited. Apollo 11 landed in the Sea of Tranquility in July 1969, and five more landings followed. The samples the crews brought back are still being analysed and have shaped almost everything we know about the Moon's origin: a giant impact early in Earth's history threw debris into orbit, which gathered into a body with a small iron core and almost no volatiles. The Moon is tidally locked, so it shows the same face from Earth forever. It is also drifting away slowly, a few centimetres a year, which over billions of years has lengthened our day and stabilised the tilt of Earth's axis."
+        },
+        {
+          "heading": "2. The Galilean moons",
+          "text": "Jupiter's four large moons are a solar system in miniature. Io, 1,822 kilometres in radius, is the most volcanically active body known, its surface repaved by sulphur eruptions and tidal squeezing from Jupiter. Europa, 1,561 kilometres, is an ice ball with a probable ocean beneath the shell and a surface scored by long cracks. Ganymede, at 2,634 kilometres, is the largest moon in the solar system and bigger than Mercury, and it is the only moon known to generate its own magnetic field. Callisto, 2,410 kilometres, is the most heavily cratered object in the solar system, an ancient surface that has barely changed since the early bombardment. All four are locked in orbital resonances with each other, and those resonances are what keep Io and Europa warm enough to be active."
+        },
+        {
+          "heading": "3. Titan and Enceladus",
+          "text": "Saturn's moons offer two very different kinds of surprise. Titan, 2,575 kilometres in radius, is the only moon with a thick atmosphere, a nitrogen-rich haze denser at the surface than Earth's air, and the only place besides Earth with stable liquid on its surface: lakes and rivers of methane and ethane, with rain and storms to match. Huygens landed there in 2005, the most distant landing ever attempted. Enceladus is tiny by comparison, 252 kilometres in radius, and yet it vents water plumes from a subsurface ocean through fractures at its south pole. Cassini flew through those plumes in 2005 and sampled them directly, finding salts and organic molecules. One moon has weather; the other has an ocean you can fly through."
+        },
+        {
+          "heading": "4. Triton, Charon and the rest",
+          "text": "Neptune's Triton, 1,353 kilometres in radius, orbits backwards, which suggests it was captured rather than formed in place. Voyager 2 saw its dimpled terrain and nitrogen geysers in 1989, and it remains the only close-up view we have. Pluto's Charon, 606 kilometres in radius, is half the diameter of Pluto itself, so the two form a binary system that swings around a point in the space between them. Charon's grey, fractured surface was mapped by New Horizons in 2015. The smaller moons are just as interesting in their own way: Phobos and Deimos are lumpy, captured-asteroid-like bodies orbiting Mars, and Mimas, 198 kilometres in radius, carries a crater so large that the impact nearly broke it apart."
+        }
+      ]
+    },
+    {
+      "id": "doc-planet-compare",
+      "title": "The planets compared",
+      "docType": "comparison",
+      "date": "2026-09-15",
+      "author": "OrbitGraph",
+      "entities": ["sun", "mercury", "venus", "earth", "mars", "jupiter", "neptune"],
+      "sections": [
+        {
+          "heading": "1. Size, distance and temperature",
+          "text": "The numbers are easy to list and hard to feel. Mercury orbits at 0.39 AU from the Sun, Venus at 0.72, Earth at 1.00 and Mars at 1.52. Then the scale breaks: Jupiter at 5.20, Saturn at 9.54, Uranus at 19.19 and Neptune at 30.07. Radii tell a similar story, from Mercury's 2,440 kilometres to Jupiter's 69,911, with Earth at 6,371. Temperature follows neither distance nor size neatly. Venus, at 464 °C, is hotter than Mercury despite being farther out, because its carbon-dioxide atmosphere traps heat. Earth sits at 15 °C and Mars at -65 °C. The giants are cold: Jupiter -110 °C, Saturn -140 °C, Uranus -195 °C and Neptune -200 °C. Neptune, farther out still, is only marginally colder, because it generates more internal heat than Uranus does."
+        },
+        {
+          "heading": "2. What a year and a day mean",
+          "text": "A year is a lap of the Sun; a day is a turn on the axis, and the two are not the same length anywhere. Mercury completes a year in 88 Earth days but takes 176 Earth days for one solar day, so its day is longer than its year. Venus is stranger: a year takes 225 Earth days while a rotation takes 243, and it spins backwards, so the Sun rises in the west. Earth's year is 365.25 days and its day 24 hours. Mars has a 687-day year and a day of 24.6 hours, close enough to ours to be disorienting. Jupiter spins fastest, a day under ten hours, while its year lasts 11.9 Earth years. Saturn takes 29.5 years, Uranus 84 and Neptune 165, so Neptune has completed barely one orbit since its discovery."
+        },
+        {
+          "heading": "3. Why the giants have so many moons",
+          "text": "Moon counts are a rough measure of two things: how much material was around, and how well we can see it. Earth has one moon, Mars two, Jupiter 95, Saturn 146, Uranus 28 and Neptune 16. The giants could hold so many because their gravity wells are deep and their spheres of influence wide, so passing asteroids and comet fragments are easily captured. They also formed from the same disc of gas and dust as the planets, and the circumplanetary discs around Jupiter and Saturn were miniature solar systems in their own right. Most of the outer moons are small, irregular and on inclined or backwards orbits, which is the fingerprint of capture. The counts keep rising as surveys find fainter objects, so any table is a snapshot rather than a census."
+        },
+        {
+          "heading": "4. The oddities at the edges",
+          "text": "It is worth remembering that the eight planets are not the whole inventory. Ceres orbits at 2.77 AU in the asteroid belt, 470 kilometres in radius, and is classified as a dwarf planet. Pluto, at 39.48 AU with a radius of 1,188 kilometres, has five moons and a surface of nitrogen ice. Eris is farther still, at 67.8 AU and 1,163 kilometres in radius, and is more massive than Pluto, a fact that forced astronomers to define the word planet in 2006. Between these objects and the giants sit the ice giants, Uranus and Neptune, which are different enough from Jupiter and Saturn that some scientists argue they should be studied as a separate class. A comparison table is a convenience; the solar system is a spectrum."
+        }
+      ]
+    },
+    {
+      "id": "doc-timeline",
+      "title": "A timeline of exploration",
+      "docType": "timeline",
+      "date": "2026-11-10",
+      "author": "OrbitGraph",
+      "entities": ["mariner4", "apollo11", "pioneer10", "voyager1", "cassini", "new-horizons", "artemis1"],
+      "sections": [
+        {
+          "heading": "1. The 1960s: first close looks",
+          "text": "Mariner 4, launched in 1964, was the first spacecraft to send back close-up images of Mars. The pictures arrived in July 1965 and showed a cratered, Moon-like surface with no canals and no obvious signs of life, a sobering result that reset expectations for the planet. It also measured the thin atmosphere and the weak magnetic field. Four years later Apollo 11 landed two people on the Moon and returned samples, the first time human beings had walked on another world. The two achievements frame the decade: robots going where people could not yet reach, and people going where robots had prepared the way. Both were products of the same competition, and both changed what seemed possible in the decades that followed."
+        },
+        {
+          "heading": "2. The 1970s: grand tours begin",
+          "text": "Pioneer 10 launched in 1972 and became the first spacecraft to cross the asteroid belt, then the first to fly past Jupiter, in 1973. It returned the first close images of the giant planet and proved that the belt was survivable. The Voyagers followed in 1977, built on what Pioneer had learned. Voyager 1 reached Jupiter in 1979 and Saturn in 1980; Voyager 2 took the long route through all four giants, finishing at Neptune in 1989. The decade also put the first landers on Mars and the first probes into the atmosphere of Venus. The pace was extraordinary, and much of it was driven by the alignment of the outer planets, a window that would not reopen for another 176 years."
+        },
+        {
+          "heading": "3. The 1990s: orbiting the giants",
+          "text": "Galileo launched in 1989 and arrived at Jupiter in 1995, dropping a probe into the atmosphere and then orbiting for eight years. It found evidence of an ocean under Europa's ice and watched Io's volcanoes reshape the moon. Cassini launched in 1997 and reached Saturn in 2004, carrying Huygens, which landed on Titan in 2005. New Horizons launched in 2006, the same year Pluto was reclassified, and reached the dwarf planet in 2015. These missions were bigger, more expensive and slower to build than their predecessors, and they traded the quick flyby for years of observation in orbit. The result was a shift in the questions being asked: not what these worlds look like, but how they work."
+        },
+        {
+          "heading": "4. The 2010s and after",
+          "text": "Juno launched in 2011 and arrived at Jupiter in 2016, settling into a polar orbit to measure the planet's interior. Curiosity landed on Mars in 2012 and Perseverance in 2021, the second caching samples for a future return. Parker Solar Probe launched in 2018 and has been flying through the Sun's corona, surviving temperatures that would melt most spacecraft. Artemis I flew uncrewed around the Moon in 2022, a first step toward returning crews to the surface. The pattern across six decades is a shift from visiting to living with these places: orbiters that stay for years, rovers that climb hills, and instruments designed to answer questions the first flybys could only raise."
+        }
+      ]
+    },
+    {
+      "id": "doc-europa",
+      "title": "Europa: the case for an ocean",
+      "docType": "science-note",
+      "date": "2026-10-20",
+      "author": "OrbitGraph",
+      "entities": ["europa", "galileo", "disc-europa-ocean", "jupiter", "earth"],
+      "sections": [
+        {
+          "heading": "1. The magnetometer result",
+          "text": "Galileo carried a magnetometer, and during close passes over Europa it recorded something odd: a magnetic field that was not simply Jupiter's field draped over the moon. The field changed direction as Jupiter rotated, and its strength rose and fell in step. The team that analysed the data concluded in 1996 that the most natural explanation was a conducting layer close to the surface, responding to Jupiter's rotating field. Europa's own internal dynamo could not produce that pattern, because the variation tracked the external field rather than the moon. The measurement was indirect and the interpretation was careful, which is why the result has held up: it has been reanalysed, compared with later passes, and never convincingly overturned."
+        },
+        {
+          "heading": "2. How a changing field implies a conductor",
+          "text": "A conductor moving in a changing magnetic field develops currents, and those currents generate a field of their own that opposes the change. That is induction, and it works in a salty ocean just as it does in a copper coil. Jupiter's field at Europa sweeps past as the planet rotates every ten hours, so any conducting layer inside the moon feels a field that reverses direction twice per rotation. The induced response has a characteristic shape: it lags the driving field and its amplitude depends on how well the layer conducts. Ice alone is a poor conductor, so the signal points to liquid water with dissolved salts. The strength of the response suggests a layer tens of kilometres thick, global rather than local, and close enough to the surface to be sensed."
+        },
+        {
+          "heading": "3. Why it matters for life",
+          "text": "If Europa has a global saltwater ocean in contact with rock, it has the three things usually listed as prerequisites for life: liquid water, a source of energy and the right chemistry. Tidal heating from Jupiter supplies the energy, and the seafloor may host hydrothermal systems of the kind that support ecosystems on Earth without sunlight. The ocean has probably existed for billions of years, which gives chemistry time to become interesting. None of this is evidence that life exists there; it is a statement about habitability, which is a weaker and more defensible claim. The ice shell also shields the ocean from Jupiter's radiation, though it makes access harder. Europa is therefore the most compelling target in the solar system for astrobiology, and the hardest to reach."
+        },
+        {
+          "heading": "4. What a lander would need",
+          "text": "Getting to the ocean is the central engineering problem. A lander would first have to survive the radiation environment at Europa, which is severe enough to damage electronics within weeks, so either the mission is short or the hardware is heavily shielded. It would then need to get through an ice shell whose thickness is uncertain, anywhere from a few kilometres to tens, using a drill, a melt probe or a robotic excavator. Sampling the ice near the surface might be enough if ocean material is brought up by plumes or fractures, and that is the cheaper option. Any lander would also face contamination rules: proving that a probe has not carried Earth microbes into a habitable environment is part of the scientific design, not an afterthought."
+        }
+      ]
+    },
+    {
+      "id": "doc-dwarf-planets",
+      "title": "Pluto, Ceres and Eris",
+      "docType": "guide",
+      "date": "2026-10-05",
+      "author": "OrbitGraph",
+      "entities": ["pluto", "ceres", "eris", "dawn", "new-horizons", "disc-pluto-heart", "sun"],
+      "sections": [
+        {
+          "heading": "1. The 2006 redefinition",
+          "text": "Until 2006 the word planet was used loosely, and objects kept being found that strained it. The International Astronomical Union settled the matter with three criteria: a planet orbits the Sun, has enough mass for its own gravity to make it round, and has cleared the neighbourhood around its orbit of comparable bodies. Pluto fails the third test, because it shares its orbital region with a great deal of other icy material. The same meeting created the category dwarf planet for round bodies that have not cleared their neighbourhoods. The decision was contentious and remains unpopular with some astronomers and much of the public, but it had the virtue of being a rule rather than a preference, and it made the cataloguing of the outer solar system possible."
+        },
+        {
+          "heading": "2. Ceres and Dawn",
+          "text": "Ceres is the largest object in the asteroid belt, 470 kilometres in radius, orbiting at 2.77 AU. It was the first asteroid discovered, and it was promoted to dwarf planet in 2006. Dawn launched in 2007 and orbited Ceres from 2015, after spending a year at Vesta, making it the first mission to orbit two bodies. At Ceres it found bright salt deposits in Occator crater, a sign of briny water reaching the surface, and a surface rich in carbonates and ammoniated clays. Ceres is not a frozen relic so much as a small world with a history of internal activity. Dawn ran out of hydrazine in 2018 and remains in orbit, silent, circling a dwarf planet it helped define."
+        },
+        {
+          "heading": "3. Pluto and New Horizons",
+          "text": "Pluto orbits at 39.48 AU with a radius of 1,188 kilometres and five known moons. New Horizons launched in 2006 and flew past in July 2015, and the images it returned transformed the object from a fuzzy dot into a world. The most striking feature is the heart-shaped plain, a vast expanse of nitrogen ice with a surface that appears geologically young, resurfaced by convection and glacial flow. There are water-ice mountains, layered hazes in the atmosphere, and evidence of past tectonic activity. Pluto turned out to be far more active than a body that small and that cold should be, which is one reason the dwarf planet category has not settled the question of what these objects really are."
+        },
+        {
+          "heading": "4. Eris and the mass problem",
+          "text": "Eris orbits at 67.8 AU, roughly three times farther out than Pluto, with a radius of 1,163 kilometres. Its discovery was the immediate trigger for the 2006 redefinition, because Eris is more massive than Pluto. If Pluto was a planet, Eris had to be one too, and the list would keep growing. Eris is also a lesson in how little can be told from a distance: its size and mass were pinned down by watching how it moves and how it interacts with its single moon. The name is apt, since Eris is the Greek goddess of discord. The dwarfs now form a recognised class that includes Ceres, Pluto, Eris and others, and the outer solar system is best imagined as a continuum of sizes rather than a club with a membership list."
+        }
+      ]
+    },
+    {
+      "id": "doc-agencies",
+      "title": "Who flies what",
+      "docType": "comparison",
+      "date": "2026-11-06",
+      "author": "OrbitGraph",
+      "entities": ["nasa", "esa", "isro", "huygens", "cassini", "chandrayaan2", "artemis1"],
+      "sections": [
+        {
+          "heading": "1. NASA's deep-space portfolio",
+          "text": "NASA runs the largest planetary science programme, and its portfolio spans the solar system. It built and operated the Voyagers, Galileo, Cassini, New Horizons and Juno; it landed Curiosity and Perseverance on Mars; it flew Apollo 11 to the Moon and Artemis I around it; and it launched Parker Solar Probe into the Sun's corona. That breadth is a product of budget, infrastructure and a long institutional habit of running large missions. NASA also operates the deep-space communications network that most of these missions rely on, including the antennas that still hear the Voyagers. The agency's science is organised around competed proposals, peer review and cost caps, which is why mission designs are often conservative and why a few very ambitious projects soak up much of the funding."
+        },
+        {
+          "heading": "2. ESA's contributions",
+          "text": "ESA's role is often described as instruments and partnerships, but that undersells it. Huygens was built under ESA leadership and landed on Titan in 2005, the most distant landing ever achieved, and it carried a payload of six instruments supplied by European teams. On Cassini, European groups provided several of the orbiter's instruments, including the magnetometer and parts of the imaging and spectrometer suites. ESA also runs its own missions, with a strong record in comets, stars and Earth observation. The pattern that emerges is a division of labour in which NASA supplies launch and operations for large flagships while ESA supplies specialised hardware and scientific leadership on specific investigations, a division that has produced a great deal of science per euro."
+        },
+        {
+          "heading": "3. ISRO and Chandrayaan",
+          "text": "ISRO's planetary programme is younger and much cheaper. Chandrayaan-2 launched in 2019 and put an orbiter around the Moon, carrying cameras and spectrometers that have mapped the lunar surface and studied its minerals and water signatures; the orbiter is still active. The lander was lost during its descent, a failure that was publicly acknowledged and investigated. The mission cost roughly 140 million US dollars, a figure often cited to illustrate how much can be done on a modest budget, though comparisons with other agencies are complicated by labour costs and by the fact that ISRO reuses infrastructure and builds much of its hardware in house. ISRO's strength is small, focused missions with clear scientific goals, delivered on schedules that larger agencies find hard to match."
+        },
+        {
+          "heading": "4. How missions are shared",
+          "text": "Most large missions are collaborations, and the paperwork matters as much as the hardware. A typical arrangement gives one agency the spacecraft and launch, another a suite of instruments, and a third a piece of the ground segment or a science team. Contributions are often negotiated as barter, so a country that supplies an instrument may get observing time or data rights rather than money. Cassini-Huygens was a NASA and ESA partnership, with European instruments on the orbiter and a European lander riding along. Chandrayaan-2 carried a NASA-built laser reflector to the Moon. These arrangements spread cost and risk and make the resulting science impossible to attribute to a single flag, which is worth remembering when a mission is described as belonging to one country."
+        }
+      ]
+    }
+  ]
+}

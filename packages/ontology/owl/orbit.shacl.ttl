@@ -1,0 +1,110 @@
+# SHACL shapes for OrbitGraph Solar System Ontology.
+# Generated from packages/ontology/src — do not edit by hand.
+
+@prefix og:      <https://w3id.org/orbitgraph/ontology#> .
+@prefix ogd:     <https://w3id.org/orbitgraph/data/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+
+<https://w3id.org/orbitgraph/ontology#shapes> a owl:Ontology ;
+  rdfs:comment "SHACL shapes derived from the class definitions."@en .
+
+og:StarShape a sh:NodeShape ;
+  sh:targetClass og:Star ;
+  rdfs:label "Star shape"@en ;
+  sh:property [
+    sh:path og:radiusKm ;
+    sh:minCount 1 ;
+    sh:datatype xsd:decimal ;
+    sh:name "radiusKm" ;
+  ] ;
+  .
+
+og:PlanetShape a sh:NodeShape ;
+  sh:targetClass og:Planet ;
+  rdfs:label "Planet shape"@en ;
+  sh:property [
+    sh:path og:radiusKm ;
+    sh:minCount 1 ;
+    sh:datatype xsd:decimal ;
+    sh:name "radiusKm" ;
+  ] ;
+  sh:property [
+    sh:path og:distanceAu ;
+    sh:minCount 1 ;
+    sh:datatype xsd:decimal ;
+    sh:name "distanceAu" ;
+  ] ;
+  .
+
+og:DwarfPlanetShape a sh:NodeShape ;
+  sh:targetClass og:DwarfPlanet ;
+  rdfs:label "Dwarf Planet shape"@en ;
+  sh:property [
+    sh:path og:radiusKm ;
+    sh:minCount 1 ;
+    sh:datatype xsd:decimal ;
+    sh:name "radiusKm" ;
+  ] ;
+  sh:property [
+    sh:path og:distanceAu ;
+    sh:minCount 1 ;
+    sh:datatype xsd:decimal ;
+    sh:name "distanceAu" ;
+  ] ;
+  .
+
+og:MoonShape a sh:NodeShape ;
+  sh:targetClass og:Moon ;
+  rdfs:label "Moon shape"@en ;
+  sh:property [
+    sh:path og:radiusKm ;
+    sh:minCount 1 ;
+    sh:datatype xsd:decimal ;
+    sh:name "radiusKm" ;
+  ] ;
+  .
+
+og:AgencyShape a sh:NodeShape ;
+  sh:targetClass og:Agency ;
+  rdfs:label "Agency shape"@en ;
+  sh:property [
+    sh:path og:country ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "country" ;
+  ] ;
+  .
+
+og:DiscoveryShape a sh:NodeShape ;
+  sh:targetClass og:Discovery ;
+  rdfs:label "Discovery shape"@en ;
+  sh:property [
+    sh:path og:year ;
+    sh:minCount 1 ;
+    sh:datatype xsd:integer ;
+    sh:name "year" ;
+  ] ;
+  .
+
+og:DocumentShape a sh:NodeShape ;
+  sh:targetClass og:Document ;
+  rdfs:label "Document shape"@en ;
+  sh:property [
+    sh:path og:docType ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:name "docType" ;
+  ] ;
+  sh:property [
+    sh:path og:date ;
+    sh:minCount 1 ;
+    sh:datatype xsd:date ;
+    sh:name "date" ;
+  ] ;
+  .

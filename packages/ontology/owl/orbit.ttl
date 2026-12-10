@@ -1,0 +1,348 @@
+# OrbitGraph Solar System Ontology v1.0.0
+# An OWL ontology for a solar-system knowledge assistant. It models celestial bodies and what orbits what, the missions that visited them, the agencies and programmes behind those missions, and the discoveries they made — so "which missions have been to Jupiter?" is a traversal, not a text search.
+#
+# Generated from packages/ontology/src — do not edit by hand.
+# Run: pnpm run ontology:build
+
+@prefix og:      <https://w3id.org/orbitgraph/ontology#> .
+@prefix ogd:     <https://w3id.org/orbitgraph/data/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+
+<https://w3id.org/orbitgraph/ontology#> a owl:Ontology ;
+  rdfs:label "OrbitGraph Solar System Ontology"@en ;
+  rdfs:comment "An OWL ontology for a solar-system knowledge assistant. It models celestial bodies and what orbits what, the missions that visited them, the agencies and programmes behind those missions, and the discoveries they made — so \"which missions have been to Jupiter?\" is a traversal, not a text search."@en ;
+  owl:versionInfo "1.0.0" ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:creator "SupplyGraph / BakeGraph" ;
+  rdfs:seeAlso <https://w3id.org/orbitgraph/ontology#> .
+
+#################################################################
+#    Classes
+#################################################################
+
+og:Thing a owl:Class ;
+  rdfs:label "Thing"@en ;
+  rdfs:comment "Root class of the OrbitGraph ontology."@en ;
+  owl:deprecated false ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:CelestialBody a owl:Class ;
+  rdfs:label "Celestial Body"@en ;
+  rdfs:comment "Anything in the solar system that something else can orbit: the Sun, a planet, a dwarf planet or a moon."@en ;
+  rdfs:subClassOf og:Thing ;
+  skos:altLabel "world"@en, "body"@en, "object"@en ;
+  owl:deprecated false ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:Star a owl:Class ;
+  rdfs:label "Star"@en ;
+  rdfs:comment "The Sun. Every planet and dwarf planet in this graph orbits it."@en ;
+  rdfs:subClassOf og:CelestialBody ;
+  skos:altLabel "sun"@en, "sol"@en ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:Planet a owl:Class ;
+  rdfs:label "Planet"@en ;
+  rdfs:comment "A body in hydrostatic equilibrium that has cleared its orbital neighbourhood. Eight of them."@en ;
+  rdfs:subClassOf og:CelestialBody ;
+  skos:altLabel "world"@en, "planet"@en ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:DwarfPlanet a owl:Class ;
+  rdfs:label "Dwarf Planet"@en ;
+  rdfs:comment "Round, orbiting the Sun, but sharing its neighbourhood with other bodies: Pluto, Ceres, Eris."@en ;
+  rdfs:subClassOf og:CelestialBody ;
+  skos:altLabel "pluto"@en, "ceres"@en, "minor planet"@en ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:Moon a owl:Class ;
+  rdfs:label "Moon"@en ;
+  rdfs:comment "A natural satellite. The moons here are the ones a mission has actually studied."@en ;
+  rdfs:subClassOf og:CelestialBody ;
+  skos:altLabel "satellite"@en, "luna"@en ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:Mission a owl:Class ;
+  rdfs:label "Mission"@en ;
+  rdfs:comment "A spacecraft sent somewhere with a job to do. The central object of the exploration graph."@en ;
+  rdfs:subClassOf og:Thing ;
+  skos:altLabel "spacecraft"@en, "probe"@en, "flight"@en ;
+  owl:deprecated false ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:Flyby a owl:Class ;
+  rdfs:label "Flyby"@en ;
+  rdfs:comment "Passes through and keeps going: Voyager, New Horizons, Pioneer."@en ;
+  rdfs:subClassOf og:Mission ;
+  skos:altLabel "fly-by"@en, "encounter"@en ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:Orbiter a owl:Class ;
+  rdfs:label "Orbiter"@en ;
+  rdfs:comment "Goes into orbit and stays for years: Cassini, Juno, Galileo."@en ;
+  rdfs:subClassOf og:Mission ;
+  skos:altLabel "satellite"@en, "orbit"@en ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:Lander a owl:Class ;
+  rdfs:label "Lander"@en ;
+  rdfs:comment "Touches down and works from the surface."@en ;
+  rdfs:subClassOf og:Mission ;
+  skos:altLabel "landing"@en, "surface"@en ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:Rover a owl:Class ;
+  rdfs:label "Rover"@en ;
+  rdfs:comment "A lander that moves: Curiosity, Perseverance."@en ;
+  rdfs:subClassOf og:Mission ;
+  skos:altLabel "roving"@en, "mars rover"@en ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:Agency a owl:Class ;
+  rdfs:label "Agency"@en ;
+  rdfs:comment "The organisation that ran the mission."@en ;
+  rdfs:subClassOf og:Thing ;
+  skos:altLabel "space agency"@en, "operator"@en ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:Program a owl:Class ;
+  rdfs:label "Program"@en ;
+  rdfs:comment "A funded line of exploration that several missions belong to: Apollo, Voyager, Artemis."@en ;
+  rdfs:subClassOf og:Thing ;
+  skos:altLabel "programme"@en, "campaign"@en ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:Discovery a owl:Class ;
+  rdfs:label "Discovery"@en ;
+  rdfs:comment "A finding attributed to a mission about a body: an ocean under ice, a methane atmosphere, a ring system."@en ;
+  rdfs:subClassOf og:Thing ;
+  skos:altLabel "finding"@en, "result"@en, "science"@en ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:Document a owl:Class ;
+  rdfs:label "Document"@en ;
+  rdfs:comment "A mission fact sheet, a comparison table, a timeline or a science note."@en ;
+  rdfs:subClassOf og:Thing ;
+  skos:altLabel "source"@en, "note"@en, "sheet"@en ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:DocumentChunk a owl:Class ;
+  rdfs:label "Document Chunk"@en ;
+  rdfs:comment "A retrievable passage with links to the bodies and missions it names."@en ;
+  rdfs:subClassOf og:Thing ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+#################################################################
+#    Object properties
+#################################################################
+
+og:orbits a owl:ObjectProperty ;
+  rdfs:label "orbits"@en ;
+  rdfs:comment "The body this one goes around. Moons orbit planets, planets orbit the Sun."@en ;
+  rdfs:domain og:CelestialBody ;
+  rdfs:range og:CelestialBody ;
+  owl:inverseOf og:hosts ;
+  skos:altLabel "around"@en, "parent body"@en, "circle"@en ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:hosts a owl:ObjectProperty ;
+  rdfs:label "hosts"@en ;
+  rdfs:comment "The moons orbiting this body."@en ;
+  rdfs:domain og:CelestialBody ;
+  rdfs:range og:Moon ;
+  owl:inverseOf og:orbits ;
+  skos:altLabel "moons"@en, "satellites"@en ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:visited a owl:ObjectProperty ;
+  rdfs:label "visited"@en ;
+  rdfs:comment "A body the mission reached: flew past, orbited or landed on."@en ;
+  rdfs:domain og:Mission ;
+  rdfs:range og:CelestialBody ;
+  owl:inverseOf og:visitedBy ;
+  skos:altLabel "went to"@en, "target"@en, "explored"@en ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:visitedBy a owl:ObjectProperty ;
+  rdfs:label "was visited by"@en ;
+  rdfs:comment "Inverse of og:visited — which missions have been here."@en ;
+  rdfs:domain og:CelestialBody ;
+  rdfs:range og:Mission ;
+  owl:inverseOf og:visited ;
+  skos:altLabel "missions"@en, "who went"@en ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:operatedBy a owl:ObjectProperty ;
+  rdfs:label "is operated by"@en ;
+  rdfs:comment "The agency that ran the mission."@en ;
+  rdfs:domain og:Mission ;
+  rdfs:range og:Agency ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:partOf a owl:ObjectProperty ;
+  rdfs:label "is part of"@en ;
+  rdfs:comment "The exploration programme the mission belongs to."@en ;
+  rdfs:domain og:Mission ;
+  rdfs:range og:Program ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:madeDiscovery a owl:ObjectProperty ;
+  rdfs:label "made discovery"@en ;
+  rdfs:comment "A finding credited to the mission."@en ;
+  rdfs:domain og:Mission ;
+  rdfs:range og:Discovery ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:aboutBody a owl:ObjectProperty ;
+  rdfs:label "is about"@en ;
+  rdfs:comment "The body a discovery concerns."@en ;
+  rdfs:domain og:Discovery ;
+  rdfs:range og:CelestialBody ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:carried a owl:ObjectProperty ;
+  rdfs:label "carried"@en ;
+  rdfs:comment "A spacecraft that rode along with another, like Huygens on Cassini."@en ;
+  rdfs:domain og:Mission ;
+  rdfs:range og:Mission ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:documents a owl:ObjectProperty ;
+  rdfs:label "documents"@en ;
+  rdfs:comment "The thing this document provides evidence about."@en ;
+  rdfs:domain og:Document ;
+  rdfs:range og:Thing ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:hasChunk a owl:ObjectProperty ;
+  rdfs:label "has chunk"@en ;
+  rdfs:comment "A retrievable passage of the document."@en ;
+  rdfs:domain og:Document ;
+  rdfs:range og:DocumentChunk ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+og:mentions a owl:ObjectProperty ;
+  rdfs:label "mentions"@en ;
+  rdfs:comment "A body, mission or discovery named in the passage."@en ;
+  rdfs:domain og:DocumentChunk ;
+  rdfs:range og:Thing ;
+  skos:altLabel "references"@en, "names"@en ;
+  dcterms:isPartOf <https://w3id.org/orbitgraph/ontology#> .
+
+#################################################################
+#    Datatype properties
+#################################################################
+
+og:name a owl:DatatypeProperty ;
+  rdfs:label "Name"@en ;
+  rdfs:comment "Human readable name."@en ;
+  rdfs:domain og:Thing ;
+  rdfs:range xsd:string .
+
+og:type a owl:DatatypeProperty ;
+  rdfs:label "Type"@en ;
+  rdfs:comment "What kind of object this is."@en ;
+  rdfs:domain og:Thing ;
+  rdfs:range xsd:string .
+
+og:radiusKm a owl:DatatypeProperty ;
+  rdfs:label "Radius (km)"@en ;
+  rdfs:comment "Mean radius in kilometres."@en ;
+  rdfs:domain og:CelestialBody ;
+  rdfs:range xsd:decimal .
+
+og:distanceAu a owl:DatatypeProperty ;
+  rdfs:label "Distance from the Sun (AU)"@en ;
+  rdfs:comment "Mean orbital distance in astronomical units."@en ;
+  rdfs:domain og:CelestialBody ;
+  rdfs:range xsd:decimal .
+
+og:orbitalPeriodDays a owl:DatatypeProperty ;
+  rdfs:label "Orbital period (days)"@en ;
+  rdfs:comment "Time to complete one orbit of its parent."@en ;
+  rdfs:domain og:CelestialBody ;
+  rdfs:range xsd:decimal .
+
+og:meanTempC a owl:DatatypeProperty ;
+  rdfs:label "Mean temperature (°C)"@en ;
+  rdfs:comment "Mean surface or cloud-top temperature."@en ;
+  rdfs:domain og:CelestialBody ;
+  rdfs:range xsd:integer .
+
+og:moonCount a owl:DatatypeProperty ;
+  rdfs:label "Known moons"@en ;
+  rdfs:comment "Confirmed natural satellites at the time of writing."@en ;
+  rdfs:domain og:CelestialBody ;
+  rdfs:range xsd:integer .
+
+og:launchYear a owl:DatatypeProperty ;
+  rdfs:label "Launch year"@en ;
+  rdfs:comment "Year the mission left Earth."@en ;
+  rdfs:domain og:Mission ;
+  rdfs:range xsd:integer .
+
+og:endYear a owl:DatatypeProperty ;
+  rdfs:label "End year"@en ;
+  rdfs:comment "Year the mission ended, if it has."@en ;
+  rdfs:domain og:Mission ;
+  rdfs:range xsd:integer .
+
+og:status a owl:DatatypeProperty ;
+  rdfs:label "Status"@en ;
+  rdfs:comment "active, completed or lost."@en ;
+  rdfs:domain og:Mission ;
+  rdfs:range xsd:string .
+
+og:country a owl:DatatypeProperty ;
+  rdfs:label "Country"@en ;
+  rdfs:comment "Country or region of the agency."@en ;
+  rdfs:domain og:Agency ;
+  rdfs:range xsd:string .
+
+og:year a owl:DatatypeProperty ;
+  rdfs:label "Year"@en ;
+  rdfs:comment "Year of the discovery or mission milestone."@en ;
+  rdfs:domain og:Thing ;
+  rdfs:range xsd:integer .
+
+og:docType a owl:DatatypeProperty ;
+  rdfs:label "Document type"@en ;
+  rdfs:comment "Fact sheet, comparison, timeline or note."@en ;
+  rdfs:domain og:Document ;
+  rdfs:range xsd:string .
+
+og:date a owl:DatatypeProperty ;
+  rdfs:label "Date"@en ;
+  rdfs:comment "Publication date."@en ;
+  rdfs:domain og:Thing ;
+  rdfs:range xsd:date .
+
+og:author a owl:DatatypeProperty ;
+  rdfs:label "Author"@en ;
+  rdfs:comment "Who wrote it."@en ;
+  rdfs:domain og:Thing ;
+  rdfs:range xsd:string .
+
+og:note a owl:DatatypeProperty ;
+  rdfs:label "Note"@en ;
+  rdfs:comment "Short observation."@en ;
+  rdfs:domain og:Thing ;
+  rdfs:range xsd:string .
+
+og:section a owl:DatatypeProperty ;
+  rdfs:label "Section"@en ;
+  rdfs:comment "Heading of the passage inside its document."@en ;
+  rdfs:domain og:DocumentChunk ;
+  rdfs:range xsd:string .
+
+og:orderIndex a owl:DatatypeProperty ;
+  rdfs:label "Chunk index"@en ;
+  rdfs:comment "Position of the passage in the document."@en ;
+  rdfs:domain og:DocumentChunk ;
+  rdfs:range xsd:integer .

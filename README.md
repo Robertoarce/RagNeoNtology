@@ -1,126 +1,126 @@
-# One engine, two ontologies
+# One engine, three ontologies
 
-**Ontology-grounded GraphRAG over Neo4j — shown twice: a home kitchen and a supply chain.**
+**Ontology-grounded GraphRAG over Neo4j — a supply chain, a kitchen and the solar system, each with its own graph, palette and vocabulary.**
 
 Most RAG demos retrieve text. This one retrieves *structure*: a formal OWL ontology decides what may exist and what may connect to what, Neo4j stores the instances, and the retriever walks that graph to ground every answer in a fact or a quoted passage.
 
-To prove the engine is not shaped around one domain, the repository ships **two complete, independently seeded ontologies**:
+Three complete domains ship side by side, behind one URL with a switcher. They share the engine and nothing else — separate processes, separate graphs, separate ontologies.
 
-| | **BakeGraph** — home baking | **SupplyGraph** — supply chain |
-|---|---|---|
-| Classes | 24 (recipes, ingredients, techniques, allergens, people) | 50 (suppliers, items, orders, plants, risks) |
-| Instances | 67 · 275 relationships · 50 passages | 146 · 400 relationships · 56 passages |
-| The question | *"Which bakes are safe for Nina, who cannot have nuts?"* | *"If MagTech stops shipping, which products and customers are exposed?"* |
-| The traversal | ingredient → allergen → recipe → occasion → person | supplier → material → product → customer → revenue |
-
-Same store contract, same retrieval pipeline, same UI. Only the ontology, the data and the vocabulary change.
+| | **BakeGraph** | **SupplyGraph** | **OrbitGraph** |
+|---|---|---|---|
+| Domain | home baking | supply chain | solar system |
+| Classes | 24 | 50 | 16 |
+| Instances | 67 · 275 rels · 50 passages | 146 · 400 rels · 56 passages | 54 · 199 rels · 40 passages |
+| Store | Neo4j | Neo4j | in-process |
+| Accent | amber | acid green | blue |
+| Asked | *Which bakes are safe for Nina?* | *If MagTech stops, what is exposed?* | *Which missions have visited Jupiter?* |
+| Traversed | ingredient → allergen → recipe → guest | supplier → material → product → customer | body → mission → agency → discovery |
 
 ![BakeGraph overview](docs/media-baking/01-overview.png)
 
 ---
 
-## Quickstart (baking — the default)
+## Quickstart
 
-Requirements: **Node 20+**, **pnpm 9+**, **Docker**.
+Requirements: **Node 20+**, **pnpm 9+**, **Docker** (only for two of the three domains).
 
 ```bash
-pnpm neo4j:up        # Neo4j for both domains (7474/7687 and 7475/7688)
+pnpm neo4j:up        # Neo4j for baking (7688) and supply (7687)
 pnpm install
-pnpm seed            # load the baking ontology, graph, corpus and embeddings
+pnpm seed            # baking  → bolt://localhost:7688
+pnpm seed:supply     # supply  → bolt://localhost:7687
 pnpm build
-pnpm start           # http://localhost:8787
+pnpm start           # gateway on http://localhost:8787
 ```
 
-The supply-chain domain runs alongside it:
+`pnpm start` launches the gateway, which starts the three domain servers as child processes and serves the client. Open **http://localhost:8787** and use the **“You are using”** button in the sidebar to switch domain.
 
-```bash
-pnpm seed:supply     # seeds the supply graph on bolt://localhost:7687
-pnpm start:supply    # http://localhost:8788
-```
+- **BakeGraph** — port 8791, Neo4j, amber
+- **SupplyGraph** — port 8792, Neo4j, acid green
+- **OrbitGraph** — port 8793, in-process store, blue (no database needed)
 
-Both servers can run at once because each domain owns its own database. Development mode:
+Deep links work too: `/?domain=orbit`, `/graph?domain=supply`, `/analytics?domain=baking`.
 
-```bash
-pnpm dev             # API on :8787 + Vite client on :5173
-GRAPH_BACKEND=memory pnpm dev   # no Docker at all: in-process store
-```
+Without Docker the two Neo4j domains fall back to the in-process store automatically (`GRAPH_BACKEND=auto`), so the whole app runs with `pnpm start` alone.
 
 ---
 
-## What the demo looks like
+## How isolation works
 
-**The kitchen.** Marta bakes in a small flat. The graph knows eleven recipes, 23 ingredients, ten techniques, six pieces of equipment, four allergens, three shops and the three people she cooks for. Nina is severely allergic to tree nuts; Tom avoids dairy.
+The browser talks to one origin. The gateway reads a `sg-domain` cookie and proxies `/api/*` to exactly one backend:
 
-Ask *"Which bakes are safe for Nina?"* and the answer is not a text match: it walks person → allergen → ingredient → recipe, and cites the allergy briefing that says so.
+```
+                    ┌──────────────────────────────┐
+   browser ────────►│ gateway :8787                │
+                    │  /api/gateway/domains        │
+                    │  /switch/:id  → cookie       │
+                    │  /api/*       → one backend  │
+                    └───┬──────────┬──────────┬────┘
+                        │          │          │
+                  :8791 ▼    :8792 ▼    :8793 ▼
+              ┌─────────┐ ┌─────────┐ ┌─────────┐
+              │ baking  │ │ supply  │ │  orbit  │
+              │ Neo4j   │ │ Neo4j   │ │ memory  │
+              │ 7688    │ │ 7687    │ │ —       │
+              └─────────┘ └─────────┘ └─────────┘
+```
 
-![RAG console](docs/media-baking/03-ask.png)
+- **Separate process per domain.** They share no memory and no ontology instance.
+- **A switch is a full page load** (`/switch/orbit` → cookie → redirect). Nothing from the previous domain survives in the client.
+- **A request goes to one backend only.** There is no merged response anywhere in the system.
+- **The switcher reports the backend** (`neo4j` or `memory`) and the node count for each domain, so you always know what you are looking at.
 
-**The kitchen impact view.** Pick an ingredient and see what it reaches: recipes, servings, occasions, people, allergens, and which swaps exist.
+The palette follows the domain: `<html data-domain="...">` swaps a handful of CSS variables, and every surface — sidebar, buttons, chips, graph glow — reads them. No component knows about colours.
 
-![Insights](docs/media-baking/05-insights.png)
+---
 
-The substitution table is pure graph: *plain flour ← ground almonds* is flagged as **adds tree nuts**, which is exactly the trap the substitution guide warns about. Shopping lists aggregate `usesIngredient` quantities for the recipes an occasion actually serves, minus what is already in the pantry.
+## What the three demos look like
 
-**The supply chain.** The original domain is still there — suppliers, BOM exposure, purchase orders, quality holds and an open rare-earth risk, with revenue-at-risk analytics.
+**Kitchen.** Nina is allergic to tree nuts, Tom avoids dairy. Ask *“Which bakes are safe for Nina?”* and the answer walks person → allergen → ingredient → recipe, then cites the allergy briefing.
 
-| | |
-|---|---|
-| ![Supply overview](docs/media/01-overview.png) | ![Supply graph](docs/media/02-graph.png) |
-| ![Supply exposure](docs/media/05-analytics.png) | ![Supply documents](docs/media/06-documents.png) |
+![Kitchen console](docs/media-baking/03-ask.png)
+
+**Solar system.** Ask *“Which missions have visited Jupiter?”* and the graph returns Voyager 1, Voyager 2, Juno, the ring discovery and Io’s orbit — then quotes the Voyager timeline.
+
+![Orbit console](docs/media-orbit/03-ask.png)
+
+**Supply chain.** Supplier exposure through the BOM to products, customers and revenue.
+
+![Supply console](docs/media/03-ask.png)
 
 ---
 
 ## How a question is answered
 
-Five stages, each timed and visible in the console:
-
 | # | Stage | What happens |
 |---|-------|--------------|
-| 1 | **Link entities** | The question is matched against an alias table of every entity, then the entity full-text index. `"buttermilk"` → `ing-buttermilk`, `"MagTech"` → `sup-magtech`. |
-| 2 | **Retrieve passages** | BM25, dense similarity and entity adjacency run concurrently; a rare-term IDF coverage pass and weighted score fusion decide the top passages. |
-| 3 | **Walk the graph** | Seeds expand two hops along relationships the ontology declares traversable, skipping documents. Domain and range were checked at load time, so a traversal cannot produce a type-invalid fact. |
-| 4 | **Assemble context** | Facts ranked by hop distance and ontology traversal weight; passages by fusion score. Everything becomes a numbered citation — `[F1…Fn]`, `[D1…Dn]`. |
+| 1 | **Link entities** | The question is matched against an alias table of every entity, then the entity full-text index. `"buttermilk"` → `ing-buttermilk`, `"Jupiter"` → `jupiter`. |
+| 2 | **Retrieve passages** | BM25, dense similarity and entity adjacency run concurrently; IDF term coverage and weighted score fusion pick the top passages. |
+| 3 | **Walk the graph** | Seeds expand two hops along relationships the ontology declares traversable. Domain and range were checked at load time, so a traversal cannot produce a type-invalid fact. |
+| 4 | **Assemble context** | Facts ranked by the question’s focus entity, then hop distance, then ontology traversal weight. Everything becomes a numbered citation — `[F1…Fn]`, `[D1…Dn]`. |
 | 5 | **Answer** | An LLM with a citation-only contract, or a deterministic composer when no key is set. Same citations either way. |
 
-There is an explicit **evidence gate**: if neither the graph nor the corpus matches the question, the system says so instead of inventing an answer.
+An explicit **evidence gate** refuses when neither the graph nor the corpus matches: it needs an alias hit, a strong full-text entity score, or at least two query terms in one passage. One incidental shared word is not evidence.
 
 ### Why the ontology is load-bearing
 
-- **Domain and range are validated at seed time.** An edge from a Person to a Recipe via `usesIngredient` fails the load and names the offending triple.
-- **`traversal` weights** on every object property tell the expander how much a relation is worth following (`bk:usesIngredient` 1.0, `bk:boughtAt` 0.5, `bk:cuisineOf` 0.4).
-- **The ontology is also data.** `:OntologyClass`, `:OntologyProperty`, `:SUBCLASS_OF`, `:DOMAIN`, `:RANGE` live in the same database, so the schema is queryable.
-- **Swapping the ontology is a build-time choice.** `DOMAIN=baking|supply` selects the classes, the dataset, the layers, the vocabulary and the default Neo4j port. Nothing in the retrieval code is domain-aware.
+- **Domain and range are validated at seed time.** An illegal edge fails the load and names the triple.
+- **`traversal` weights** tell the expander how much a relation is worth following (`og:visited` 1.0, `og:cuisineOf` 0.4).
+- **The ontology is also data**: `:OntologyClass`, `:OntologyProperty`, `:SUBCLASS_OF`, `:DOMAIN`, `:RANGE` live in the same database.
+- **Swapping the ontology is one env var.** `DOMAIN=baking|supply|orbit` selects classes, dataset, layers, vocabulary, accent and default port. Nothing in the retrieval code is domain-aware.
 
 ---
 
-## The two ontologies
+## The three ontologies
 
-### BakeGraph (baking)
-
-```
-bk:Thing
-├── bk:Food
-│   ├── bk:Ingredient ──► Dairy, DryIngredient, Leavener, Sweetener, Fat, Flavour, Produce
-│   └── bk:Recipe ──────► Cake, Bread, Pastry, Biscuit
-├── bk:Technique          creaming, lamination, proofing, blind baking, tempering…
-├── bk:Equipment          oven, stand mixer, proving basket, thermometer…
-├── bk:Allergen           gluten, dairy, egg, tree nuts
-├── bk:Cuisine · bk:Occasion · bk:Person · bk:Shop
-└── bk:Document ──► bk:DocumentChunk
-```
-
-The relations that make it useful: `usesIngredient` (recipe → ingredient, with a quantity), `containsAllergen`, `substituteFor`, `requiresTechnique`, `precedes` (technique ordering), `servesAt`, `attendedBy`, `allergicTo`, `boughtAt`.
-
-### SupplyGraph (supply chain)
-
-50 classes across parties, items, engineering, procurement, production, logistics, risk and documents. `sg:incorporates` is a materialised multi-level BOM explosion, so "what does this supplier's component end up in?" is one hop. See [docs/ONTOLOGY.md](docs/ONTOLOGY.md).
-
-Both ontologies are generated from TypeScript into OWL Turtle and SHACL:
+- **BakeGraph** — recipes, ingredients, techniques, equipment, allergens, occasions, people and shops. `substituteFor` chains; allergens propagate ingredient → recipe → guest. See [docs/BAKING.md](docs/BAKING.md).
+- **SupplyGraph** — parties, items, engineering, procurement, production, logistics, risk and documents. `sg:incorporates` is a materialised multi-level BOM explosion. See [docs/ONTOLOGY.md](docs/ONTOLOGY.md).
+- **OrbitGraph** — bodies, missions, agencies, programmes and discoveries. `og:orbits` and `og:visited` carry the whole story. See [docs/ORBIT.md](docs/ORBIT.md).
 
 ```bash
 pnpm ontology:build
-# packages/ontology/owl/baking.ttl       packages/ontology/owl/baking.shacl.ttl
-# packages/ontology/owl/supply.ttl       packages/ontology/owl/supply.shacl.ttl
+# packages/ontology/owl/{baking,supply,orbit}.ttl      (OWL)
+# packages/ontology/owl/{baking,supply,orbit}.shacl.ttl (SHACL)
 ```
 
 ---
@@ -129,26 +129,16 @@ pnpm ontology:build
 
 ```
 apps/
-  api/            Fastify: HTTP routes, static hosting, domain config
-  web/            React 19 + Vite + Cytoscape client
+  gateway/        One URL, three isolated domains (proxy + static + switcher)
+  api/            Fastify domain server: routes, one ontology per process
+  web/            React 19 + Vite + Cytoscape client, themed per domain
 packages/
-  ontology/       Both ontologies, OWL/SHACL generation, domain selection
+  ontology/       Three ontologies, OWL/SHACL generation, domain selection
   core/           Datasets, stores (Neo4j + in-process), GraphRAG pipeline, analytics
 docker-compose.yml
 ```
 
-The `GraphStore` interface (`packages/core/src/store/types.ts`) is implemented twice — `Neo4jStore` and `MemoryStore` — so the retrieval pipeline contains no Cypher and the whole system is testable without a database.
-
-```
-packages/core/src/
-  data/            supply dataset + corpus
-  data-baking/     baking dataset + corpus
-  domains.ts       the two domain definitions: data, layers, vocabulary
-  graph/           assembly, validation, id/label mapping
-  rag/             embeddings, retrieval, answering, runtime
-  store/           neo4j, memory, text utilities
-  analytics*.ts    domain-specific reach analysis
-```
+`packages/core/src/store/types.ts` defines `GraphStore`; `Neo4jStore` and `MemoryStore` both implement it, so the pipeline contains no Cypher and everything is testable without a database.
 
 ---
 
@@ -156,45 +146,41 @@ packages/core/src/
 
 | Variable | Default | Notes |
 |---|---|---|
-| `DOMAIN` | `baking` | `baking` or `supply`; selects ontology, dataset and default port |
-| `PORT` | `8787` | API + web |
+| `DOMAIN` | `baking` | `baking`, `supply` or `orbit` — selects ontology, dataset, layers, vocabulary, port |
+| `PORT` | `8787` | gateway; domain servers use 8791–8793 |
 | `GRAPH_BACKEND` | `auto` | `auto` / `neo4j` / `memory` |
 | `NEO4J_URI` | `bolt://localhost:7688` (baking) · `7687` (supply) | |
 | `NEO4J_USER` / `NEO4J_PASSWORD` | `neo4j` / `supplygraph-dev` | match `docker-compose.yml` |
+| `GATEWAY_NO_SPAWN` | unset | `1` to run domain servers yourself |
 | `OPENAI_API_KEY` | unset | enables the LLM answer path |
 | `OPENAI_BASE_URL` | `https://api.openai.com/v1` | any OpenAI-compatible endpoint |
 | `LLM_MODEL` | `gpt-4o-mini` | |
-| `EMBEDDING_MODEL` | `text-embedding-3-small` | only with an API key |
-| `EMBEDDING_DIMENSIONS` | `384` | dimensions of the local hashing embedder |
 
-Changing the embedder changes the vector dimensions — re-run `pnpm seed` and the loader recreates the index.
-
-### On the default embedder
-
-Without an API key, passages are embedded with a deterministic **feature-hashing** embedder (384 dimensions, tokens + bigrams, signed hashing, L2-normalised). It captures lexical overlap, not deep semantics. That is deliberate: the project runs offline and produces identical results on every machine. The retriever compensates by fusing it with BM25 and graph adjacency.
+The default embedder is a deterministic **feature-hashing** embedder (384 dimensions, tokens + bigrams, signed hashing, L2-normalised) so the project runs offline and produces identical results everywhere. It captures lexical overlap, not deep semantics; the retriever compensates with BM25 and graph adjacency, and a real embedding model can be configured with one variable.
 
 ---
 
 ## Tests
 
 ```bash
-pnpm test            # baking domain  — 6 tests
-pnpm test:supply     # supply domain  — the same 6 tests
-pnpm typecheck       # strict TypeScript across five packages
+pnpm test            # baking
+pnpm test:supply     # supply
+pnpm test:orbit      # orbit
+pnpm typecheck       # strict TypeScript across six packages
 ```
 
-The suite is domain-parameterised: dataset validation, alias linking, multi-hop expansion, cited retrieval, and the evidence gate. It runs against the in-process store, so no Docker is required.
+The suite is domain-parameterised: dataset validation, alias linking, multi-hop expansion, cited retrieval and the evidence gate. It runs against the in-process store — no Docker.
 
 ---
 
 ## Limitations, stated plainly
 
-- **Both datasets are synthetic**, though internally consistent and modelled closely on real practice.
-- **The default embedder is lexical.** Dense recall is weak until a real embedding model is configured.
-- **Entity linking is dictionary-based.** "The supplier" without a name will not link.
-- **The extractive composer is a fallback.** It builds a structured briefing from facts and sentence selection; a model produces better prose.
-- **One domain per process.** `DOMAIN` is read at startup; switching means restarting the server against the other database.
-- **No write path.** Graphs are generated by the seed scripts, not edited through the UI.
+- **All three datasets are synthetic** (OrbitGraph uses real solar-system facts; the mission set is a selection, not a catalogue).
+- **The default embedder is lexical**; configure a model for semantic recall.
+- **Entity linking is dictionary-based** — “the supplier” without a name will not link.
+- **The extractive composer is a fallback**, not a writer.
+- **One domain per process.** Switching is a reload, not an in-place swap.
+- **No write path.** Graphs are generated by the seed scripts.
 
 ---
 

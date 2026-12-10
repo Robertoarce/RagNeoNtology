@@ -263,8 +263,11 @@ export const api = {
   concentration: () => request<{ rows: ConcentrationRow[] }>('/api/concentration'),
   suggestions: () => request<{ suggestions: string[] }>('/api/suggestions'),
   domain: () => request<DomainPayload>('/api/domain'),
+  domainDirectory: () => request<{ domains: GatewayDomain[] }>('/api/gateway/domains'),
   kitchenOverview: () => request<KitchenOverview>('/api/kitchen/overview'),
   kitchenImpact: (id: string) => request<KitchenImpact>(`/api/kitchen/impact?id=${encodeURIComponent(id)}`),
+  orbitOverview: () => request<OrbitOverview>('/api/orbit/overview'),
+  orbitBody: (id: string) => request<OrbitBodyDetail>(`/api/orbit/body?id=${encodeURIComponent(id)}`),
   kitchenShopping: (occasionId: string) =>
     request<{ lines: ShoppingLine[] }>(`/api/kitchen/shopping?occasion=${encodeURIComponent(occasionId)}`),
 };
@@ -272,7 +275,7 @@ export const api = {
 // ─── domain config ──────────────────────────────────────────────────────────
 
 export interface DomainPayload {
-  id: 'supply' | 'baking';
+  id: 'supply' | 'baking' | 'orbit';
   brand: { name: string; tagline: string; subtitle: string };
   copy: {
     heroTitle: string;
@@ -288,7 +291,19 @@ export interface DomainPayload {
   };
   suggestions: string[];
   layers: Array<{ id: string; label: string; description: string }>;
-  insightsKind: 'supply' | 'baking';
+  insightsKind: 'supply' | 'baking' | 'orbit';
+}
+
+export interface GatewayDomain {
+  id: 'baking' | 'supply' | 'orbit';
+  label: string;
+  blurb: string;
+  port: number;
+  color: string;
+  backend: 'neo4j' | 'memory';
+  online: boolean;
+  active?: boolean;
+  nodes?: number;
 }
 
 // ─── baking insights ────────────────────────────────────────────────────────
@@ -344,4 +359,43 @@ export interface ShoppingLine {
   quantity: number;
   unit: string;
   shop: string;
+}
+// ─── orbit insights ─────────────────────────────────────────────────────────
+
+export interface OrbitBodyRow {
+  body: NodeDTO;
+  moons: number;
+  missions: number;
+  discoveries: number;
+}
+
+export interface AgencyCoverage {
+  agency: NodeDTO;
+  missions: number;
+  bodies: NodeDTO[];
+}
+
+export interface OrbitOverview {
+  bodies: OrbitBodyRow[];
+  agencies: AgencyCoverage[];
+  activeMissions: number;
+  totalMissions: number;
+  totalDiscoveries: number;
+}
+
+export interface OrbitBodyDetail {
+  body: NodeDTO;
+  subgraph: Subgraph;
+  parent: NodeDTO | null;
+  moons: NodeDTO[];
+  missions: NodeDTO[];
+  discoveries: NodeDTO[];
+  agencies: NodeDTO[];
+  metrics: {
+    moons: number;
+    missions: number;
+    discoveries: number;
+    agencies: number;
+    distanceAu: number;
+  };
 }

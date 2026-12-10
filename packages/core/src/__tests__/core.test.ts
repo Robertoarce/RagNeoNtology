@@ -18,6 +18,14 @@ const FIXTURES = {
     question: 'What does the MagTech supply agreement require for buffer stock?',
     questionTerm: 'buffer',
   },
+  orbit: {
+    aliasQuestion: 'Has anything landed on Titan?',
+    aliasTarget: 'titan',
+    expandFrom: 'jupiter',
+    expandTo: 'og:Orbiter',
+    question: 'Which missions have visited Jupiter?',
+    questionTerm: 'jupiter',
+  },
   baking: {
     aliasQuestion: 'I am out of buttermilk for the scones',
     aliasTarget: 'ing-buttermilk',
@@ -79,7 +87,7 @@ describe(`retrieval (${DOMAIN})`, () => {
   });
 
   it('is honest when nothing in the graph matches', async () => {
-    const result = await ask(runtime, 'What is the airspeed velocity of an unladen swallow?');
+    const result = await ask(runtime, 'How do I reset the router password?');
     expect(result.answer.grounded).toBe(false);
     expect(result.answer.answer).toMatch(/could not find evidence/i);
   });

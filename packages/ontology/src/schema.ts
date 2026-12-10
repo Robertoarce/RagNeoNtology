@@ -32,7 +32,12 @@ export type ClassGroup =
   | 'equipment'
   | 'allergen'
   | 'occasion'
-  | 'person';
+  | 'person'
+  // orbit domain
+  | 'celestial'
+  | 'mission'
+  | 'agency'
+  | 'discovery';
 
 export type CytoscapeShape =
   | 'ellipse'
@@ -47,6 +52,7 @@ export type CytoscapeShape =
   | 'hexagon'
   | 'round-hexagon'
   | 'octagon'
+  | 'star'
   | 'tag'
   | 'vee';
 

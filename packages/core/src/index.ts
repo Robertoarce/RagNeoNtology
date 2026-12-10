@@ -62,5 +62,13 @@ export {
   type ShoppingLine,
   type SubstitutionRow,
 } from './analytics-baking.js';
+export {
+  orbitBody,
+  orbitOverview,
+  type AgencyCoverage,
+  type OrbitBodyDetail,
+  type OrbitBodyRow,
+  type OrbitOverview,
+} from './analytics-orbit.js';
 export { REL_LABELS, REL_WEIGHTS, REL_GROUPS, REL_GROUP_COLORS } from './graph/labels.js';
 export { relToType, typeToRel, classToLabel, labelsForClass } from './graph/ids.js';

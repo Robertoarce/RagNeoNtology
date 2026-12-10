@@ -49,6 +49,13 @@ const PROSE_PRIORITY: Record<string, number> = {
   'sg:approvedFor': 4,
   'sg:boundFor': 4,
   'sg:carriedBy': 3,
+  'og:visited': 10,
+  'og:orbits': 9,
+  'og:aboutBody': 9,
+  'og:madeDiscovery': 8,
+  'og:operatedBy': 5,
+  'og:carried': 5,
+  'og:partOf': 4,
 };
 
 const EXCLUDED_PREDICATES = new Set([
@@ -75,11 +82,30 @@ function factSentence(fact: Fact): string {
   return `${fact.subject.label} ${fact.predicateLabel} ${fact.object.label}`;
 }
 
-function topFacts(facts: Fact[], limit: number): Fact[] {
-  const prose = facts.filter((fact) => !EXCLUDED_PREDICATES.has(fact.predicate) && PROSE_PRIORITY[fact.predicate]);
-  if (prose.length >= limit) return prose.slice(0, limit);
-  const rest = facts.filter((fact) => !EXCLUDED_PREDICATES.has(fact.predicate) && !PROSE_PRIORITY[fact.predicate]);
-  return [...prose, ...rest].slice(0, limit);
+function topFacts(
+  facts: Fact[],
+  limit: number,
+  distances: Record<string, number> = {},
+  focusIds: Set<string> = new Set(),
+): Fact[] {
+  const usable = facts.filter((fact) => !EXCLUDED_PREDICATES.has(fact.predicate));
+  const prose = usable.filter((fact) => PROSE_PRIORITY[fact.predicate]);
+  const other = usable.filter((fact) => !PROSE_PRIORITY[fact.predicate]);
+  const near = (fact: Fact) =>
+    Math.min(distances[fact.subject.id] ?? 9, distances[fact.object.id] ?? 9) <= 1;
+
+  // The question names one thing; facts that touch it come first. Proximity
+  // alone is not enough, because every entity linked from a passage becomes a
+  // seed and they all sit at distance zero.
+  const touchesFocus = (fact: Fact) => focusIds.has(fact.subject.id) || focusIds.has(fact.object.id);
+  const focused = prose.filter(touchesFocus);
+  if (focused.length >= 3) return focused.slice(0, limit);
+
+  const close = prose.filter((fact) => !touchesFocus(fact) && near(fact));
+  return [...focused, ...close, ...prose.filter((fact) => !touchesFocus(fact) && !near(fact)), ...other].slice(
+    0,
+    limit,
+  );
 }
 
 function byClass(nodes: NodeDTO[], type: string): NodeDTO[] {
@@ -172,7 +198,11 @@ export function composeExtractiveAnswer(retrieval: RetrievalResult): { answer: s
 
   const lines: string[] = [];
 
-  const prose = topFacts(facts, 6);
+  const aliasFocus = entities.filter((entity) => entity.via === 'alias');
+  const focusIds = new Set(
+    (aliasFocus.length ? aliasFocus : entities.slice(0, 1)).map((entity) => entity.node.id),
+  );
+  const prose = topFacts(facts, 6, distances, focusIds);
   if (prose.length) {
     lines.push('**What the graph shows**');
     for (const fact of prose) {

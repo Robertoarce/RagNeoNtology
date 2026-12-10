@@ -1,17 +1,19 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ink-950: #07080b;
-  --color-ink-900: #0a0c10;
-  --color-ink-850: #0c0f14;
-  --color-ink-800: #11151c;
-  --color-ink-700: #171c25;
-  --color-ink-600: #1f2630;
+  /* Surface colours resolve through the domain theme variables below, so a
+     single data-domain attribute repaints the whole interface. */
+  --color-ink-950: var(--bg);
+  --color-ink-900: var(--bg);
+  --color-ink-850: var(--panel);
+  --color-ink-800: var(--panel-2);
+  --color-ink-700: #2a2f38;
+  --color-ink-600: #343b46;
   --color-bone: #eceae4;
   --color-bone-dim: #b9b6ae;
   --color-mute: #8a9099;
   --color-dim: #5c636d;
-  --color-acid: #d8ff3e;
+  --color-acid: var(--acid);
   --color-rose-signal: #ff7d8a;
   --color-mint: #45e0c8;
 
@@ -318,7 +320,7 @@ select.field {
 /* ── motion ─────────────────────────────────────────────────────────────── */
 @keyframes rise {
   from {
-    opacity: 0;
+    opacity: 0.55;
     transform: translateY(8px);
   }
   to {
@@ -396,4 +398,46 @@ select.field {
   100% {
     background-position: 0 50%;
   }
+}
+
+/* -- domain themes ----------------------------------------------------------
+   The active domain is written to <html data-domain>. Every surface reads the
+   same variables, so switching domains changes the whole palette without
+   changing a single component. */
+
+[data-domain='supply'] {
+  --bg: #07080b;
+  --panel: #0c0f14;
+  --panel-2: #11151c;
+  --line: rgba(255, 255, 255, 0.065);
+  --line-strong: rgba(255, 255, 255, 0.13);
+  --acid: #d8ff3e;
+  --glow: rgba(216, 255, 62, 0.05);
+}
+
+[data-domain='baking'] {
+  --bg: #0b0806;
+  --panel: #15100b;
+  --panel-2: #1b1510;
+  --line: rgba(255, 224, 190, 0.075);
+  --line-strong: rgba(255, 224, 190, 0.15);
+  --acid: #ffb64d;
+  --glow: rgba(255, 182, 77, 0.06);
+}
+
+[data-domain='orbit'] {
+  --bg: #05060f;
+  --panel: #0a0d19;
+  --panel-2: #0e1220;
+  --line: rgba(190, 210, 255, 0.08);
+  --line-strong: rgba(190, 210, 255, 0.16);
+  --acid: #7aa2ff;
+  --glow: rgba(122, 162, 255, 0.08);
+}
+
+.graph-shell {
+  background:
+    radial-gradient(70% 60% at 50% 0%, var(--glow), transparent 70%),
+    radial-gradient(50% 50% at 90% 100%, var(--glow), transparent 70%),
+    #080a0e;
 }

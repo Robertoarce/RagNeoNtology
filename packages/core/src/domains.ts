@@ -6,6 +6,8 @@ import { TRANSACTION_EDGES, TRANSACTION_NODES } from './data/transactions.js';
 import supplyCorpus from './data/corpus.json' with { type: 'json' };
 import { BAKING_EDGES, BAKING_NODES } from './data-baking/baking.js';
 import bakingCorpus from './data-baking/corpus.json' with { type: 'json' };
+import { ORBIT_EDGES, ORBIT_NODES } from './data-orbit/orbit.js';
+import orbitCorpus from './data-orbit/corpus.json' with { type: 'json' };
 import type { SourceDocument } from './graph/dataset.js';
 
 export interface LayerDefinition {
@@ -32,7 +34,7 @@ export interface DomainDefinition {
   };
   suggestions: string[];
   layers: LayerDefinition[];
-  insightsKind: 'supply' | 'baking';
+  insightsKind: 'supply' | 'baking' | 'orbit';
   /** Classes whose hand-written labels may contribute single-word aliases. */
   aliasTokenClasses: string[];
   nodes: GraphNode[];
@@ -42,6 +44,7 @@ export interface DomainDefinition {
 
 const supplyDocuments = (supplyCorpus as { documents: SourceDocument[] }).documents;
 const bakingDocuments = (bakingCorpus as { documents: SourceDocument[] }).documents;
+const orbitDocuments = (orbitCorpus as { documents: SourceDocument[] }).documents;
 
 const SUPPLY: DomainDefinition = {
   id: 'supply',
@@ -181,7 +184,73 @@ const BAKING: DomainDefinition = {
   documents: bakingDocuments,
 };
 
-export const DOMAINS: Record<DomainId, DomainDefinition> = { supply: SUPPLY, baking: BAKING };
+const ORBIT: DomainDefinition = {
+  id: 'orbit',
+  brand: { name: 'OrbitGraph', tagline: 'Mission · ontology', subtitle: 'Planets, moons and the missions that visited them' },
+  copy: {
+    heroTitle: 'Who has been where, and what did they find?',
+    heroBody:
+      'OrbitGraph answers questions about the solar system by combining an ontology of bodies, missions and discoveries with a knowledge graph of what orbits and visits what, and a corpus of mission notes. Every claim is cited.',
+    sampleQuestion: 'Which missions have visited Jupiter?',
+    searchPlaceholder: 'Planet, moon, mission…',
+    graphTitle: 'The solar system',
+    insightsTitle: 'Who has been here',
+    insightsKicker: 'Mission coverage',
+    badge: 'GraphRAG · solar system',
+    askPlaceholder: 'Ask about a planet, a moon, a mission…',
+    aliasExample: '“Europa” becomes europa',
+  },
+  suggestions: [
+    'Which missions have visited Jupiter?',
+    'What did Cassini discover at Saturn?',
+    'Which moons of Saturn are in this graph?',
+    'Has anything ever landed on Titan?',
+    'Which missions are still active?',
+    'Which spacecraft visited all four giant planets?',
+    'What did New Horizons find at Pluto?',
+    'Why is Europa considered the best place to look for life?',
+  ],
+  layers: [
+    {
+      id: 'system',
+      label: 'Solar system',
+      description: 'The Sun, the planets, the dwarf planets and their moons.',
+      classes: ['og:Star', 'og:Planet', 'og:DwarfPlanet', 'og:Moon'],
+    },
+    {
+      id: 'missions',
+      label: 'Missions',
+      description: 'Spacecraft, the agencies that ran them and where they went.',
+      classes: ['og:Mission', 'og:Flyby', 'og:Orbiter', 'og:Lander', 'og:Rover', 'og:Agency', 'og:Program', 'og:Star', 'og:Planet', 'og:DwarfPlanet', 'og:Moon'],
+    },
+    {
+      id: 'exploration',
+      label: 'Discoveries',
+      description: 'What was found, where, and by which mission.',
+      classes: ['og:Discovery', 'og:Mission', 'og:Flyby', 'og:Orbiter', 'og:Lander', 'og:Rover', 'og:Planet', 'og:DwarfPlanet', 'og:Moon', 'og:Star'],
+    },
+    { id: 'all', label: 'Everything', description: 'Every instance in the graph, documents excluded.', classes: [] },
+  ],
+  insightsKind: 'orbit',
+  aliasTokenClasses: [
+    'og:Star',
+    'og:Planet',
+    'og:DwarfPlanet',
+    'og:Moon',
+    'og:Flyby',
+    'og:Orbiter',
+    'og:Lander',
+    'og:Rover',
+    'og:Agency',
+    'og:Program',
+    'og:Discovery',
+  ],
+  nodes: ORBIT_NODES,
+  edges: ORBIT_EDGES,
+  documents: orbitDocuments,
+};
+
+export const DOMAINS: Record<DomainId, DomainDefinition> = { supply: SUPPLY, baking: BAKING, orbit: ORBIT };
 
 export function activeDomain(): DomainDefinition {
   return DOMAINS[DOMAIN]!;

@@ -81,6 +81,10 @@ export const CLASS_GROUPS = {
   allergen: { label: 'Allergens', color: '#ff6b6b' },
   occasion: { label: 'Occasions', color: '#f9a8d4' },
   person: { label: 'People', color: '#fcd34d' },
+  celestial: { label: 'Bodies', color: '#6fa8ff' },
+  mission: { label: 'Missions', color: '#ff9f45' },
+  agency: { label: 'Agencies', color: '#4dd6c1' },
+  discovery: { label: 'Discoveries', color: '#c084fc' },
 } as const;
 
 export * from './schema.js';

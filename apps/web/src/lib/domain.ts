@@ -7,7 +7,7 @@ export interface DomainLayer {
 }
 
 export interface DomainConfig {
-  id: 'supply' | 'baking';
+  id: 'supply' | 'baking' | 'orbit';
   brand: { name: string; tagline: string; subtitle: string };
   copy: {
     heroTitle: string;
@@ -23,7 +23,7 @@ export interface DomainConfig {
   };
   suggestions: string[];
   layers: DomainLayer[];
-  insightsKind: 'supply' | 'baking';
+  insightsKind: 'supply' | 'baking' | 'orbit';
 }
 
 export const DomainContext = createContext<DomainConfig | null>(null);

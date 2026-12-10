@@ -6,6 +6,8 @@ import {
   kitchenImpact,
   kitchenOverview,
   kitchenSources,
+  orbitBody,
+  orbitOverview,
   shoppingList,
   singleSourceExposure,
   supplierConcentration,
@@ -350,6 +352,27 @@ export function registerRoutes(app: FastifyInstance): void {
     const runtime = await getRuntime();
     return { lines: await shoppingList(runtime.store, query.occasion) };
   });
+  // ── orbit domain ─────────────────────────────────────────────────────────
+  app.get('/api/orbit/overview', async () => {
+    const runtime = await getRuntime();
+    return orbitOverview(runtime.store);
+  });
+
+  app.get('/api/orbit/body', async (request, reply) => {
+    const query = request.query as { id?: string };
+    if (!query.id) {
+      reply.code(400);
+      return { error: 'Pass ?id=<bodyId>' };
+    }
+    const runtime = await getRuntime();
+    const detail = await orbitBody(runtime.store, query.id);
+    if (!detail) {
+      reply.code(404);
+      return { error: `No node with id ${query.id}` };
+    }
+    return detail;
+  });
+
   app.get('/api/suggestions', async () => ({ suggestions: activeDomain().suggestions }));
 
   app.get('/api/runtime', async () => {

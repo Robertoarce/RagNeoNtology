@@ -97,7 +97,10 @@ function factKey(fact: Fact): string {
  * contains the rare terms of a question ("buffer", "porosity") wins over a
  * passage that merely repeats the common ones ("supplier", "AX-200").
  */
-function coverageRanking(chunks: ChunkDTO[], question: string): Array<{ id: string; score: number }> {
+function coverageRanking(
+  chunks: ChunkDTO[],
+  question: string,
+): Array<{ id: string; score: number; matched: number }> {
   const terms = [...new Set(tokenize(question).map(stem))].filter((term) => term.length > 2);
   if (!terms.length || !chunks.length) return [];
 
@@ -115,10 +118,13 @@ function coverageRanking(chunks: ChunkDTO[], question: string): Array<{ id: stri
 
   const scored = chunks.map((chunk, index) => {
     let score = 0;
+    let matched = 0;
     for (const term of terms) {
-      if (tokenSets[index]!.has(term)) score += idf(term);
+      if (!tokenSets[index]!.has(term)) continue;
+      score += idf(term);
+      matched += 1;
     }
-    return { id: chunk.id, score: score / total };
+    return { id: chunk.id, score: score / total, matched };
   });
 
   return scored.filter((hit) => hit.score > 0.06).sort((a, b) => b.score - a.score);
@@ -337,9 +343,14 @@ export async function retrieve(
   // Evidence gate. Dense search always returns *some* nearest neighbours, so a
   // retrieval only counts as grounded when an entity actually matched or a
   // passage genuinely contains the question's distinctive terms.
-  const textEvidence = coverageHits.length > 0 && (coverageHits[0]?.score ?? 0) >= 0.18;
-  const entityEvidence =
-    aliasIds.length > 0 || normalizedFulltext.some((hit) => hit.score >= 0.35);
+  // One incidental shared word is not evidence: require either two query terms
+  // in the same passage, or one term that carries most of the query weight.
+  const bestCoverage = coverageHits[0];
+  const textEvidence = !!bestCoverage && (bestCoverage.matched >= 2 || bestCoverage.score >= 0.5);
+  // Absolute, not normalised: `normalizeHits` always scales the best hit to
+  // 1.0, so a fuzzy match on nothing would still pass a normalised threshold.
+  const rawEntityScore = fulltextHits[0]?.score ?? 0;
+  const entityEvidence = aliasIds.length > 0 || rawEntityScore >= 2;
   const grounded = textEvidence || entityEvidence;
 
   return {

@@ -1,6 +1,7 @@
 import { CLASS_BY_ID, OBJECT_PROPERTIES, ontology } from '@supplygraph/ontology';
 import type { GraphEdge, GraphNode } from '@supplygraph/ontology';
 import { buildAliasIndex, findMentions, type Chunk } from '../graph/dataset.js';
+import { documentChunkClass, documentClass } from '../domains.js';
 import { REL_LABELS } from '../graph/labels.js';
 import { Bm25Index, cosineSimilarity, rrfFuse, tokenize } from './text.js';
 import { toEdgeDTO, toNodeDTO } from './mapping.js';
@@ -48,8 +49,10 @@ export class MemoryStore implements GraphStore {
   private readonly chunkIndex: Bm25Index;
   private readonly aliasIndex: Map<string, string>;
   private readonly entityDegree = new Map<string, number>();
+  private readonly documentTypes: Set<string>;
 
   constructor(private readonly bundle: SeedBundle) {
+    this.documentTypes = new Set([documentClass(), documentChunkClass()]);
     this.mentions = bundle.mentions;
     this.embeddings = bundle.embeddings;
     this.embedderName = bundle.embedderName;
@@ -67,7 +70,7 @@ export class MemoryStore implements GraphStore {
     }
 
     const entityDocs = bundle.nodes
-      .filter((n) => n.type !== 'sg:DocumentChunk')
+      .filter((n) => !this.documentTypes.has(n.type))
       .map((n) => {
         const keywords = CLASS_BY_ID.get(n.type)?.keywords?.join(' ') ?? '';
         return {
@@ -80,7 +83,7 @@ export class MemoryStore implements GraphStore {
     this.chunkIndex = new Bm25Index(
       bundle.chunks.map((c) => ({ id: c.id, text: `${c.heading} ${c.text}` })),
     );
-    this.aliasIndex = buildAliasIndex(bundle.nodes.filter((n) => n.type !== 'sg:DocumentChunk'));
+    this.aliasIndex = buildAliasIndex(bundle.nodes.filter((n) => !this.documentTypes.has(n.type)));
   }
 
   private pushAdjacency(from: string, edge: GraphEdge, other: string, direction: 1 | -1) {
@@ -106,7 +109,7 @@ export class MemoryStore implements GraphStore {
       backend: 'memory',
       nodes: this.nodeMap.size,
       edges: this.edges.length,
-      documents: [...this.nodeMap.values()].filter((n) => n.type === 'sg:Document').length,
+      documents: [...this.nodeMap.values()].filter((n) => n.type === documentClass()).length,
       chunks: this.chunkMap.size,
       byClass,
       byRelation,
@@ -146,7 +149,7 @@ export class MemoryStore implements GraphStore {
   async listAllEntities(limit = 5000) {
     const out: ReturnType<typeof toNodeDTO>[] = [];
     for (const node of this.nodeMap.values()) {
-      if (node.type === 'sg:DocumentChunk' || node.type === 'sg:Document') continue;
+      if (this.documentTypes.has(node.type)) continue;
       out.push(toNodeDTO(node, this.entityDegree.get(node.id) ?? 0));
       if (out.length >= limit) break;
     }
@@ -166,7 +169,7 @@ export class MemoryStore implements GraphStore {
 
     // Substring sweep so an entry like "AX-200" is never missed.
     for (const node of this.nodeMap.values()) {
-      if (node.type === 'sg:DocumentChunk') continue;
+      if (this.documentTypes.has(node.type)) continue;
       if (node.label.toLowerCase().includes(normalized) && normalized.length > 2) {
         scores.set(node.id, (scores.get(node.id) ?? 0) + 6);
       }
@@ -312,7 +315,7 @@ export class MemoryStore implements GraphStore {
       for (const id of this.mentions.get(chunk.id) ?? []) entry.entityIds.add(id);
       byDoc.set(chunk.docId, entry);
     }
-    const docs = [...this.nodeMap.values()].filter((node) => node.type === 'sg:Document');
+    const docs = [...this.nodeMap.values()].filter((node) => node.type === documentClass());
     return docs
       .map((doc) => {
         const entry = byDoc.get(doc.id);

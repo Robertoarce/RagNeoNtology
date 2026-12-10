@@ -1,5 +1,6 @@
 import { useDomain } from '../lib/domain';
 import { KitchenInsights } from './InsightsKitchen';
+import { OrbitInsights } from './InsightsOrbit';
 import { SupplyInsights } from './InsightsSupply';
 
 /**
@@ -9,5 +10,7 @@ import { SupplyInsights } from './InsightsSupply';
  */
 export function Analytics() {
   const domain = useDomain();
-  return domain.insightsKind === 'baking' ? <KitchenInsights /> : <SupplyInsights />;
+  if (domain.insightsKind === 'baking') return <KitchenInsights />;
+  if (domain.insightsKind === 'orbit') return <OrbitInsights />;
+  return <SupplyInsights />;
 }

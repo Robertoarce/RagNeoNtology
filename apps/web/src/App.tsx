@@ -1,8 +1,10 @@
+import { useEffect } from 'react';
 import { NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { api } from './lib/api';
 import { useAsync } from './lib/hooks';
 import { HealthContext, useHealth } from './lib/health';
 import { DomainContext, useDomain, type DomainConfig } from './lib/domain';
+import { DomainSwitcher } from './components/DomainSwitcher';
 import { Overview } from './pages/Overview';
 import { Explorer } from './pages/Explorer';
 import { Console } from './pages/Console';
@@ -93,8 +95,8 @@ const PAGE_META: Record<string, { title: string; kicker: string }> = {
 function BrandMark() {
   return (
     <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden>
-      <path d="M16 6.5 25 11.6v10.8L16 27.5 7 22.4V11.6L16 6.5Z" stroke="#d8ff3e" strokeWidth="1.3" opacity="0.9" />
-      <circle cx="16" cy="16.8" r="2.6" fill="#d8ff3e" />
+      <path d="M16 6.5 25 11.6v10.8L16 27.5 7 22.4V11.6L16 6.5Z" stroke="var(--acid)" strokeWidth="1.3" opacity="0.9" />
+      <circle cx="16" cy="16.8" r="2.6" fill="var(--acid)" />
       <circle cx="16" cy="6.5" r="1.7" fill="#eceae4" />
       <circle cx="25" cy="11.6" r="1.7" fill="#eceae4" />
       <circle cx="7" cy="11.6" r="1.7" fill="#eceae4" />
@@ -141,6 +143,8 @@ function Sidebar() {
           <div className="label !text-[9px] leading-tight">{domain.brand.tagline}</div>
         </div>
       </div>
+
+      <DomainSwitcher />
 
       <nav className="flex-1 overflow-y-auto px-2.5 py-3">
         {NAV.map((group) => (
@@ -258,6 +262,12 @@ function NotFound() {
 export default function App() {
   const health = useAsync(() => api.health(), []);
   const domain = useAsync<DomainConfig>(() => api.domain(), []);
+
+  // The palette follows the active domain.
+  useEffect(() => {
+    if (domain.data?.id) document.documentElement.dataset.domain = domain.data.id;
+  }, [domain.data?.id]);
+
   return (
     <DomainContext.Provider value={domain.data ?? null}>
       <HealthContext.Provider value={health}>
